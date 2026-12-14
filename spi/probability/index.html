@@ -1,0 +1,281 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI非言語の確率｜2回とも赤を引く確率は、玉を戻すとどう変わる？｜数学の教室</title><meta name="description" content="2回とも赤を引く確率は、玉を戻すとどう変わる？赤3個と青2個の袋で、玉を戻す場合と戻さない場合を実験します。解説付き練習3問。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/spi/probability/">
+<meta property="og:title" content="SPI非言語の確率｜2回とも赤を引く確率は、玉を戻すとどう変わる？"><meta property="og:description" content="2回とも赤を引く確率は、玉を戻すとどう変わる？赤3個と青2個の袋で、玉を戻す場合と戻さない場合を実験します。解説付き練習3問。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/spi/probability/"><meta property="og:type" content="article">
+<script defer src="/math-site/ga.js"></script><style>
+*{box-sizing:border-box}body{margin:0;color:#102c43;background:#f6f9f9;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}a{color:#006759;text-underline-offset:4px}button,a{touch-action:manipulation}main,nav,footer{width:min(940px,92%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:.88rem}nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#102c43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero,.finish{background:#102c43;color:white;border-radius:22px;padding:clamp(19px,4vw,40px);position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:228px;height:228px;right:-128px;top:-152px;border:22px solid #195165;border-radius:50%;box-shadow:0 0 0 13px #102c43,0 0 0 16px #eab453}.label{color:#93e4d6;font-size:.83rem;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.4;margin:10px 0 14px;letter-spacing:.01em;position:relative}.hero p,.finish p{margin:.4em 0}.hero strong{color:#ffcd69}.hero a{color:#aff3ec;display:inline-block;margin-top:10px;font-size:.92rem}.ex{padding:0 clamp(4px,2.6vw,28px)}.ex h2,.finish h2{font-size:clamp(1.25rem,3.3vw,1.65rem);line-height:1.5;margin:8px 0}.ex p{margin:.6em 0}.rule{border-left:4px solid #00796c;padding:9px 16px;background:#e2f4ef;font-weight:750}.ex details{padding:14px 0;border-bottom:1px solid #ccdddf}.ex summary{cursor:pointer;color:#006759;font-weight:700}.finish a{display:inline-block;background:#ffcb62;color:#102c43;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px}.finish small{display:block;color:#d5e3ec;margin-top:10px}footer{padding:25px 0 38px;font-size:.85rem}footer a{display:inline-block;margin-right:1em}a:focus-visible,summary:focus-visible{outline:3px solid #db8420;outline-offset:3px}
+#lab{margin:26px auto}#quiz,#lab{scroll-margin-top:14px}
+.jump{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0;font-weight:bold}
+.jump a{padding:10px 0}.label{position:relative}.hero h1{text-wrap:balance;font-size:clamp(1.52rem,4.2vw,2.5rem)}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.topic{display:flex;flex-direction:column;box-shadow:0 5px 20px #122e4510;border:1px solid #cee1e0;border-radius:19px;padding:clamp(17px,3.4vw,28px);background:white;text-decoration:none;color:#102c43}
+.topic:focus-visible,.topic:hover{border-color:#00796c;box-shadow:0 6px 19px #00796c20}
+.topic svg{width:124px;height:66px;margin-left:auto}.topic .visual{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.topic span{font-weight:bold;color:#00695d;font-size:.91rem}
+.topic h2{line-height:1.55;margin:12px 0 6px;font-size:1.26rem}
+.topic p{margin:0 0 14px;color:#405a6d;font-size:.96rem}
+.topic b{margin-top:auto;color:#00695d;font-size:.94rem}
+@media(max-width:670px){.topics{grid-template-columns:1fr}.topic svg{width:100px}.jump a{padding:4px}.hero h1{line-height:1.6}}
+
+#lab{margin:26px auto;color:#102c43;line-height:1.75;font-variant-numeric:tabular-nums}
+#lab *{box-sizing:border-box}
+#lab [hidden]{display:none!important}
+#lab h2,#lab h3,#lab p{margin:0;line-height:1.6;color:inherit}
+#lab h2{font-size:clamp(1.2rem,4vw,1.5rem)}
+#lab h3{font-size:1.1rem}
+#lab button,#lab input{font:inherit;font-weight:700;color:inherit;border:1px solid #abbdc5;background:white;border-radius:10px;min-height:46px;line-height:1.45;padding:8px 12px}
+#lab button{cursor:pointer;touch-action:manipulation}
+#lab button:hover{border-color:#00796c}
+#lab button:focus-visible,#lab input:focus-visible{outline:3px solid #d3810b;outline-offset:3px}
+#lab .pb-frame{border-radius:22px;background:white;border:1px solid #cbdedc;overflow:hidden;box-shadow:0 12px 35px #1039470d}
+#lab .pb-pad{padding:clamp(15px,3vw,28px)}
+#lab .pb-top{background:#f0f7f6}
+#lab .pb-flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+#lab #pb-reset{font-size:.83rem;background:none;text-decoration:underline;text-underline-offset:4px;color:#00695f;border:none;padding:6px 2px}
+#lab .pb-fields,#lab .pb-mode,#lab .pb-trials{display:grid;gap:9px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+#lab .pb-fields label{display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap}
+#lab .pb-fields input{width:5em;text-align:center;font-size:1.15rem;max-width:100%}
+#lab input[aria-invalid=true]{border:2px solid #ae3026}
+#lab .pb-small{font-size:.88rem;color:#435f6f}
+#lab #pb-error{font-weight:bold;color:#9c2e25;margin-top:9px}
+#lab .pb-mode{margin-bottom:0}
+#lab .pb-mode button[aria-pressed=true]{background:#006e62;color:white;border-color:#006e62}
+#lab .pb-bags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,32px);margin:18px auto 0;max-width:640px;text-align:center}
+#lab .pb-bags strong{display:block;font-size:1.02rem}
+#lab .pb-bags small{display:block;font-size:.85rem}
+#lab .pb-bag{margin:10px auto 7px;width:min(210px,100%);border:2px solid #a2bec5;border-top:5px solid #416578;border-radius:6px 6px 28px 28px;box-shadow:inset 0 -6px 0 #e1eeee;background:#f5fafb;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:4px;padding:10px clamp(6px,1.5vw,13px) 16px;min-height:clamp(132px,25vw,182px)}
+#lab .pb-dot{display:inline-grid;flex:0 0 auto;place-items:center;width:clamp(18px,4.2vw,32px);height:clamp(18px,4.2vw,32px);background:#bd3a35;color:white;border-radius:50%;font-size:clamp(10px,2vw,14px);font-weight:800;line-height:1;box-shadow:inset 0 -2px 1px #0002}
+#lab .pb-blue{background:#21629c}
+#lab .pb-fract{font-size:1.4rem;color:#006e62;font-weight:800;display:block}
+#lab .pb-answer{background:#102c43;color:white;text-align:center;padding:18px 12px}
+#lab #pb-exact{font-size:clamp(1.5rem,5vw,2.15rem);color:#ffd379;font-weight:800;line-height:1.4}
+#lab #pb-formula{font-size:1rem}
+#lab #pb-tip{padding:15px clamp(15px,3vw,28px);background:#fff8e8;font-size:.94rem}
+#lab .pb-trials{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lab .pb-trials button{padding:9px 2px;background:#e7f6f3;border-color:#78b8af;color:#005a51}
+#lab .pb-trials button:hover{background:#d2ece7}
+#lab .pb-track{height:12px;background:#e7edf0;border-radius:8px;margin:4px 0 15px;overflow:hidden}
+#lab .pb-track span{background:#00796c;height:100%;display:block}
+#lab #pb-obsbar{background:#e6a12c}
+#lab #pb-live{overflow-wrap:anywhere}
+#lab .pb-example{padding:25px clamp(2px,2vw,22px) 0}
+#lab .pb-example p{margin-top:10px}
+#lab #pb-clear{font-size:.85rem}
+#lab .pb-explain{margin-top:10px}
+@media(max-width:500px){#lab .pb-mode button{font-size:.9rem;padding:8px 4px}#lab .pb-fields label{gap:4px}#lab .pb-fields input{width:calc(100% - 1.5em)}#lab .pb-fields label span{width:100%}#lab .pb-bags small{font-size:.76rem}#lab .pb-bags strong{font-size:.92rem}#lab .pb-bag{min-height:151px}#lab .pb-dot{width:16px;height:16px;font-size:10px}}
+
+#quiz{max-width:940px;margin:clamp(28px,5vw,54px) auto;padding:clamp(16px,4vw,34px);background:#fff;color:#102c43;border:1px solid #d6e4e7;border-radius:22px;line-height:1.75;scroll-margin-top:6rem;font-variant-numeric:tabular-nums}
+#quiz *{box-sizing:border-box}
+#quiz [hidden]{display:none!important}
+#quiz h2,#quiz h3,#quiz p{margin:0;color:inherit}
+#quiz h2{font-size:clamp(1.24rem,3vw,1.6rem);line-height:1.45;text-align:left}
+#quiz .sq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#quiz .sq-kicker{color:#006e62;font-size:.86rem;letter-spacing:.05em;font-weight:700}
+#quiz button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;border-radius:12px;cursor:pointer;background:#fff;color:#102c43;border:1px solid #bccfd4;box-shadow:none;font:inherit;font-weight:700;line-height:1.45;white-space:normal;touch-action:manipulation}
+#quiz button:focus-visible,#quiz h3:focus-visible{outline:3px solid #00796c;outline-offset:4px}
+#quiz button.sq-reset{border:0;padding:6px 2px;background:none;color:#386074;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+#quiz .sq-track{display:flex;gap:6px;margin:16px 0 20px}
+#quiz .sq-track span{flex:1;height:6px;border-radius:6px;background:#e3edef}
+#quiz .sq-track .sq-now{background:#e6a12c}
+#quiz .sq-track .sq-hit{background:#00796c}
+#quiz .sq-track .sq-miss{background:#ae6536}
+#quiz h3{font-size:clamp(1.03rem,2.2vw,1.2rem);line-height:1.75;scroll-margin-top:8rem}
+#quiz .sq-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#quiz .sq-choices button{padding:14px 10px;gap:8px;justify-content:flex-start}
+#quiz .sq-letter{width:1.8em;height:1.8em;display:grid;place-items:center;background:#ecf3f5;border-radius:50%;font-size:.85em;flex-shrink:0}
+#quiz button:disabled{opacity:1;cursor:default;color:#526a7a}
+#quiz .sq-choices button.sq-right{background:#e7f6f2;border:2px solid #00796c;color:#00584d}
+#quiz .sq-choices button.sq-wrong{background:#fff5e6;border:2px solid #a55b25;color:#733c16}
+#quiz .sq-answer{background:#eff7f6;border-radius:12px;padding:15px 18px;margin-top:16px;overflow-wrap:anywhere}
+#quiz .sq-answer strong{display:block;color:#005e53}
+#quiz .sq-answer p{font-size:.96rem;margin-top:6px}
+#quiz .sq-answer.sq-warm{background:#fff6e7}
+#quiz .sq-answer.sq-warm strong{color:#84400e}
+#quiz .sq-note{margin:12px 0 0;font-size:.95rem}
+#quiz .sq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+#quiz button.sq-primary{background:#00796c;border-color:#00796c;color:white}
+@media(hover:hover){#quiz button:not(:disabled):hover{border-color:#00796c;background:#eff9f7;color:#005e53}#quiz button.sq-primary:hover{background:#005c52;color:white}}
+@media(max-width:380px){#quiz .sq-choices{grid-template-columns:1fr}#quiz .sq-actions button{width:100%}}
+</style></head><body>
+<nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>数学の教室</a><a href="/math-site/spi/">SPIの5分野へ</a></nav>
+<main><header class="hero"><span class="label">SPI 非言語　／　確率</span><h1>2回とも赤を引く確率は、玉を戻すとどう変わる？</h1><p>赤3個と青2個の袋で、玉を戻す場合と戻さない場合を実験します。 登録不要です。</p><a href="#quiz">練習3問へ ↓</a></header><section id="lab" aria-labelledby="pb-title">
+
+<div class="pb-frame">
+<div class="pb-top pb-pad">
+  <div class="pb-flex"><h2 id="pb-title">2回とも赤玉を引く確率は？</h2><button type="button" id="pb-reset">最初に戻す</button></div>
+  <p>袋から玉を1個ずつ、よく混ぜて2回引きます。どの玉も同じ確率で選ばれます。</p>
+  <div class="pb-fields">
+    <label for="pb-red"><span>赤玉</span><input type="text" inputmode="numeric" id="pb-red" value="3" autocomplete="off" aria-describedby="pb-help pb-error">個</label>
+    <label for="pb-blue"><span>青玉</span><input type="text" inputmode="numeric" id="pb-blue" value="2" autocomplete="off" aria-describedby="pb-help pb-error">個</label>
+  </div>
+  <p id="pb-help" class="pb-small">それぞれ1〜10の整数。玉の数や引き方を変えると実験記録はリセットされます。</p>
+  <div class="pb-mode" role="group" aria-label="1回目の玉をどうする？">
+    <button type="button" id="pb-out" aria-pressed="true">玉を戻さない</button>
+    <button type="button" id="pb-in" aria-pressed="false">玉を戻す</button>
+  </div>
+  <p id="pb-error" role="alert" hidden></p>
+</div>
+<div id="pb-view">
+  <div class="pb-pad">
+    <h3>1回目に赤を引いたら、袋の中は？</h3>
+    <p class="pb-small">下の分数は、それぞれの袋から赤を引く確率です。</p>
+    <div class="pb-bags">
+      <div><strong>① 引く前</strong><div id="pb-bag1" class="pb-bag" aria-hidden="true"></div><small id="pb-info1"></small><span class="pb-fract" id="pb-part1"></span></div>
+      <div><strong>② 次に引く前</strong><div id="pb-bag2" class="pb-bag" aria-hidden="true"></div><small id="pb-info2"></small><span class="pb-fract" id="pb-part2"></span></div>
+    </div>
+  </div>
+  <div class="pb-answer" role="status" aria-atomic="true">
+    <div>2回とも赤になる確率</div>
+    <div id="pb-formula"></div>
+    <div id="pb-exact"></div>
+  </div>
+  <p id="pb-tip"></p>
+  <div class="pb-pad">
+    <div class="pb-flex"><h3>実験で確かめる</h3><button type="button" id="pb-clear">記録を消す</button></div>
+    <p>2回引いて1セット。セットが終わるたびに、玉を全部袋に戻します。ボタンを押すたびに結果が積み上がります。</p>
+    <div class="pb-trials">
+      <button type="button" data-add="10">＋10セット</button>
+      <button type="button" data-add="100">＋100セット</button>
+      <button type="button" data-add="1000">＋1,000セット</button>
+    </div>
+    <div class="pb-flex"><strong>計算で求めた確率</strong><b id="pb-theory"></b></div>
+    <div class="pb-track" aria-hidden="true"><span id="pb-tbar"></span></div>
+    <div class="pb-flex"><strong>実験で赤が2回出た割合</strong><b id="pb-observed"></b></div>
+    <div class="pb-track" aria-hidden="true"><span id="pb-obsbar"></span></div>
+    <p id="pb-live" role="status" aria-atomic="true"></p>
+    <p class="pb-small pb-explain">％は小数第2位を四捨五入して表示します。実験を重ねると割合は計算上の確率に近づきやすくなりますが、毎回近づくとは限りません。</p>
+  </div>
+</div>
+</div>
+<div class="pb-example">
+  <h2>赤3個、青2個の例で比べよう</h2>
+  <p><b>玉を戻さない場合</b>　最初の赤は5個のうち3個。赤を引いた後は、残り4個のうち赤が2個です。両方とも赤になる確率は、3/5 × 2/4 ＝ 3/10（30％）です。</p>
+  <p><b>玉を戻す場合</b>　1回目に引いた赤を戻してから、もう一度混ぜます。2回目も5個のうち赤が3個です。3/5 × 3/5 ＝ 9/25（36％）になります。</p>
+  <p>迷ったら「1回目に赤を引いた後、赤は何個、全部で何個？」と書き出してみましょう。赤を1個、青を2個に変えると、戻さずに2回とも赤を引くことができない理由も見えてきます。</p>
+</div>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('lab'),get=k=>root.querySelector('#pb-'+k);
+const red=get('red'),blue=get('blue');
+let replace=false,r=3,b=2,total=0,hits=0,valid=true;
+const count=x=>x.toLocaleString('ja-JP');
+const percent=x=>(Math.round(x*1000)/10).toFixed(1)+'%';
+const gcd=(x,y)=>y?gcd(y,x%y):x;
+function read(field){
+  const s=field.value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+  const v=/^[0-9]+$/.test(s)?Number(s):0;
+  field.setAttribute('aria-invalid',String(!(v>=1&&v<=10)));
+  return v>=1&&v<=10?v:0;
+}
+function bag(i,a,c){
+  const panel=get('bag'+i);
+  panel.replaceChildren();
+  for(let j=0;j<a+c;j++){
+    const ball=document.createElement('span');
+    ball.className='pb-dot'+(j<a?'':' pb-blue');
+    ball.textContent=j<a?'赤':'青';
+    panel.append(ball);
+  }
+  get('info'+i).textContent='赤'+a+'個・青'+c+'個';
+  get('part'+i).textContent=a+' / '+(a+c);
+}
+function showTrials(){
+  get('observed').textContent=total?percent(hits/total):'未実施';
+  get('obsbar').style.width=(total?100*hits/total:0)+'%';
+  get('live').textContent=total?count(total)+'セット中、2回とも赤だったのは'+count(hits)+'セットです。':'まずは10セット試してみましょう。';
+}
+function clear(){total=hits=0;showTrials()}
+function update(){
+  clear();
+  get('in').setAttribute('aria-pressed',String(replace));
+  get('out').setAttribute('aria-pressed',String(!replace));
+  r=read(red);b=read(blue);valid=!!(r&&b);
+  get('view').hidden=!valid;get('error').hidden=valid;
+  get('error').textContent=valid?'':(!r&&!b?'赤玉と青玉':!r?'赤玉':'青玉')+'の個数を1〜10の整数で入力してください。';
+  if(!valid){get('exact').textContent='';return}
+  const n=r+b,red2=replace?r:r-1,n2=red2+b;
+  bag(1,r,b);bag(2,red2,b);
+  const x=r*red2,y=n*n2,d=gcd(x,y);
+  const frac=x===0?'0':x/d+'/'+y/d;
+  get('formula').textContent=r+'/'+n+' × '+red2+'/'+n2+' ＝ '+frac;
+  get('exact').textContent=get('theory').textContent=percent(x/y);
+  get('tbar').style.width=(100*x/y)+'%';
+  get('tip').textContent=replace?'玉を戻してよく混ぜると、2回目に赤が出る確率は1回目と同じです。':r===1?'赤は1個だけ。戻さないと、2回目に赤はもう残っていません。':'赤を1個引いて戻さないので、赤の数も、玉の総数も1ずつ減ります。';
+}
+function run(amount){
+  if(!valid)return;
+  for(let i=0;i<amount;i++){
+    const first=Math.random()*(r+b)<r;
+    const removed=replace?0:1;
+    const second=Math.random()*(r+b-removed)<r-(first?removed:0);
+    if(first&&second)hits++;
+  }
+  total+=amount;showTrials();
+}
+[red,blue].forEach(x=>x.addEventListener('input',update));
+[false,true].forEach(v=>get(v?'in':'out').onclick=()=>{if(v!==replace){replace=v;update()}});
+root.querySelectorAll('[data-add]').forEach(x=>x.onclick=()=>run(+x.dataset.add));
+get('clear').onclick=clear;
+get('reset').onclick=()=>{red.value='3';blue.value='2';replace=false;update()};
+update();
+})();
+</script>
+</section>
+<section id="quiz" aria-labelledby="sq-title" lang="ja">
+
+<div class="sq-row"><p class="sq-kicker">オリジナル練習問題 ・ 全3問</p><button type="button" class="sq-reset" id="sq-reset">最初からやり直す</button></div>
+<h2 id="sq-title">確率に挑戦しよう</h2>
+<div class="sq-track" aria-hidden="true"><span></span><span></span><span></span></div>
+<p id="sq-count" class="sq-kicker"></p>
+<h3 id="sq-question" tabindex="-1"></h3>
+<div class="sq-choices" role="group" aria-labelledby="sq-question" id="sq-options"></div>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="sq-answer" id="sq-feedback" hidden><strong id="sq-verdict"></strong><p id="sq-reason"></p><p id="sq-math"></p></div></div>
+<p class="sq-note" id="sq-summary" hidden></p>
+<div class="sq-actions" id="sq-actions" hidden><button type="button" id="sq-retry" class="sq-primary" hidden>間違えた問題を解き直す</button><button type="button" id="sq-next" class="sq-primary">次の問題へ</button></div>
+<noscript>練習問題を解くには、ブラウザでJavaScriptを有効にしてください。</noscript>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('quiz'), el=id=>root.querySelector('#sq-'+id);
+const questions=[{"q": "1から8までの整数を書いたカードが1枚ずつあります。どのカードも同じ確率で選ばれるとき、1枚引いて2の倍数または3の倍数が出る確率は？", "a": ["1/8", "1/2", "5/8", "3/4"], "key": 2, "why": ["1/8は2と3の両方の倍数である6だけを数えた確率です。", "2の倍数に加え、3の倍数である3も含めます。", "2と3の両方の倍数である6を1回だけ数えられました。", "2の倍数4枚と3の倍数2枚には、同じ6のカードが含まれます。"], "math": "2の倍数は2、4、6、8。3の倍数は3、6。重なる6を1回だけ数えると、当たりは2、3、4、6、8の5枚。全8枚なので5/8です。"}, {"q": "青玉3個と白玉2個が入った袋から、無作為に1個ずつ、戻さずに2個取り出します。青と白が1個ずつになる確率は？", "a": ["3/5", "3/10", "12/25", "2/5"], "key": 0, "why": ["青から始まる順と白から始まる順を両方数えられました。", "3/10は順番を一方に決めたときの確率です。", "12/25は1個目を袋に戻した場合です。", "2/5は2個が同じ色になる確率です。"], "math": "青→白は3/5×2/4＝3/10。白→青は2/5×3/4＝3/10。どちらの順番でもよいので、3/10＋3/10＝3/5です。"}, {"q": "どの目も同じ確率で出る普通の6面サイコロを、独立に2回振ります。少なくとも1回は6が出る確率は？", "a": ["1/36", "11/36", "1/3", "25/36"], "key": 1, "why": ["1/36は2回とも6が出る確率です。", "2回とも6が出ない場合を全体から引くと、重複を避けられます。", "1/6を2回足すと、2回とも6のときを二重に数えます。", "25/36は2回とも6が出ない確率です。"], "math": "1回で6が出ない確率は5/6。2回とも6が出ない確率は5/6×5/6＝25/36。少なくとも1回は6が出る確率は1−25/36＝11/36です。"}];
+let queue,pos,results,first;
+const all=()=>questions.map((_,i)=>i);
+function track(){root.querySelectorAll('.sq-track span').forEach((s,i)=>{s.className=results[i]===true?'sq-hit':results[i]===false?'sq-miss':queue[pos]===i?'sq-now':''})}
+function show(focus=true){
+ const i=queue[pos],item=questions[i];
+ el('count').textContent=(first?'':'解き直し　')+(pos+1)+' / '+queue.length+'　問題 '+(i+1);
+ el('question').textContent=item.q;el('question').setAttribute('aria-describedby','sq-count');
+ el('options').hidden=false;el('options').replaceChildren();
+ el('actions').hidden=true;el('feedback').hidden=true;el('summary').hidden=true;el('retry').hidden=true;
+ item.a.forEach((n,k)=>{const b=document.createElement('button'),mark=document.createElement('span');b.type='button';b.dataset.choice=k;mark.className='sq-letter';mark.textContent='ABCD'[k];b.append(mark,' '+n+'');b.addEventListener('click',()=>choose(i,k));el('options').append(b)});
+ track();if(focus)el('question').focus();
+}
+function choose(i,k){
+ if(i!==queue[pos]||results[i]!==null)return;
+ const item=questions[i],ok=k===item.key;
+ results[i]=ok;track();
+ Array.from(el('options').children).forEach((b,j)=>{const c=j===item.key,sel=j===k;b.disabled=true;b.className=c?'sq-right':sel?'sq-wrong':'';b.setAttribute('aria-label','ABCD'[j]+' '+item.a[j]+''+(sel?'、あなたの解答':'')+(c?'、正解':''))});
+ el('feedback').classList.toggle('sq-warm',!ok);
+ el('verdict').textContent=(ok?'正解！ ':'あなたの答えは'+item.a[k]+'。正解は')+'ABCD'[item.key]+' の '+item.a[item.key]+' です。';
+ el('reason').textContent=item.why[k];el('math').textContent=item.math;el('feedback').hidden=false;
+ el('next').textContent=pos===queue.length-1?'結果を見る':'次の問題へ';el('actions').hidden=false;
+}
+function finish(){
+ const misses=all().filter(i=>!results[i]);const score=questions.length-misses.length;
+ el('count').textContent=first?'練習結果':'解き直し後の結果';el('question').textContent='全3問中 '+score+'問正解';
+ el('feedback').hidden=true;el('options').hidden=true;
+ el('summary').textContent=misses.length?'問題 '+misses.map(i=>i+1).join('・')+' をもう一度。試行回数を増やし、実際に出た割合と計算上の確率を比べます。':'全問クリア！ どの数字を使ったか、言葉でも説明してみましょう。';
+ el('summary').hidden=false;el('retry').hidden=!misses.length;el('next').hidden=true;el('actions').hidden=!misses.length;el('question').focus();
+}
+function begin(retry=false,focus=true){queue=all().filter(i=>!retry||results[i]===false);if(!queue.length)return;first=!retry;pos=0;results=all().map(i=>queue.includes(i)?null:true);el('next').hidden=false;show(focus)}
+el('next').onclick=()=>{if(results[queue[pos]]==null)return;pos++;if(pos===queue.length)finish();else show()};
+el('retry').onclick=()=>begin(true);el('reset').onclick=()=>begin();begin(false,false);
+})();
+</script>
+</section>
+<div class="jump"><a href="/math-site/spi/">← 5分野から選ぶ</a><a href="/math-site/spi/average-speed/">次は平均の速さを試す →</a></div><section class="finish"><span class="label">次の練習　／　すだ数学</span><h2>別の問題も解いてみよう</h2>
+<p>割合・損益、集合算、場合の数、確率、速さを各2問。解説を読みながら進めるか、5分で挑戦するかを選べます。</p>
+<a href="https://suda-spi-10.recentwalnut128.chatgpt.site/" target="_blank" rel="noopener">無料でSPI非言語10問を試す ↗</a>
+<small>登録不要。別のタブで開きます。このページでの操作は引き継ぎません。</small></section></main>
+<footer><a href="/math-site/">数学の教室に戻る</a>須田 貴之　｜　独自に作成した教材です。試験実施団体とは関係ありません。</footer></body></html>
