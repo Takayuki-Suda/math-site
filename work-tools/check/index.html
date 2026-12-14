@@ -5,15 +5,15 @@
 <link rel="canonical" href="https://takayuki-suda.github.io/math-site/work-tools/check/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#123443;font:16px/1.75 system-ui,'Yu Gothic',sans-serif}main,nav,footer{width:min(940px,92%);margin:auto}nav,footer{padding:22px 0}nav{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}a{color:#006453;text-underline-offset:4px}header{background:#103947;color:white;padding:clamp(19px,4vw,38px);border-radius:20px}h1{font-size:clamp(24px,4.4vw,42px);line-height:1.4;margin:10px 0}header b{color:#ffda80;letter-spacing:.1em}header a{color:white}h2{font-size:1.3rem;margin:0 0 12px}section{margin:22px 0;padding:clamp(14px,3vw,28px);background:white;border-radius:16px;border:1px solid #d4e1dd}summary{cursor:pointer;font-weight:650;padding:14px 3px}details{border-top:1px solid #dce6e4;overflow-wrap:anywhere}details[open]{background:#f0f9f6;padding:0 12px 12px}details p{margin:6px 0}small{color:#35685e;font-weight:500}input,select,button,textarea{font:inherit;border-radius:8px;border:1px solid #789795;padding:9px;color:inherit;background:white;max-width:100%}input,textarea{width:100%}button{cursor:pointer;font-weight:600}button:hover,button[aria-pressed=true],#copy{background:#006759;color:white}#cats,.row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}#cats button{font-size:.92rem}label{display:block;font-weight:bold}#results{margin-top:8px}#results b{color:#096351}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{padding:6px;border-bottom:1px solid #ccded9;text-align:left}th{background:#e8f2ee}#selected{padding:12px;background:#fff6df}textarea{min-height:10em}#routes a{display:block;font-weight:bold;margin-top:14px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d48700}#msg{font-weight:bold}p:last-child{margin-bottom:0}
-</style></head>
+#rules fieldset{min-width:0;margin:14px 0;padding:14px;border:1px solid #a3c5bb;border-radius:12px;overflow-wrap:anywhere}legend{max-width:100%;font-weight:700}#rules label{padding:12px;background:#f3f6f7;margin:8px 0;border-radius:8px;cursor:pointer}#rules input{width:auto;margin-right:9px}#rules label:has(:checked){background:#e0f4ed;box-shadow:inset 4px 0 #04745e}#rules span{display:block;font-weight:400;font-size:.95rem}#tray{position:sticky;bottom:8px;display:block;background:#103947;color:white;padding:9px 14px;border-radius:8px;text-align:center}#tray[hidden]{display:none}#memo{min-height:15em}#rules button{font-size:.9em}#selected{overflow-wrap:anywhere}</style></head>
 <body><nav><a href="../">← 仕事の体験へ</a><span>数学の教室 ／ 須田 貴之</span></nav>
 <main><header><b>Excel × CSV　無料の確認帳</b><h1>表を比べたら、行が増えた。<br>どこから確かめる？</h1>
 <p>症状を選ぶと、確認するポイントと、原因が分かった後の対処が読めます。作業は必ずコピーで。実データの貼り付けは不要です。</p><a href="#example">まず架空の4行で試す ↓</a>　<a href="#routes">道具と依頼の違い ↓</a></header>
-<section><h2>症状から探す</h2><label for="q">キーワード（複数語で絞り込み）</label>
+<section><h2>症状から探す</h2><p>項目を開き「相談メモに追加」を押すと、依頼時に決めることと納品時の確認例を選べます。最大5件まで。再読み込みや画面を閉じる前にメモをコピーしてください。</p><label for="q">キーワード（複数語で絞り込み）</label>
 <input type="search" id="q" placeholder="例　先頭の0" autocomplete="off">
-<div id="cats" aria-label="分野"></div>
+<div class="row" id="quick"><button data-case="C041">先頭の0が消える</button><button data-case="C161">結合で行が増える</button><button data-case="C001">文字化け</button></div><div id="cats" aria-label="分野"></div>
 <div class="row"><button id="reset">条件をクリア</button><a href="cases.tsv" download>全項目の一覧を保存（TSV）</a></div>
-<div role="status" id="count">読み込み中…</div><div id="results"></div><button id="more" hidden>続きを表示</button></section>
+<div id="ruleStatus" role="status">確認例を準備中…</div><div role="status" id="count">読み込み中…</div><div id="results"></div><button id="more" hidden>続きを表示</button><a id="tray" hidden href="#draft"></a></section>
 <section id="example"><h2>ミニ演習 ｜ 4行とも比較していい？</h2>
 <p>商品コードが両方で1行ずつのときだけ単価を比べます。先頭の0はコードの一部です。</p>
 <table><thead><tr><th>旧コード</th><th>旧単価</th><th>新コード</th><th>新単価</th></tr></thead>
@@ -25,17 +25,49 @@
 <a href="https://coconala.com/services/4583057">専用のブラウザ比較ツールを依頼する ｜ 20,000円 ↗</a>Excelファイルの出力を含まない比較ツールです。
 <a href="https://coconala.com/services/4584204">毎月使うExcel出力ツールを依頼する ｜ 100,000円 ↗</a>Windows用Pythonツールの制作。CSV2表から差分・要確認・件数照合の3シートを出力。各1万行・20列以内、キー1列、比較3列まで。月ごとの作業代行は含みません。
 <p>料金・仕様は各販売ページを優先します。確認帳の全症状に各商品が対応するわけではありません。</p></section>
-<section id="draft"><h2>相談用のメモを作る</h2><p id="selected">検索結果から相談したい症状を1つ選べます。</p>
+<section id="draft"><h2>相談用のメモを作る</h2><p>選択肢は仕様を相談するための例です。どちらも合わない場合は「未決」でご相談ください。すべての条件が基本料金に含まれるとは限りません。</p><p id="selected" role="status"></p><div id="rules"></div><a href="#q">別の症状も探す ↑</a>
 <div class="row"><label>1表あたりの最大行数<br><select id="size"><option>未確認</option><option>1,000行以内</option><option>1,001〜10,000行</option><option>10,000行超</option></select></label>
 <label>希望する出力<br><select id="out"><option>相談して決めたい</option><option>ブラウザ表示</option><option>Excelの3シート</option></select></label></div>
 <textarea id="memo" readonly aria-label="相談文"></textarea>
 <button id="copy">相談文をコピー</button> <span role="status" id="msg"></span>
-<p>自動送信されません。貼り付け後は実名・実データを入れず、仮の列名と列数を補ってください。対応可否・見積もりは個別に確認します。</p></section>
+<p>自動送信されません。貼り付け後は実名・実データを入れず、仮の列名と列数を補ってください。対応可否・見積もりは個別に確認します。</p><a href="#routes">道具と依頼先を比較する ↑</a></section>
 </main><footer><a href="../business/">ほかの業務ツールも見る</a>　／　<a href="../../">数学の教室</a></footer>
 <script>
 const $=id=>document.getElementById(id),groups=['すべて','CSVの読み込み','照合キー','比較する値','件数と集計','Excel出力','月次運用'],norm=s=>s.normalize('NFKC').toLowerCase().replaceAll('ゼロ','0'),el=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;return e};
-let data=[],group=0,chosen='',shown=10;
-function draft(){ $('memo').value='Excel・CSVの照合について、テキストでご相談します。\n気になる症状：'+(chosen||'未選択')+'\n各表の規模：'+$('size').value+'\n希望する出力：'+$('out').value+'\n列数・仮のキー名・比較したい列：［追記］\nこの範囲での対応可否と見積もりを教えてください。';$('msg').textContent='' }
+let data=[],group=0,shown=10;
+const picks=new Map(),spec=new Map();
+function draft(){
+ const pending=[...picks.values()].filter(p=>!p.pos).length;
+ $('msg').textContent='';$('selected').textContent=picks.size?'選択 '+picks.size+' / 5件　方針あり '+(picks.size-pending)+'件　未決 '+pending+'件':'検索結果から症状を選んでください。';
+ $('tray').hidden=!picks.size;$('tray').textContent='相談メモへ（'+picks.size+'件・未決'+pending+'件）';
+ const lines=['Excel・CSVの照合について、テキストでご相談します。','各表の規模：'+$('size').value,'希望する出力：'+$('out').value,'列数・仮のキー名・比較したい列：［追記］'];
+ if(picks.size)lines.push('未決の方針：'+pending+'件');
+ for(const [id,{sym,pos}] of picks){
+ const r=spec.get(id);lines.push('',id+' '+sym);
+ if(r){lines.push(r[1]);if(pos)lines.push('希望：'+r[pos],'合格条件案：'+r[pos+1]);else lines.push('未決：'+r[2]+' ／ '+r[4]+' のどちらがよいか相談希望');}
+ }
+ lines.push('','上記について対応可否、追加費用の有無とお見積もりを教えてください。');
+ $('memo').value=lines.join('\n');$('msg').textContent='';
+}
+function renderRules(){
+ $('rules').replaceChildren();
+ for(const [id,p] of picks){
+ let box=el('fieldset',''),r=spec.get(id);
+ box.id='pick'+id;box.tabIndex=-1;box.append(el('legend',id+' '+p.sym));
+ if(r){box.append(el('b',r[1]));
+ for(const n of [2,4,0]){
+ let label=el('label',''),input=el('input','');input.type='radio';input.name='rule'+id;input.value=n;input.checked=p.pos===n;
+ input.onchange=()=>{p.pos=n;draft()};
+ label.append(input,n?r[n]:'未決・相談したい');if(n)label.append(el('span','合格条件案　'+r[n+1]));box.append(label)
+ }}
+ let del=el('button',id+' を外す');del.onclick=()=>{picks.delete(id);renderRules();$('size').focus()};box.append(del);$('rules').append(box);
+ }
+ draft()
+}
+function choose(id,sym){
+ if(!picks.has(id)&&picks.size===5){$('selected').textContent='上限は5件です。不要な項目を外してから追加してください。';$('draft').scrollIntoView();return}
+ if(!picks.has(id))picks.set(id,{sym,pos:0});renderRules();let x=$('pick'+id);if(x){x.focus();x.scrollIntoView({block:'center'})}
+}
 $('size').onchange=$('out').onchange=draft;draft();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('memo').value);$('msg').textContent='コピーしました'}catch{$('memo').select();$('msg').textContent='選択した文章を手動でコピーしてください'}};
 function draw(append=false){
@@ -46,10 +78,16 @@ $('count').textContent=list.length?list.length+'件中 '+Math.min(shown,list.len
 for(const [id,g,s,c,f] of list.slice($('results').childElementCount,shown)){
 let d=el('details',''),h=el('summary','');h.append(el('small',id+'　'+g),el('br',''),s);d.append(h);
 for(let [a,b] of [['確かめ方',c],['対処',f]]){let p=el('p','');p.append(el('b',a+'　'),b);d.append(p)}
-let btn=el('button','この症状を相談メモに入れる');btn.onclick=()=>{chosen=id+' '+s;$('selected').textContent=chosen;draft();$('size').focus();$('draft').scrollIntoView()};d.append(btn);$('results').append(d)}
+let btn=el('button','相談メモに追加（方針を選ぶ）');btn.onclick=()=>choose(id,s);d.append(btn);$('results').append(d)}
 $('more').hidden=shown>=list.length}
 groups.forEach((g,i)=>{let b=el('button',g);b.onclick=()=>{group=i;draw()};$('cats').append(b)});
 $('q').oninput=()=>draw();$('reset').onclick=()=>{group=0;$('q').value='';draw()};$('more').onclick=()=>{shown+=10;draw(true)};
 $('quiz').onclick=e=>{if(e.target.tagName==='BUTTON')$('answer').textContent=(e.target.textContent==='1件'?'正解です。':'正解は1件です。')+'Cだけが800円から820円に変わりました。旧4行は比較1・旧のみ1・重複保留2。新4行は比較1・新のみ1・重複相手の保留1・空欄1。Bを無理に結び付けると、新しい320円が2回登場します。001と1が本当に別かは元の台帳で確認します。'};
+$('quick').onclick=e=>{const key=e.target.dataset.case;if(!key||!data.length)return;group=0;$('q').value=key;draw();const first=$('results').firstElementChild;if(first){first.open=true;first.querySelector('summary').focus()}};
 fetch('cases.tsv').then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>{let a=t.trim().split(/\r?\n/).slice(1).map(l=>l.split('\t'));if(a.length!==300||a.some(r=>r.length!==5))throw Error();data=a;draw()}).catch(()=>{$('count').textContent='一覧を読み込めませんでした。再読み込みするか、TSVを保存してください。'});
+fetch('rules.tsv').then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>{
+let a=t.trim().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
+if(a.length!==300||a.some((r,i)=>r.length!==6||r[0]!=='C'+String(i+1).padStart(3,'0')||r.some(x=>!x.trim())))throw Error();
+a.forEach(r=>spec.set(r[0],r));let link=el('a','全300件の方針と合格条件を保存（TSV）');link.href='rules.tsv';link.download='rules.tsv';$('ruleStatus').replaceChildren();$('ruleStatus').append(link);renderRules()
+}).catch(()=>{$('ruleStatus').textContent='方針の一覧を取得できません。症状だけでメモを作れます。'});
 </script></body></html>
