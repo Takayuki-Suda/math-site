@@ -1,0 +1,247 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI非言語の損益算｜25％上乗せして20％引き。利益は何円？｜数学の教室</title><meta name="description" content="25％上乗せして20％引き。利益は何円？原価・定価・売価を見比べ、利益がゼロになる割引率を探します。解説付き練習3問。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/spi/profit/">
+<meta property="og:title" content="SPI非言語の損益算｜25％上乗せして20％引き。利益は何円？"><meta property="og:description" content="25％上乗せして20％引き。利益は何円？原価・定価・売価を見比べ、利益がゼロになる割引率を探します。解説付き練習3問。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/spi/profit/"><meta property="og:type" content="article">
+<script defer src="/math-site/ga.js"></script><style>
+*{box-sizing:border-box}body{margin:0;color:#102c43;background:#f6f9f9;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}a{color:#006759;text-underline-offset:4px}button,a{touch-action:manipulation}main,nav,footer{width:min(940px,92%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:.88rem}nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#102c43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero,.finish{background:#102c43;color:white;border-radius:22px;padding:clamp(19px,4vw,40px);position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:228px;height:228px;right:-128px;top:-152px;border:22px solid #195165;border-radius:50%;box-shadow:0 0 0 13px #102c43,0 0 0 16px #eab453}.label{color:#93e4d6;font-size:.83rem;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.4;margin:10px 0 14px;letter-spacing:.01em;position:relative}.hero p,.finish p{margin:.4em 0}.hero strong{color:#ffcd69}.hero a{color:#aff3ec;display:inline-block;margin-top:10px;font-size:.92rem}.ex{padding:0 clamp(4px,2.6vw,28px)}.ex h2,.finish h2{font-size:clamp(1.25rem,3.3vw,1.65rem);line-height:1.5;margin:8px 0}.ex p{margin:.6em 0}.rule{border-left:4px solid #00796c;padding:9px 16px;background:#e2f4ef;font-weight:750}.ex details{padding:14px 0;border-bottom:1px solid #ccdddf}.ex summary{cursor:pointer;color:#006759;font-weight:700}.finish a{display:inline-block;background:#ffcb62;color:#102c43;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px}.finish small{display:block;color:#d5e3ec;margin-top:10px}footer{padding:25px 0 38px;font-size:.85rem}footer a{display:inline-block;margin-right:1em}a:focus-visible,summary:focus-visible{outline:3px solid #db8420;outline-offset:3px}
+#lab{margin:26px auto}#quiz,#lab{scroll-margin-top:14px}
+.jump{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0;font-weight:bold}
+.jump a{padding:10px 0}.label{position:relative}.hero h1{text-wrap:balance;font-size:clamp(1.52rem,4.2vw,2.5rem)}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.topic{display:flex;flex-direction:column;box-shadow:0 5px 20px #122e4510;border:1px solid #cee1e0;border-radius:19px;padding:clamp(17px,3.4vw,28px);background:white;text-decoration:none;color:#102c43}
+.topic:focus-visible,.topic:hover{border-color:#00796c;box-shadow:0 6px 19px #00796c20}
+.topic svg{width:124px;height:66px;margin-left:auto}.topic .visual{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.topic span{font-weight:bold;color:#00695d;font-size:.91rem}
+.topic h2{line-height:1.55;margin:12px 0 6px;font-size:1.26rem}
+.topic p{margin:0 0 14px;color:#405a6d;font-size:.96rem}
+.topic b{margin-top:auto;color:#00695d;font-size:.94rem}
+@media(max-width:670px){.topics{grid-template-columns:1fr}.topic svg{width:100px}.jump a{padding:4px}.hero h1{line-height:1.6}}
+
+#lab{--pl-ink:#102c43;--pl-green:#00695f;--pl-edge:#cbdfdf;color:var(--pl-ink);font-variant-numeric:tabular-nums;line-height:1.75;margin:1.7rem auto;max-width:940px;scroll-margin-top:18px}
+#lab *{box-sizing:border-box}
+#lab [hidden]{display:none!important}
+#lab p,#lab h2,#lab h3{margin:0;padding:0;border:0;color:inherit}
+#lab h2{font-size:clamp(1.2rem,3.6vw,1.5rem);line-height:1.5}
+#lab h3{font-size:1.05rem}
+#lab .pl-shell{border-radius:22px;border:1px solid var(--pl-edge);overflow:hidden;background:#fff;box-shadow:0 12px 35px #1039470d}
+#lab .pl-controls,#lab .pl-bars,#lab .pl-balance{padding:clamp(16px,3.5vw,30px)}
+#lab .pl-controls{background:#ecf7f4;border-bottom:1px solid var(--pl-edge)}
+#lab .pl-line{display:flex;gap:4px 12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#lab button,#lab input{font:inherit;color:inherit;min-height:44px;background:#fff;border:1px solid #94bdb9;border-radius:9px}
+#lab button{font-size:.86rem;font-weight:700;cursor:pointer;color:var(--pl-green);padding:6px 12px}
+#lab button:hover{background:#d5ede8}
+#lab input{display:block;font-size:1.19rem;width:100%;min-width:0;padding:5px 9px;font-weight:700;text-align:right}
+#lab input[aria-invalid=true]{border:2px solid #aa3c18}
+#lab :is(input,button):focus-visible{outline:3px solid #06776b;outline-offset:3px}
+#lab .pl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:16px}
+#lab .pl-grid label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 6px;font-size:.92rem;font-weight:700}
+#lab .pl-grid label:first-child{grid-column:1/-1}
+#lab .pl-grid label span{grid-column:1/-1}
+#lab small{display:block;font-size:.82rem;color:#455e6a}
+#lab #pl-error{padding-top:12px;font-weight:700;color:#962e0a}
+#lab .pl-row{margin-top:15px}
+#lab .pl-scale{height:20px;border-radius:4px;background:#edf2f5;position:relative;margin:5px 0;overflow:hidden}
+#lab .pl-scale i{height:100%;display:block;background:#46627b}
+#lab .pl-scale:after{content:"";position:absolute;left:var(--pl-mark,80%);margin-left:-2px;top:0;height:100%;border-left:2px dashed #0b2438;box-shadow:1px 0 0 #fff}
+#lab #pl-markup-bar{background:#efb640}
+#lab #pl-sale-bar{background:#00796c}
+#lab .pl-loss #pl-sale-bar{background:#b34b2f}
+#lab .pl-balance{background:#102c43;color:white;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow-wrap:anywhere}
+#lab .pl-number{font-size:clamp(1.45rem,4.5vw,2.05rem);font-weight:800;line-height:1.35;color:#93eddc}
+#lab .pl-loss .pl-number{color:#ffc7b6}
+#lab .pl-balance .pl-formula{font-size:.91rem;border-top:1px solid #456173;padding-top:12px}
+#lab .pl-note{padding:14px clamp(16px,3.5vw,30px);background:#fff8e7;border-top:1px solid #f1dfb6}
+#lab .pl-example{margin-top:28px;padding:0 clamp(4px,2.6vw,26px)}
+#lab .pl-example p{margin:.62em 0}
+#lab .pl-rule{border-left:4px solid #00796c;background:#e3f4ee;padding:12px 15px}
+@media(min-width:620px){#lab .pl-grid{grid-template-columns:1.2fr 1fr 1fr}#lab .pl-grid label:first-child{grid-column:auto}}
+@media(min-width:760px){#lab .pl-main{display:grid;grid-template-columns:1.26fr 1fr}}
+
+#quiz{max-width:940px;margin:clamp(28px,5vw,54px) auto;padding:clamp(16px,4vw,34px);background:#fff;color:#102c43;border:1px solid #d6e4e7;border-radius:22px;line-height:1.75;scroll-margin-top:6rem;font-variant-numeric:tabular-nums}
+#quiz *{box-sizing:border-box}
+#quiz [hidden]{display:none!important}
+#quiz h2,#quiz h3,#quiz p{margin:0;color:inherit}
+#quiz h2{font-size:clamp(1.24rem,3vw,1.6rem);line-height:1.45;text-align:left}
+#quiz .sq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#quiz .sq-kicker{color:#006e62;font-size:.86rem;letter-spacing:.05em;font-weight:700}
+#quiz button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;border-radius:12px;cursor:pointer;background:#fff;color:#102c43;border:1px solid #bccfd4;box-shadow:none;font:inherit;font-weight:700;line-height:1.45;white-space:normal;touch-action:manipulation}
+#quiz button:focus-visible,#quiz h3:focus-visible{outline:3px solid #00796c;outline-offset:4px}
+#quiz button.sq-reset{border:0;padding:6px 2px;background:none;color:#386074;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+#quiz .sq-track{display:flex;gap:6px;margin:16px 0 20px}
+#quiz .sq-track span{flex:1;height:6px;border-radius:6px;background:#e3edef}
+#quiz .sq-track .sq-now{background:#e6a12c}
+#quiz .sq-track .sq-hit{background:#00796c}
+#quiz .sq-track .sq-miss{background:#ae6536}
+#quiz h3{font-size:clamp(1.03rem,2.2vw,1.2rem);line-height:1.75;scroll-margin-top:8rem}
+#quiz .sq-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#quiz .sq-choices button{padding:14px 10px;gap:8px;justify-content:flex-start}
+#quiz .sq-letter{width:1.8em;height:1.8em;display:grid;place-items:center;background:#ecf3f5;border-radius:50%;font-size:.85em;flex-shrink:0}
+#quiz button:disabled{opacity:1;cursor:default;color:#526a7a}
+#quiz .sq-choices button.sq-right{background:#e7f6f2;border:2px solid #00796c;color:#00584d}
+#quiz .sq-choices button.sq-wrong{background:#fff5e6;border:2px solid #a55b25;color:#733c16}
+#quiz .sq-answer{background:#eff7f6;border-radius:12px;padding:15px 18px;margin-top:16px;overflow-wrap:anywhere}
+#quiz .sq-answer strong{display:block;color:#005e53}
+#quiz .sq-answer p{font-size:.96rem;margin-top:6px}
+#quiz .sq-answer.sq-warm{background:#fff6e7}
+#quiz .sq-answer.sq-warm strong{color:#84400e}
+#quiz .sq-note{margin:12px 0 0;font-size:.95rem}
+#quiz .sq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+#quiz button.sq-primary{background:#00796c;border-color:#00796c;color:white}
+@media(hover:hover){#quiz button:not(:disabled):hover{border-color:#00796c;background:#eff9f7;color:#005e53}#quiz button.sq-primary:hover{background:#005c52;color:white}}
+@media(max-width:380px){#quiz .sq-choices{grid-template-columns:1fr}#quiz .sq-actions button{width:100%}}
+</style></head><body>
+<nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>数学の教室</a><a href="/math-site/spi/">SPIの5分野へ</a></nav>
+<main><header class="hero"><span class="label">SPI 非言語　／　損益算</span><h1>25％上乗せして20％引き。利益は何円？</h1><p>原価・定価・売価を見比べ、利益がゼロになる割引率を探します。 登録不要です。</p><a href="#quiz">練習3問へ ↓</a></header><section id="lab" aria-labelledby="pl-title">
+
+<div class="pl-shell">
+  <div class="pl-controls">
+    <div class="pl-line"><h2 id="pl-title">上乗せと値引きを比べよう</h2><button id="pl-reset" type="button">最初に戻す</button></div>
+    <div class="pl-grid">
+      <label><span>原価</span><input id="pl-cost" inputmode="numeric" value="1000" autocomplete="off" aria-describedby="pl-cost-hint pl-error">円</label>
+      <label><span>上乗せ率</span><input id="pl-up" inputmode="numeric" value="25" autocomplete="off" aria-describedby="pl-up-hint pl-error">％</label>
+      <label><span>値引き率</span><input id="pl-off" inputmode="numeric" value="20" autocomplete="off" aria-describedby="pl-off-hint pl-error">％</label>
+    </div>
+    <small style="margin-top:12px"><span id="pl-cost-hint">原価は1円〜1,000,000円</span>、<span id="pl-up-hint">上乗せ率は0〜200％</span>、<span id="pl-off-hint">値引き率は0〜100％</span>の整数で入力してください。</small>
+    <p id="pl-error" role="alert" hidden></p>
+  </div>
+  <div id="pl-output">
+    <div class="pl-main">
+      <div class="pl-bars">
+        <h3>金額の変化</h3>
+        <small>破線は原価の位置です。売価と比べてみましょう。</small>
+        <div class="pl-row">
+          <div class="pl-line"><span>① 原価</span><b id="pl-first">1,000円</b></div>
+          <div class="pl-scale" aria-hidden="true"><i id="pl-cost-bar" style="width:80%"></i></div>
+        </div>
+        <div class="pl-row">
+          <div class="pl-line"><span>② 定価</span><b id="pl-list">1,250円</b></div>
+          <div class="pl-scale" aria-hidden="true"><i id="pl-markup-bar" style="width:100%"></i></div>
+          <small id="pl-increase">原価の25％にあたる250円を上乗せ</small>
+        </div>
+        <div class="pl-row">
+          <div class="pl-line"><span>③ 売価</span><b id="pl-sale">1,000円</b></div>
+          <div class="pl-scale" aria-hidden="true"><i id="pl-sale-bar" style="width:80%"></i></div>
+          <small id="pl-discount">定価の20％にあたる250円を値引き</small>
+        </div>
+      </div>
+      <div class="pl-balance" aria-live="polite" aria-atomic="true">
+        <strong id="pl-state">原価と売価が同じ</strong>
+        <p class="pl-number" id="pl-amount">利益 0円</p>
+        <p id="pl-rate">原価に対する利益率 0％</p>
+        <p class="pl-formula" id="pl-eq">1,000 × 1.25 × 0.8 ＝ 1,000円</p>
+        <p id="pl-diff">売価 1,000円 − 原価 1,000円 ＝ 0円</p>
+      </div>
+    </div>
+    <div class="pl-note"><b>利益が0円になる値引き率</b><p id="pl-limit">250 ÷ 1,250 × 100 ＝ 20％</p><small>上乗せ額を定価で割って百分率にします。「約」は小数第3位を四捨五入した目安です。金額は1円未満も残し、税や経費は考えません。</small></div>
+  </div>
+</div>
+<div class="pl-example">
+  <h2>25％上乗せして20％引き。なぜ利益は5％にならない？</h2>
+  <p>原価1,000円のノートを仕入れたとします。原価の25％は250円なので、定価は1,250円です。ここで「2割引き」の札を付けました。何円引きでしょうか。</p>
+  <p>値引きの基準は<b>定価の1,250円</b>です。1割は125円、2割は250円。上乗せした250円がちょうど消えて、売価は1,000円に戻ります。</p>
+  <div class="pl-rule"><b>定価</b> ＝ 原価 ×（1 ＋ 上乗せ率）<br><b>売価</b> ＝ 定価 ×（1 − 値引き率）<br><b>利益</b> ＝ 売価 − 原価<br><small>式に入れるときは、25％なら0.25、20％なら0.2に直します。</small></div>
+  <p>原価が書かれていない問題で、利益率だけを知りたいときは、原価を100円と置くと簡単です。100 × 1.25 × 0.8 ＝ 100。上乗せ率と値引き率の<b>基準になる金額</b>を見分けるのがコツです。</p>
+</div>
+<script>
+(()=>{
+ 'use strict';
+ const root=document.getElementById('lab'), el=id=>root.querySelector('#pl-'+id), show=(id,s)=>el(id).textContent=s;
+ const specs=[['cost','原価',1,1000000],['up','上乗せ率',0,200],['off','値引き率',0,100]];
+ const fmt=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:4});
+ const money=t=>(t<0?'−':'')+fmt(Math.abs(t)/10000)+'円';
+ function update(){
+   const invalid=[];
+   const [c,u,d]=specs.map(([id,label,min,max])=>{
+     const input=el(id), s=input.value.trim().replace(/[０-９]/g,a=>String.fromCharCode(a.charCodeAt(0)-65248));
+     const n=/^[0-9]+$/.test(s)?Number(s):NaN;
+     const ok=n>=min&&n<=max;
+     input.setAttribute('aria-invalid',String(!ok));
+     if(!ok) invalid.push(label+'は'+fmt(min)+'〜'+fmt(max)+'の整数');
+     return n;
+   });
+   el('output').hidden=!!invalid.length;
+   el('error').hidden=!invalid.length;
+   show('error',invalid.length?invalid.join('、')+'で入力してください。':'');
+   if(invalid.length)return;
+   // Exact units of 0.0001 yen. Both percentages are whole numbers.
+   const cost=c*10000, list=c*(100+u)*100, sale=c*(100+u)*(100-d);
+   const delta=sale-cost, rate=((100+u)*(100-d)-10000)/100;
+   show('first',money(cost));show('list',money(list));show('sale',money(sale));
+   show('increase','原価の'+u+'％にあたる'+money(list-cost)+'を上乗せ');
+   show('discount','定価の'+d+'％にあたる'+money(list-sale)+'を値引き');
+   const mark=100*cost/list+'%';
+   el('output').style.setProperty('--pl-mark',mark);
+   el('cost-bar').style.width=mark;
+   el('sale-bar').style.width=100-d+'%';
+   el('output').classList.toggle('pl-loss',delta<0);
+   show('state',delta===0?'原価と売価が同じ':delta>0?'売価が原価を上回る':'売価が原価を下回る');
+   show('amount',(delta<0?'損失 ':'利益 ')+money(Math.abs(delta)));
+   show('rate','原価に対する利益率 '+(rate<0?'−':'')+fmt(Math.abs(rate))+'％');
+   show('eq',fmt(c)+' × '+fmt((100+u)/100)+' × '+fmt((100-d)/100)+' ＝ '+money(sale));
+   show('diff','売価 '+money(sale)+' − 原価 '+money(cost)+' ＝ '+money(delta));
+   const exact=(10000*u)%(100+u)===0;
+   show('limit',fmt((list-cost)/10000)+' ÷ '+fmt(list/10000)+' × 100'+(exact?' ＝ ':'　約')+fmt(Math.round(10000*u/(100+u))/100)+'％');
+ }
+ specs.forEach(([id])=>el(id).addEventListener('input',update));
+ el('reset').addEventListener('click',()=>{el('cost').value='1000';el('up').value='25';el('off').value='20';update()});
+ update();
+})();
+</script>
+</section>
+<section id="quiz" aria-labelledby="sq-title" lang="ja">
+
+<div class="sq-row"><p class="sq-kicker">オリジナル練習問題 ・ 全3問</p><button type="button" class="sq-reset" id="sq-reset">最初からやり直す</button></div>
+<h2 id="sq-title">損益算に挑戦しよう</h2>
+<div class="sq-track" aria-hidden="true"><span></span><span></span><span></span></div>
+<p id="sq-count" class="sq-kicker"></p>
+<h3 id="sq-question" tabindex="-1"></h3>
+<div class="sq-choices" role="group" aria-labelledby="sq-question" id="sq-options"></div>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="sq-answer" id="sq-feedback" hidden><strong id="sq-verdict"></strong><p id="sq-reason"></p><p id="sq-math"></p></div></div>
+<p class="sq-note" id="sq-summary" hidden></p>
+<div class="sq-actions" id="sq-actions" hidden><button type="button" id="sq-retry" class="sq-primary" hidden>間違えた問題を解き直す</button><button type="button" id="sq-next" class="sq-primary">次の問題へ</button></div>
+<noscript>練習問題を解くには、ブラウザでJavaScriptを有効にしてください。</noscript>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('quiz'), el=id=>root.querySelector('#sq-'+id);
+const questions=[{"q": "原価800円の商品に、原価の30％を上乗せして定価を付けました。定価の10％引きで1個売ると、利益はいくらですか。ほかの費用はかかりません。", "a": ["104円", "136円", "160円", "240円"], "key": 1, "why": ["104円は定価から値引きした金額です。", "上乗せと値引きで、割合の基準になる金額を正しく変えられました。", "30％と10％をそのまま引くと、値引きの基準まで原価になってしまいます。", "240円は定価で売ったときの利益です。値引き分を引きましょう。"], "math": "定価は800×1.3＝1,040円。売価は1,040×0.9＝936円。利益は売価から原価を引いて、936−800＝136円です。"}, {"q": "ある商品には原価の20％を上乗せして定価を付けています。定価の25％引きで売ったところ、売価は1,800円でした。原価はいくらですか。", "a": ["1,500円", "1,875円", "2,400円", "2,000円"], "key": 3, "why": ["売価を1.2で割る前に、値引き前の定価を求めましょう。", "25％引きを元に戻すには、売価を1.25倍するのではなく0.75で割ります。", "2,400円は定価です。原価に20％を上乗せした金額ですね。", "値引きと上乗せを、逆の順序でたどれています。"], "math": "売価は定価の75％なので、定価は1,800÷0.75＝2,400円。定価は原価の120％なので、原価は2,400÷1.2＝2,000円です。"}, {"q": "1個400円で30個仕入れ、20個を1個500円、残りを1個350円で売り切りました。仕入れ総額に対する利益の割合は何％ですか。ほかの費用はかかりません。", "a": ["12.5％", "6.25％", "25％", "約16.67％"], "key": 0, "why": ["販売個数の違いも含めて、全体の利益を計算できました。", "2種類の売価を単純に平均すると、同じ個数ずつ売った計算になります。", "25％は500円で売った分だけの利益率です。", "500円で売った20個の利益から、350円で売った10個の損失を引きましょう。"], "math": "仕入れ総額は400×30＝12,000円。売上は500×20＋350×10＝13,500円。利益は1,500円なので、1,500÷12,000×100＝12.5％です。"}];
+let queue,pos,results,first;
+const all=()=>questions.map((_,i)=>i);
+function track(){root.querySelectorAll('.sq-track span').forEach((s,i)=>{s.className=results[i]===true?'sq-hit':results[i]===false?'sq-miss':queue[pos]===i?'sq-now':''})}
+function show(focus=true){
+ const i=queue[pos],item=questions[i];
+ el('count').textContent=(first?'':'解き直し　')+(pos+1)+' / '+queue.length+'　問題 '+(i+1);
+ el('question').textContent=item.q;el('question').setAttribute('aria-describedby','sq-count');
+ el('options').hidden=false;el('options').replaceChildren();
+ el('actions').hidden=true;el('feedback').hidden=true;el('summary').hidden=true;el('retry').hidden=true;
+ item.a.forEach((n,k)=>{const b=document.createElement('button'),mark=document.createElement('span');b.type='button';b.dataset.choice=k;mark.className='sq-letter';mark.textContent='ABCD'[k];b.append(mark,' '+n+'');b.addEventListener('click',()=>choose(i,k));el('options').append(b)});
+ track();if(focus)el('question').focus();
+}
+function choose(i,k){
+ if(i!==queue[pos]||results[i]!==null)return;
+ const item=questions[i],ok=k===item.key;
+ results[i]=ok;track();
+ Array.from(el('options').children).forEach((b,j)=>{const c=j===item.key,sel=j===k;b.disabled=true;b.className=c?'sq-right':sel?'sq-wrong':'';b.setAttribute('aria-label','ABCD'[j]+' '+item.a[j]+''+(sel?'、あなたの解答':'')+(c?'、正解':''))});
+ el('feedback').classList.toggle('sq-warm',!ok);
+ el('verdict').textContent=(ok?'正解！ ':'あなたの答えは'+item.a[k]+'。正解は')+'ABCD'[item.key]+' の '+item.a[item.key]+' です。';
+ el('reason').textContent=item.why[k];el('math').textContent=item.math;el('feedback').hidden=false;
+ el('next').textContent=pos===queue.length-1?'結果を見る':'次の問題へ';el('actions').hidden=false;
+}
+function finish(){
+ const misses=all().filter(i=>!results[i]);const score=questions.length-misses.length;
+ el('count').textContent=first?'練習結果':'解き直し後の結果';el('question').textContent='全3問中 '+score+'問正解';
+ el('feedback').hidden=true;el('options').hidden=true;
+ el('summary').textContent=misses.length?'問題 '+misses.map(i=>i+1).join('・')+' をもう一度。上乗せの基準は原価、値引きの基準は定価です。':'全問クリア！ どの数字を使ったか、言葉でも説明してみましょう。';
+ el('summary').hidden=false;el('retry').hidden=!misses.length;el('next').hidden=true;el('actions').hidden=!misses.length;el('question').focus();
+}
+function begin(retry=false,focus=true){queue=all().filter(i=>!retry||results[i]===false);if(!queue.length)return;first=!retry;pos=0;results=all().map(i=>queue.includes(i)?null:true);el('next').hidden=false;show(focus)}
+el('next').onclick=()=>{if(results[queue[pos]]==null)return;pos++;if(pos===queue.length)finish();else show()};
+el('retry').onclick=()=>begin(true);el('reset').onclick=()=>begin();begin(false,false);
+})();
+</script>
+</section>
+<div class="jump"><a href="/math-site/spi/">← 5分野から選ぶ</a><a href="/math-site/spi/sets/">次は集合算を試す →</a></div><section class="finish"><span class="label">次の練習　／　すだ数学</span><h2>別の問題も解いてみよう</h2>
+<p>割合・損益、集合算、場合の数、確率、速さを各2問。解説を読みながら進めるか、5分で挑戦するかを選べます。</p>
+<a href="https://suda-spi-10.recentwalnut128.chatgpt.site/" target="_blank" rel="noopener">無料でSPI非言語10問を試す ↗</a>
+<small>登録不要。別のタブで開きます。このページでの操作は引き継ぎません。</small></section></main>
+<footer><a href="/math-site/">数学の教室に戻る</a>須田 貴之　｜　独自に作成した教材です。試験実施団体とは関係ありません。</footer></body></html>
