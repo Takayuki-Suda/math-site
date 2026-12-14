@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大学数学の証明添削見本｜すだ数学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.85 "Yu Gothic",sans-serif;background:#f2f5f2;color:#1b3448}article{width:min(830px,96%);margin:1.5em auto;padding:clamp(14px,4vw,42px);background:white;border-top:6px solid #006456}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#006456;font-weight:bold}h1{font-size:clamp(23px,4vw,31px);line-height:1.4}h2{font-size:20px;margin:1em 0 .4em}p{margin:.4em 0}aside{background:#e7f3ed;padding:.7em 1em}b{color:#006456}mark{background:#ffeaac}li{padding-left:.2em}code{font:1.1em Georgia,serif}details{margin:1em 0}summary{cursor:pointer;color:#006456;font-weight:bold}button{padding:7px 12px;background:white;border:1px solid #aebdc3;border-radius:7px;cursor:pointer;color:inherit}footer{margin-top:1em;border-top:1px solid #ccd3d2;padding-top:1em;color:#486071;font-size:13px}@media print{body{background:white;font-size:10pt;line-height:1.55}article{margin:0;padding:8px;width:100%}h1{font-size:17pt}h2{font-size:13pt}button{display:none}details{display:none}footer{font-size:9pt}}</style><nav style="padding:12px;background:white"><a style="color:#135275" href="/math-site/spi/">すだ数学 ｜ 無料教材一覧へ</a></nav>
+<article><header>すだ数学　／　自主制作・線形代数 <button onclick="print()">添削例を印刷</button></header>
+<h1>「0になるのは零ベクトルだけ」から、<br>なぜ単射といえるのか</h1>
+<p>架空の答案を、どこまで書けたか、次に何を示せばよいかに分けて読みます。</p>
+<aside><b>問題</b><p>実ベクトル空間 <code>V, W</code> の間の線形写像 <code>T : V → W</code> が <code>ker T = {0}</code> を満たすとき、<code>T</code> が単射であることを示してください。</p></aside>
+<h2>1　答案のどこを直す？</h2>
+<ol><li><code>T(v) = 0</code> と仮定する。</li><li><code>ker T = {0}</code> だから <code>v = 0</code> である。</li><li><mark>よって <code>T</code> は単射である。</mark></li></ol>
+<p><b>1〜2行目</b>　核の意味を正確に使えています。核とは、写した先が零ベクトルになるような入力を集めた集合です。</p>
+<p><b>3行目</b>　単射の定義から証明するなら、ここに理由が必要です。単射は「同じ出力をもつ二つの入力は必ず等しい」という性質です。今は出力が0の場合に限って話をしています。</p>
+<h2>2　今ある道具を使うには</h2>
+<p>二つの入力 <code>u, v</code> が同じ出力をもつと仮定します。両辺を引くと <code>T(u) − T(v) = 0</code>。この0を、答案の2行目で使える形に変えてみましょう。</p>
+<aside><b>橋渡しになる一行</b><p><code>T(u − v) = T(u) − T(v) = 0</code></p><p>最初の等号で線形性を使います。つまり、1行目の入力として選ぶべきものは <code>u − v</code> でした。</p></aside>
+<h2>3　自分で書き直すときの見本</h2>
+<p>任意の <code>u, v ∈ V</code> について <code>T(u) = T(v)</code> とする。線形性より <code>T(u − v) = 0</code>。よって <code>u − v ∈ ker T = {0}</code> である。したがって <code>u − v = 0</code>、すなわち <code>u = v</code> が成り立つ。これで <code>T</code> は単射である。</p>
+<h2>4　もう一歩</h2><p>一般の関数でも、0になる入力が0だけなら単射でしょうか。<code>f(x) = x²</code> を実数全体で考え、1と−1を代入してみましょう。</p>
+<details><summary>答えと理由を見る</summary><p><code>f(1) = f(−1) = 1</code> なので単射ではありません。0になる入力は0だけですが、この関数は線形ではありません。実際に <code>f(1−(−1)) = 4</code>、一方で <code>f(1) − f(−1) = 0</code> です。</p></details>
+<footer>すだ数学｜須田貴之　この例は定義から示す練習です。核と単射の同値を既習の定理として引用できる課題では、必要な説明の長さが変わります。</footer></article></html>
