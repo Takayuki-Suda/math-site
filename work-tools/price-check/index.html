@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excelの価格表を新旧比較｜2列を貼って差額・重複を確認する無料ツール｜須田貴之</title>
+<meta name="description" content="Excelの「商品コード・単価」を先月と今月の2表からコピー。並び順が違っても値上げ・値下げ・追加候補・削除候補・重複を区別します。各20行まで。見本つき、登録不要。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/work-tools/price-check/">
+<meta property="og:title" content="3行とも金額が違う。値上げは何件？｜無料の価格表比較">
+<meta property="og:description" content="商品コードと単価の2列で、新旧の差額をその場で確認。重複があれば両方の金額を残します。">
+<meta property="og:url" content="https://takayuki-suda.github.io/math-site/work-tools/price-check/">
+<meta property="og:type" content="website">
+<script defer src="/math-site/ga.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#143b37;font:16px/1.7 system-ui,"Yu Gothic",sans-serif}main{width:min(940px,93%);margin:auto;padding-bottom:40px}
+nav,.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}nav{padding:16px 0;border-bottom:1px solid #bdccc3;font-size:14px}
+a{color:#006257;text-underline-offset:4px;font-weight:700}h1{font-size:clamp(29px,5vw,50px);line-height:1.26;letter-spacing:-.04em;margin:25px 0 12px}h1 span{color:#007368;display:inline-block}
+h2{font-size:clamp(20px,3vw,26px);margin:0}p{margin:8px 0 14px}section{padding:clamp(14px,3vw,26px);background:white;border:1px solid #d4dfd9;border-radius:17px;margin:16px 0}
+label{display:block;font-weight:bold}textarea{color:#123f37;background:#f7faf9;display:block;font:17px/1.48 Consolas,monospace;tab-size:10;border:1px solid #89a69e;width:100%;padding:9px;border-radius:7px;resize:vertical;margin-top:6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.cols>*{min-width:0}
+small,.note{font-size:14px;color:#405e58}button,.go{color:#fff;font:inherit;font-weight:bold;border-radius:9px;cursor:pointer;background:#00675b;border:1px solid #00675b;padding:9px 15px;min-height:44px;display:inline-block;text-decoration:none}
+button.alt{font-size:14px;background:white;color:#00594e;padding:7px 10px}button:hover,.go:hover{box-shadow:0 0 0 2px #588e82}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #bf6413;outline-offset:3px}summary{cursor:pointer;font-weight:bold}
+table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid #d2dfd8;text-align:right;overflow-wrap:anywhere}th:first-child{text-align:left;width:21%}th:last-child{width:30%}thead{background:#edf5f2}tr[data-kind="要確認"]{background:#fff3ca}tr[data-kind="値上げ"] td:last-child,tr[data-kind="値下げ"] td:last-child{font-weight:bold;color:#005952}
+#summary{font-weight:700}#error{color:#a33518;font-weight:bold}#next{background:#103e3a;color:white}#next .go{background:#ffdb89;color:#143b37}#next a:not(.go){color:#bcf7e3}
+@media(max-width:580px){.cols{grid-template-columns:1fr;gap:9px}textarea{height:104px}td,th{font-size:13px}body{font-size:15px}.bar{gap:6px}nav{font-size:13px}.go{width:100%;text-align:center}}
+@media print{body{background:white}nav,button,#next,#entry,footer,details{display:none}section{border:0;padding:0}tr{break-inside:avoid}}
+</style></head><body><main>
+<nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
+<h1>価格表を貼って、<span>差額を見つける。</span></h1>
+<p>Excelの「商品コード」と「単価」を、見出しを除いて2列ずつコピー。行の順番が変わっても、同じコード同士を比べます。</p>
+<section id="entry">
+<div class="bar"><h2>新旧の価格表</h2><div><button class="alt" id="swap">重複の見本へ</button> <button class="alt" id="clear">両方空にする</button></div></div>
+<p class="note">各20行まで・登録不要。計算はブラウザ内で行います。社外秘や個人情報は貼らず、架空のコードでお試しください。</p>
+<div class="cols">
+<label>先月　<small>コード・単価（円）</small><textarea id="old" autocomplete="off" spellcheck="false" rows="4" wrap="off"></textarea></label>
+<label>今月　<small>コード・単価（円）</small><textarea id="now" autocomplete="off" spellcheck="false" rows="4" wrap="off"></textarea></label>
+</div>
+<div class="bar"><button id="compare">この2表を比較する ↓</button><small>手入力なら A01,300 のように半角カンマで区切ります。</small></div>
+<div id="error" role="alert"></div>
+<details style="margin-top:12px"><summary>貼り付け形式と照合ルール</summary>
+<p>各行はタブまたは半角カンマで区切ります。コードは半角英数字・ハイフン・アンダースコアの1〜32文字。大文字と小文字、001と1は区別します。単価は0〜999999999の半角整数です。通貨記号や桁区切り、見出し、空行は除いてください。</p>
+<p>どちらかでコードが重なると「要確認」。片方だけなら追加・削除の候補です。両方に1行ずつある場合だけ、今月の単価から先月の単価を引きます。販売数や売上の差は分かりません。</p></details>
+</section>
+<section id="results" tabindex="-1" hidden>
+<div class="bar"><h2>コード別の比較結果</h2><button class="alt" id="print">結果を印刷・PDF保存</button></div>
+<p id="summary" aria-live="polite"></p>
+<table aria-label="商品コードごとの単価と差額（円）"><thead><tr><th>コード</th><th>先月</th><th>今月</th><th>判定・差額</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="help" class="note"></p>
+</section>
+<section id="next"><h2>来月も同じ比較をする方へ</h2>
+<p>自社の列名やルールに合わせて、差分をCSVに残す専用ツールの制作を相談できます。最初は架空の列名と、およその行数だけで十分です。</p>
+<a class="go" data-step="custom" href="../business/#consult">相談文の例と制作料金を見る →</a>
+<p>自分で使える既製品を探している方は、<a data-step="shop" href="../business/#shop">買い切りツールの対応範囲を見る</a></p></section>
+<footer><b>判定に迷ったときは</b><p><a href="../guides/duplicate-key.html">同じ商品に2つの価格があったら？</a>　<a href="../guides/leading-zero.html">「0007」が「7」になったら？</a></p>
+<small>このページではサイトのアクセス解析を利用しています。比較欄の内容・計算結果を解析イベントには含めません。見本の切替やページの再読み込みで、入力内容は失われます。</small></footer>
+<noscript>比較にはJavaScriptを有効にしてください。</noscript>
+</main><script>
+'use strict';
+function parsePrices(raw,label){
+ const lines=raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n');
+ if(!raw.trim()||lines.length>20)throw Error(label+'の表は1〜20行で入力してください。');
+ const data=new Map();
+ lines.forEach((line,i)=>{
+  const parts=line.split(/[\t,]/),id=parts[0],yen=parts[1];
+  if(parts.length!==2||!/^[-A-Za-z0-9_]{1,32}$/.test(id)||!/^\d{1,9}$/.test(yen))throw Error(label+'の'+(i+1)+'行目を確認してください。例は A01,300 です。見出しや桁区切りは除きます。');
+  if(!data.has(id))data.set(id,[]);
+  data.get(id).push(Number(yen));
+ });
+ return data;
+}
+function comparePrices(before,after){
+ const a=parsePrices(before,'先月'),b=parsePrices(after,'今月');
+ return Array.from(new Set([...a.keys(),...b.keys()]),id=>{
+  const old=a.get(id)||[],now=b.get(id)||[];
+  const delta=old.length===1&&now.length===1?now[0]-old[0]:null;
+  const kind=old.length>1||now.length>1?'要確認':!old.length?'追加候補':!now.length?'削除候補':delta>0?'値上げ':delta<0?'値下げ':'変更なし';
+  return {id,old,now,kind,delta};
+ });
+}
+const el=id=>document.getElementById(id);
+const examples=[['A01\t300\nA02\t100\nA03\t200','A03\t200\nA01\t450\nA04\t300'],['001\t800\n002\t900\n004\t800','004\t850\n003\t720\n001\t850\n004\t780']];
+let example=location.hash==='#duplicate'?1:0,edited=false;
+function record(step){if(typeof window.gtag==='function')window.gtag('event','suda_price_check',{step_id:step})}
+function invalidate(){el('results').hidden=true;el('rows').replaceChildren();el('error').textContent='';el('summary').textContent=''}
+function render(move){
+ invalidate();
+ let entries;
+ try{entries=comparePrices(el('old').value,el('now').value)}catch(e){el('error').textContent=e.message;return}
+ const totals=new Map();
+ for(const r of entries){
+  totals.set(r.kind,(totals.get(r.kind)||0)+1);
+  const row=el('rows').insertRow();row.dataset.kind=r.kind;
+  const th=document.createElement('th');th.scope='row';th.textContent=r.id;row.append(th);
+  for(const prices of [r.old,r.now])row.insertCell().textContent=prices.length?prices.map(v=>v+'円').join(' / '):'—';
+  row.insertCell().textContent=r.kind+(r.delta?' '+(r.delta>0?'＋':'−')+Math.abs(r.delta)+'円':'');
+ }
+ el('summary').textContent=entries.length+'種類　'+[...totals].map(([k,v])=>k+' '+v+'件').join(' ／ ');
+ el('help').textContent=(totals.has('要確認')?'重複した行は残し、差額を出していません。店舗・規格・適用日を確認しましょう。':'')+'「—」は該当行なし。削除候補は、出力漏れの可能性もあります。';
+ el('results').hidden=false;
+ if(move){el('results').focus();el('results').scrollIntoView({block:'start'});record('compare')}
+}
+function loadSample(){[el('old').value,el('now').value]=examples[example];el('swap').textContent=example?'並べ替えの見本へ':'重複の見本へ';edited=false;render(false)}
+for(const id of ['old','now'])el(id).oninput=()=>{edited=true;invalidate()};
+el('compare').onclick=()=>render(true);
+el('clear').onclick=()=>{if(edited&&!confirm('入力した2表を消しますか？'))return;el('old').value=el('now').value='';edited=false;invalidate();el('old').focus()};
+el('swap').onclick=()=>{if(edited&&!confirm('入力した2表を見本に置き換えますか？'))return;example=1-example;loadSample();record('sample')};
+el('print').onclick=()=>window.print();
+document.querySelectorAll('[data-step]').forEach(a=>a.onclick=()=>record(a.dataset.step));
+loadSample();
+</script></body></html>
