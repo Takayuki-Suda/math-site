@@ -1,0 +1,228 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI非言語の仕事算｜1人なら6日と12日。2人で何日？｜数学の教室</title><meta name="description" content="1人なら6日と12日。2人で何日？経過時間を動かして、2人が終えた仕事と残りの割合を比較します。解説付き練習3問。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/spi/work/">
+<meta property="og:title" content="SPI非言語の仕事算｜1人なら6日と12日。2人で何日？"><meta property="og:description" content="1人なら6日と12日。2人で何日？経過時間を動かして、2人が終えた仕事と残りの割合を比較します。解説付き練習3問。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/spi/work/"><meta property="og:type" content="article">
+<script defer src="/math-site/ga.js"></script><style>
+*{box-sizing:border-box}body{margin:0;color:#102c43;background:#f6f9f9;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}a{color:#006759;text-underline-offset:4px}button,a{touch-action:manipulation}main,nav,footer{width:min(940px,92%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:.88rem}nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#102c43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero,.finish{background:#102c43;color:white;border-radius:22px;padding:clamp(19px,4vw,40px);position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:228px;height:228px;right:-128px;top:-152px;border:22px solid #195165;border-radius:50%;box-shadow:0 0 0 13px #102c43,0 0 0 16px #eab453}.label{color:#93e4d6;font-size:.83rem;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.4;margin:10px 0 14px;letter-spacing:.01em;position:relative}.hero p,.finish p{margin:.4em 0}.hero strong{color:#ffcd69}.hero a{color:#aff3ec;display:inline-block;margin-top:10px;font-size:.92rem}.ex{padding:0 clamp(4px,2.6vw,28px)}.ex h2,.finish h2{font-size:clamp(1.25rem,3.3vw,1.65rem);line-height:1.5;margin:8px 0}.ex p{margin:.6em 0}.rule{border-left:4px solid #00796c;padding:9px 16px;background:#e2f4ef;font-weight:750}.ex details{padding:14px 0;border-bottom:1px solid #ccdddf}.ex summary{cursor:pointer;color:#006759;font-weight:700}.finish a{display:inline-block;background:#ffcb62;color:#102c43;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px}.finish small{display:block;color:#d5e3ec;margin-top:10px}footer{padding:25px 0 38px;font-size:.85rem}footer a{display:inline-block;margin-right:1em}a:focus-visible,summary:focus-visible{outline:3px solid #db8420;outline-offset:3px}
+#lab{margin:26px auto}#quiz,#lab{scroll-margin-top:14px}
+.jump{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0;font-weight:bold}
+.jump a{padding:10px 0}.label{position:relative}.hero h1{text-wrap:balance;font-size:clamp(1.52rem,4.2vw,2.5rem)}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.topic{display:flex;flex-direction:column;box-shadow:0 5px 20px #122e4510;border:1px solid #cee1e0;border-radius:19px;padding:clamp(17px,3.4vw,28px);background:white;text-decoration:none;color:#102c43}
+.topic:focus-visible,.topic:hover{border-color:#00796c;box-shadow:0 6px 19px #00796c20}
+.topic svg{width:124px;height:66px;margin-left:auto}.topic .visual{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.topic span{font-weight:bold;color:#00695d;font-size:.91rem}
+.topic h2{line-height:1.55;margin:12px 0 6px;font-size:1.26rem}
+.topic p{margin:0 0 14px;color:#405a6d;font-size:.96rem}
+.topic b{margin-top:auto;color:#00695d;font-size:.94rem}
+@media(max-width:670px){.topics{grid-template-columns:1fr}.topic svg{width:100px}.jump a{padding:4px}.hero h1{line-height:1.6}}
+
+#lab{max-width:940px;margin:1.8rem auto;background:#fff;color:#102c43;border:1px solid #cbdedc;border-radius:22px;box-shadow:0 10px 38px #1039470a;overflow:hidden;line-height:1.75;font-variant-numeric:tabular-nums}
+#lab *{box-sizing:border-box}
+#lab [hidden]{display:none!important}
+#lab p,#lab h2,#lab h3{margin:0;color:inherit;padding:0;line-height:inherit}
+#lab h2{font-size:clamp(1.17rem,3.5vw,1.5rem);line-height:1.45}
+#lab h3{font-size:1.12rem}
+#lab .wk-pad{padding:clamp(16px,3.6vw,32px)}
+#lab .wk-top{background:#edf7f5}
+#lab .wk-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 14px}
+#lab .wk-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.2vw,20px);margin:14px 0 8px}
+#lab input,#lab button{font:inherit;color:inherit;min-height:44px;margin:0}
+#lab button{background:none;border:0;padding:7px 2px;text-decoration:underline;text-underline-offset:4px;color:#00695e;cursor:pointer;font-size:.88rem;font-weight:700}
+#lab button:focus-visible,#lab input:focus-visible{outline:3px solid #176cc5;outline-offset:3px}
+#lab label{font-weight:700}
+#lab .wk-field{display:flex;align-items:center;gap:8px;margin-top:5px}
+#lab .wk-field input{font-size:1.3rem;font-weight:750;border:1px solid #93b8b5;background:#fff;border-radius:10px;min-width:0;width:100%;padding:3px;text-align:center}
+#lab .wk-field input[aria-invalid=true]{border:2px solid #ad3f1d}
+#lab .wk-note{font-size:.86rem;color:#415e6b}
+#lab #wk-error{margin-top:6px;color:#9b2f16;font-weight:700}
+#lab .wk-main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,3fr)}
+#lab .wk-answer{background:#102c43;color:#fff;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+#lab .wk-answer p{color:#d6e7ee;font-size:.92rem}
+#lab .wk-answer strong{color:#ffc764;font-size:clamp(1.75rem,4.5vw,2.45rem);line-height:1.45;margin:3px 0 10px}
+#lab #wk-rate{display:block;color:#9ce7d9;font-weight:700;margin-bottom:7px}
+#lab .wk-track{display:flex;border-radius:9px;background:#ebeff2;height:40px;overflow:hidden;margin:12px 0;border:1px solid #b3cacc}
+#lab .wk-a{background:#00796c}
+#lab .wk-b{background:repeating-linear-gradient(120deg,#ffce74 0 5px,#efa832 5px 9px)}
+#lab .wk-rest{background:#ebeff2;border:1px solid #b3cacc}
+#lab .wk-key{display:inline-block;height:14px;width:14px;border-radius:4px;vertical-align:middle;margin-right:7px}
+#lab .wk-legend{margin:0 0 14px;padding:0;list-style:none}
+#lab .wk-legend li{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.93rem}
+#lab #wk-slider{display:block;width:100%;accent-color:#00796c;cursor:pointer;padding:0}
+#lab .wk-ticks{margin-top:-6px;font-size:.8rem;color:#446273}
+#lab #wk-pct{font-weight:800;color:#007367}
+#lab .wk-study{border-top:1px solid #d6e3e7}
+#lab .wk-study p{margin-top:.55rem}
+#lab .wk-hint{border-left:4px solid #e6a12c;background:#fff8e8;padding:11px 15px;border-radius:0 8px 8px 0}
+@media(max-width:710px){#lab .wk-main{grid-template-columns:1fr}#lab .wk-fields label{font-size:.91rem}#lab .wk-answer strong{font-size:1.9rem}}
+
+#quiz{max-width:940px;margin:clamp(28px,5vw,54px) auto;padding:clamp(16px,4vw,34px);background:#fff;color:#102c43;border:1px solid #d6e4e7;border-radius:22px;line-height:1.75;scroll-margin-top:6rem;font-variant-numeric:tabular-nums}
+#quiz *{box-sizing:border-box}
+#quiz [hidden]{display:none!important}
+#quiz h2,#quiz h3,#quiz p{margin:0;color:inherit}
+#quiz h2{font-size:clamp(1.24rem,3vw,1.6rem);line-height:1.45;text-align:left}
+#quiz .sq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#quiz .sq-kicker{color:#006e62;font-size:.86rem;letter-spacing:.05em;font-weight:700}
+#quiz button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;border-radius:12px;cursor:pointer;background:#fff;color:#102c43;border:1px solid #bccfd4;box-shadow:none;font:inherit;font-weight:700;line-height:1.45;white-space:normal;touch-action:manipulation}
+#quiz button:focus-visible,#quiz h3:focus-visible{outline:3px solid #00796c;outline-offset:4px}
+#quiz button.sq-reset{border:0;padding:6px 2px;background:none;color:#386074;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+#quiz .sq-track{display:flex;gap:6px;margin:16px 0 20px}
+#quiz .sq-track span{flex:1;height:6px;border-radius:6px;background:#e3edef}
+#quiz .sq-track .sq-now{background:#e6a12c}
+#quiz .sq-track .sq-hit{background:#00796c}
+#quiz .sq-track .sq-miss{background:#ae6536}
+#quiz h3{font-size:clamp(1.03rem,2.2vw,1.2rem);line-height:1.75;scroll-margin-top:8rem}
+#quiz .sq-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#quiz .sq-choices button{padding:14px 10px;gap:8px;justify-content:flex-start}
+#quiz .sq-letter{width:1.8em;height:1.8em;display:grid;place-items:center;background:#ecf3f5;border-radius:50%;font-size:.85em;flex-shrink:0}
+#quiz button:disabled{opacity:1;cursor:default;color:#526a7a}
+#quiz .sq-choices button.sq-right{background:#e7f6f2;border:2px solid #00796c;color:#00584d}
+#quiz .sq-choices button.sq-wrong{background:#fff5e6;border:2px solid #a55b25;color:#733c16}
+#quiz .sq-answer{background:#eff7f6;border-radius:12px;padding:15px 18px;margin-top:16px;overflow-wrap:anywhere}
+#quiz .sq-answer strong{display:block;color:#005e53}
+#quiz .sq-answer p{font-size:.96rem;margin-top:6px}
+#quiz .sq-answer.sq-warm{background:#fff6e7}
+#quiz .sq-answer.sq-warm strong{color:#84400e}
+#quiz .sq-note{margin:12px 0 0;font-size:.95rem}
+#quiz .sq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+#quiz button.sq-primary{background:#00796c;border-color:#00796c;color:white}
+@media(hover:hover){#quiz button:not(:disabled):hover{border-color:#00796c;background:#eff9f7;color:#005e53}#quiz button.sq-primary:hover{background:#005c52;color:white}}
+@media(max-width:380px){#quiz .sq-choices{grid-template-columns:1fr}#quiz .sq-actions button{width:100%}}
+</style></head><body>
+<nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>数学の教室</a><a href="/math-site/spi/">SPIの5分野へ</a></nav>
+<main><header class="hero"><span class="label">SPI 非言語　／　仕事算</span><h1>1人なら6日と12日。2人で何日？</h1><p>経過時間を動かして、2人が終えた仕事と残りの割合を比較します。 登録不要です。</p><a href="#quiz">練習3問へ ↓</a></header><section id="lab" aria-labelledby="wk-heading">
+
+<div class="wk-top wk-pad">
+  <div class="wk-row"><h2 id="wk-heading">2人で進めると何日かかる？</h2><button type="button" id="wk-reset">最初に戻す</button></div>
+  <p>同じ仕事を2人で分担します。2人は同時に始め、それぞれ一定のペースで、作業が重ならないように進めます。</p>
+  <div class="wk-fields">
+    <label for="wk-a">Aさん1人なら<span class="wk-field"><input id="wk-a" value="6" type="text" inputmode="numeric" autocomplete="off" aria-describedby="wk-help wk-error">日</span></label>
+    <label for="wk-b">Bさん1人なら<span class="wk-field"><input id="wk-b" value="12" type="text" inputmode="numeric" autocomplete="off" aria-describedby="wk-help wk-error">日</span></label>
+  </div>
+  <p id="wk-help" class="wk-note">日数は1〜100の整数で入力してください。仕事全体を1とします。</p>
+  <p role="alert" id="wk-error" hidden></p>
+</div>
+<div id="wk-view" class="wk-main">
+  <div class="wk-answer wk-pad" aria-live="polite" aria-atomic="true">
+    <b>2人で終える日数</b>
+    <strong id="wk-days">4日</strong>
+    <p>2人が1日で進める量</p>
+    <span id="wk-rate">1/6 ＋ 1/12 ＝ 1/4</span>
+    <p id="wk-div">1 ÷ (1/4) ＝ 4日</p>
+  </div>
+  <div class="wk-pad">
+    <div class="wk-row"><h3>仕事の進み方</h3><b id="wk-pct">25%完了</b></div>
+    <div class="wk-track" aria-hidden="true"><span id="wk-ba" class="wk-a" style="width:16.6666667%"></span><span id="wk-bb" class="wk-b" style="width:8.3333333%"></span></div>
+    <ul class="wk-legend">
+      <li><span><i class="wk-key wk-a"></i>Aさんの分</span><b id="wk-pa">1/6</b></li>
+      <li><span><i class="wk-key wk-b"></i>Bさんの分</span><b id="wk-pb">1/12</b></li>
+      <li><span><i class="wk-key wk-rest"></i>残り</span><b id="wk-rest">3/4</b></li>
+    </ul>
+    <div class="wk-row"><label for="wk-slider">経過時間を動かす</label><b id="wk-elapsed">1日経過</b></div>
+    <input type="range" min="0" max="100" step="1" value="25" id="wk-slider" aria-describedby="wk-guide">
+    <div class="wk-row wk-ticks"><span>開始</span><span id="wk-end">完了（4日）</span></div>
+    <p class="wk-note" id="wk-guide">右端で2人の担当分を比べてみましょう。1人で早く終えられる人ほど、同じ時間に多く進めます。</p>
+  </div>
+</div>
+<div class="wk-study wk-pad">
+  <h3>最初の例を「12枚のポスター」で考えよう</h3>
+  <p>12枚をAさんだけなら6日、Bさんだけなら12日で仕上げます。1日あたり、Aさんは12 ÷ 6 ＝ 2枚、Bさんは12 ÷ 12 ＝ 1枚です。</p>
+  <p>2人なら1日に3枚。全部で<b>12 ÷ 3 ＝ 4日</b>かかります。4日間の内訳は、Aさんが8枚、Bさんが4枚です。</p>
+  <p>枚数がわからないときも、全体を1と置けば同じです。1日に進む量は 1/6 ＋ 1/12 ＝ 3/12 ＝ 1/4。全体の4分の1ずつ進むので、4日で完成します。</p>
+  <p class="wk-hint"><b>答えの確かめ方</b>　6日と12日を平均すると9日です。でも、Aさんだけでも6日で終わります。手分けして休まずに進めるなら、2人の答えは6日より短くなるはずです。</p>
+</div>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('lab'),get=k=>root.querySelector('#wk-'+k),put=(k,v)=>{get(k).textContent=v};
+const inputs=['a','b'].map(get),slider=get('slider');
+function frac(n,d){
+  if(!n)return '0';
+  let x=n,y=d;
+  while(y){[x,y]=[y,x%y]}
+  return d===x?String(n/x):(n/x)+'/'+(d/x);
+}
+function draw(){
+  const bad=[];
+  const [a,b]=inputs.map((el,i)=>{
+    const raw=el.value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+    const v=/^[0-9]+$/.test(raw)?Number(raw):0,ok=v>=1&&v<=100;
+    el.setAttribute('aria-invalid',String(!ok));
+    if(!ok)bad.push(i?'Bさん':'Aさん');
+    return v;
+  });
+  get('view').hidden=!!bad.length;get('error').hidden=!bad.length;
+  if(bad.length){put('error',bad.join('、')+'の日数を1〜100の整数にしてください。');put('days','');return}
+  put('error','');
+  const s=a+b,p=a*b,progress=Number(slider.value),rate=frac(s,p),days=frac(p,s);
+  const elapsed=frac(progress*p,100*s),pa=frac(progress*b,100*s),pb=frac(progress*a,100*s);
+  put('days',days+'日');put('rate',frac(1,a)+' ＋ '+frac(1,b)+' ＝ '+rate);
+  put('div','1 ÷ ('+rate+') ＝ '+days+'日');
+  put('elapsed',elapsed+'日経過');put('pct',progress+'%完了');put('end','完了（'+days+'日）');
+  put('pa',pa);put('pb',pb);put('rest',frac(100-progress,100));
+  get('ba').style.width=(progress*b/s)+'%';get('bb').style.width=(progress*a/s)+'%';
+  slider.setAttribute('aria-valuetext',elapsed+'日経過、'+progress+'パーセント完了。Aさんの分 '+pa+'、Bさんの分 '+pb);
+}
+inputs.concat(slider).forEach(el=>el.addEventListener('input',draw));
+get('reset').addEventListener('click',()=>{inputs[0].value='6';inputs[1].value='12';slider.value='25';draw()});
+draw();
+})();
+</script>
+</section>
+<section id="quiz" aria-labelledby="sq-title" lang="ja">
+
+<div class="sq-row"><p class="sq-kicker">オリジナル練習問題 ・ 全3問</p><button type="button" class="sq-reset" id="sq-reset">最初からやり直す</button></div>
+<h2 id="sq-title">仕事算に挑戦しよう</h2>
+<div class="sq-track" aria-hidden="true"><span></span><span></span><span></span></div>
+<p id="sq-count" class="sq-kicker"></p>
+<h3 id="sq-question" tabindex="-1"></h3>
+<div class="sq-choices" role="group" aria-labelledby="sq-question" id="sq-options"></div>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="sq-answer" id="sq-feedback" hidden><strong id="sq-verdict"></strong><p id="sq-reason"></p><p id="sq-math"></p></div></div>
+<p class="sq-note" id="sq-summary" hidden></p>
+<div class="sq-actions" id="sq-actions" hidden><button type="button" id="sq-retry" class="sq-primary" hidden>間違えた問題を解き直す</button><button type="button" id="sq-next" class="sq-primary">次の問題へ</button></div>
+<noscript>練習問題を解くには、ブラウザでJavaScriptを有効にしてください。</noscript>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('quiz'), el=id=>root.querySelector('#sq-'+id);
+const questions=[{"q": "同じ量の資料整理を、Aさんだけなら4時間、Bさんだけなら12時間で終えます。2人がそれぞれ一定のペースで最初から一緒に作業すると、何時間かかりますか。", "a": ["3時間", "4時間", "8時間", "16時間"], "key": 0, "why": ["1時間に進む量を足して考えられました。", "4時間はAさんだけで進めた場合です。", "作業時間の平均では、2人が同時に進める効果を表せません。", "2人の時間を足すと、各自が仕事を丸ごと1回ずつ行う計算になります。"], "math": "資料を12束とすると、Aさんは毎時3束、Bさんは毎時1束。合わせて毎時4束なので、12÷4＝3時間です。"}, {"q": "ある仕事をAさんだけですると10日、AさんとBさんが一緒にすると6日かかります。各自の作業ペースが一定のとき、Bさんだけでは何日かかりますか。", "a": ["4日", "6日", "15日", "16日"], "key": 2, "why": ["4日は2人で作業して短縮できた日数です。", "6日はAさんも一緒に作業した場合の日数です。", "2人の1日分からAさんの1日分を引けば、Bさんの進む量が分かります。", "日数を足す代わりに、1日に進む量の差に注目しましょう。"], "math": "仕事全体を30とすると、2人なら1日で30÷6＝5、Aさんだけなら30÷10＝3進みます。Bさんの1日分は5−3＝2なので、30÷2＝15日です。"}, {"q": "Aさんだけなら8日、Bさんだけなら12日かかる仕事です。最初の3日間はAさんだけで作業し、4日目からBさんも加わります。各自のペースが一定なら、開始から合計何日で終わりますか。", "a": ["3日", "4.8日", "5日", "6日"], "key": 3, "why": ["3日は2人で作業した期間です。最初の3日間も含めましょう。", "4.8日は最初から2人で作業した場合です。", "Aさんだけなら残り5日ですが、途中からBさんが加わります。", "1人の期間と2人の期間を分け、開始からの日数に戻せました。"], "math": "全体を24とすると、Aさんは1日3、Bさんは1日2進みます。最初の3日で9進み、残りは15。2人なら15÷(3＋2)＝3日なので、合計3＋3＝6日です。"}];
+let queue,pos,results,first;
+const all=()=>questions.map((_,i)=>i);
+function track(){root.querySelectorAll('.sq-track span').forEach((s,i)=>{s.className=results[i]===true?'sq-hit':results[i]===false?'sq-miss':queue[pos]===i?'sq-now':''})}
+function show(focus=true){
+ const i=queue[pos],item=questions[i];
+ el('count').textContent=(first?'':'解き直し　')+(pos+1)+' / '+queue.length+'　問題 '+(i+1);
+ el('question').textContent=item.q;el('question').setAttribute('aria-describedby','sq-count');
+ el('options').hidden=false;el('options').replaceChildren();
+ el('actions').hidden=true;el('feedback').hidden=true;el('summary').hidden=true;el('retry').hidden=true;
+ item.a.forEach((n,k)=>{const b=document.createElement('button'),mark=document.createElement('span');b.type='button';b.dataset.choice=k;mark.className='sq-letter';mark.textContent='ABCD'[k];b.append(mark,' '+n+'');b.addEventListener('click',()=>choose(i,k));el('options').append(b)});
+ track();if(focus)el('question').focus();
+}
+function choose(i,k){
+ if(i!==queue[pos]||results[i]!==null)return;
+ const item=questions[i],ok=k===item.key;
+ results[i]=ok;track();
+ Array.from(el('options').children).forEach((b,j)=>{const c=j===item.key,sel=j===k;b.disabled=true;b.className=c?'sq-right':sel?'sq-wrong':'';b.setAttribute('aria-label','ABCD'[j]+' '+item.a[j]+''+(sel?'、あなたの解答':'')+(c?'、正解':''))});
+ el('feedback').classList.toggle('sq-warm',!ok);
+ el('verdict').textContent=(ok?'正解！ ':'あなたの答えは'+item.a[k]+'。正解は')+'ABCD'[item.key]+' の '+item.a[item.key]+' です。';
+ el('reason').textContent=item.why[k];el('math').textContent=item.math;el('feedback').hidden=false;
+ el('next').textContent=pos===queue.length-1?'結果を見る':'次の問題へ';el('actions').hidden=false;
+}
+function finish(){
+ const misses=all().filter(i=>!results[i]);const score=questions.length-misses.length;
+ el('count').textContent=first?'練習結果':'解き直し後の結果';el('question').textContent='全3問中 '+score+'問正解';
+ el('feedback').hidden=true;el('options').hidden=true;
+ el('summary').textContent=misses.length?'問題 '+misses.map(i=>i+1).join('・')+' をもう一度。全体の仕事を1と置き、1日にできる量を足しましょう。':'全問クリア！ どの数字を使ったか、言葉でも説明してみましょう。';
+ el('summary').hidden=false;el('retry').hidden=!misses.length;el('next').hidden=true;el('actions').hidden=!misses.length;el('question').focus();
+}
+function begin(retry=false,focus=true){queue=all().filter(i=>!retry||results[i]===false);if(!queue.length)return;first=!retry;pos=0;results=all().map(i=>queue.includes(i)?null:true);el('next').hidden=false;show(focus)}
+el('next').onclick=()=>{if(results[queue[pos]]==null)return;pos++;if(pos===queue.length)finish();else show()};
+el('retry').onclick=()=>begin(true);el('reset').onclick=()=>begin();begin(false,false);
+})();
+</script>
+</section>
+<div class="jump"><a href="/math-site/spi/">← 5分野から選ぶ</a><a href="/math-site/spi/probability/">次は確率を試す →</a></div><section class="finish"><span class="label">次の練習　／　すだ数学</span><h2>別の問題も解いてみよう</h2>
+<p>割合・損益、集合算、場合の数、確率、速さを各2問。解説を読みながら進めるか、5分で挑戦するかを選べます。</p>
+<a href="https://suda-spi-10.recentwalnut128.chatgpt.site/" target="_blank" rel="noopener">無料でSPI非言語10問を試す ↗</a>
+<small>登録不要。別のタブで開きます。このページでの操作は引き継ぎません。</small></section></main>
+<footer><a href="/math-site/">数学の教室に戻る</a>須田 貴之　｜　独自に作成した教材です。試験実施団体とは関係ありません。</footer></body></html>
