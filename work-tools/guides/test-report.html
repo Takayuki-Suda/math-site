@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>「ボタンが動かない」を開発者が再現できる一文にする｜須田貴之</title><meta name="description" content="不具合報告に必要な前提、操作、期待、観察結果を例文で示します。"><style>*{box-sizing:border-box}body{background:#f5f5ee;color:#132d36;font-family:'Noto Sans JP','Yu Gothic',sans-serif;margin:0;line-height:1.95}main{max-width:820px;margin:auto;padding:24px clamp(16px,4vw,44px) 60px}header{display:flex;flex-wrap:wrap;justify-content:space-between;color:#396268;padding-bottom:12px;border-bottom:1px solid #9db3af;font-size:14px}a{color:#085e55;text-underline-offset:.2em}small{letter-spacing:.1em;color:#25655e}h1{font-weight:800;line-height:1.45;font-size:clamp(25px,5vw,36px);margin:6px 0 14px}h2{font-size:1.22rem;line-height:1.55;margin-top:2rem;border-left:4px solid #d48532;padding-left:12px}.lead{color:#405c64}article{background:#fff;margin:24px 0;padding:clamp(16px,4vw,42px);border-radius:12px;border:1px solid #dce4e2}li+li{margin-top:12px}ul,ol{padding-left:1.6rem}blockquote{background:#f1f6f5;margin:1em auto;padding:.2em 1em}nav{margin:22px 0;font-size:15px}.button{display:block;background:#075e59;color:#fff;padding:15px 20px;border-radius:8px;font-weight:bold;text-decoration:none}.button:hover{background:#133943}.card{display:block;background:white;padding:18px;margin:12px auto;border:1px solid #dce4e2;text-decoration:none;border-radius:8px}.card:hover{border-color:#287b71}.card b{display:block;font-size:17px}.card span{font-size:14px;color:#405c64}footer{font-size:13px;color:#41636a}</style><script defer src="/math-site/ga.js"></script></head><body><main><a href="/math-site/work-tools/">← 仕事の体験と料金へ</a><header><a href="index.html">表と画面を確かめる仕事術</a><span>須田貴之　実務ノート</span></header><article><small>07　テスト設計</small><h1>「ボタンが動かない」を開発者が再現できる一文にする</h1><p class="lead">不具合報告に必要な前提、操作、期待、観察結果を例文で示します。</p><p>「保存できない」と伝えたら、相手から「こちらでは保存できます」と返ってきた。二人が見ている画面は同じでも、その直前の操作が違うかもしれません。</p>
+<h2 id="最初に一つだけ条件を変える">最初に一つだけ条件を変える</h2>
+<p>架空の配送先登録を考えます。新規登録から郵便番号を入れ、住所を補完して保存すると成功。次に同じ内容で、確認画面から一度戻り、番地だけを直して保存すると、古い番地が表示されました。</p>
+<p>この場合の件名は「配送先の確認画面から戻って番地を直すと、保存後の一覧に変更前の番地が出る」です。</p>
+<h2 id="報告本文の見本">報告本文の見本</h2>
+<ul>
+<li>前提　試験用の配送先。番地の初期値は101。</li>
+<li>操作　確認画面から戻り、101を102に変更。再度確認画面を経て保存し、一覧を開く。</li>
+<li>期待　一覧に102と表示。</li>
+<li>観察　一覧に101と表示。データの保存内容は未確認。</li>
+<li>比較　戻る操作をせず102で新規登録した場合、一覧は102。</li>
+</ul>
+<p>「保存処理が壊れた」と原因を決めると、表示側だけが古い場合を見落とします。見えたことと未確認のことを分けておくと、担当者は次の調査を選べます。</p>
+<p>実際の報告では対象の版と端末情報も加えます。画面を添付する前に、個人の住所や名前が写っていないか確認してください。</p>
+</article><a class="button" href="https://takayuki-suda.github.io/math-site/work-tools/">テスト設計の例を読む ｜ 無料の業務体験へ</a><nav>次の記事　<a href="coupon.html">500円引きなのに100円高い？ クーポンと送料を検算する</a><br><a href="index.html">10本の一覧に戻る</a></nav><footer>例はすべて架空です。社外秘や個人情報は入力せずにお試しください。</footer></main></body></html>
