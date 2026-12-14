@@ -1,0 +1,78 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excelの照合、AI週報、数学教材の選び方｜須田貴之</title>
+<meta name="description" content="2列の単価比較から毎月のExcel出力まで、必要な成果物で選ぶ。すだ数学のダウンロード商品と個別制作を、具体例と購入前の質問で比較。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/work-tools/choose/">
+<script defer src="/math-site/ga.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193946;background:#f6f6f0;font:16px/1.78 system-ui,'Yu Gothic',sans-serif}main,nav,footer{width:min(1040px,92%);margin:auto}nav,footer,.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}nav,footer{padding:20px 0;font-size:.9rem}header{background:#143e43;border-radius:20px;color:white;padding:clamp(20px,4vw,42px)}header span{color:#ffda91;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(25px,4vw,42px);line-height:1.45;margin:12px 0}header p{max-width:42em}header a{color:#fff}h2{font-size:1.25rem;margin:0 0 10px}a{color:#00685b;text-underline-offset:4px}h3{font-size:1.17rem;margin:12px 0 4px;line-height:1.55}article p{margin:0 0 12px}section,article,aside{background:#fff;border:1px solid #d3ded7;border-radius:16px;padding:clamp(15px,2.7vw,26px);overflow-wrap:anywhere}section,aside{margin:20px 0}section p{margin:7px 0}article{display:flex;flex-direction:column;min-width:0}article[hidden]{display:none}article>a{margin-top:auto;display:block;font-weight:700;padding-top:14px}#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}small{font-weight:bold;color:#40665f}strong{color:#07574d;font-size:1.15rem}button,input,select{border:1px solid #9eb8b3;color:inherit;background:white;font:inherit;max-width:100%;padding:9px 12px;border-radius:9px}button,summary{cursor:pointer}button[aria-pressed=true],button:hover{background:#076359;color:white}.bar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}input{width:100%}details{border-top:1px solid #dee6e1}summary{padding:12px 0;font-weight:650}details[open]>summary{color:#006355}.list p{background:#f0f7f4;padding:12px;border-radius:8px}.list summary{font-size:.95rem}article:has(.more[open]){grid-column:1/-1}#calc{background:#fff9e9}#calc label{display:block;padding:6px 0;cursor:pointer}#calc input{width:auto;accent-color:#07574d}#total{display:block;font-weight:bold;margin:12px 0}#count{margin-bottom:0}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e39635}@media(max-width:690px){#cards{grid-template-columns:1fr}.bar button{font-size:.9rem}}
+</style></head><body><nav><a href="../">← 仕事の無料体験</a><span>須田 貴之　／　購入前ガイド</span></nav>
+<main><header><span>すだ数学 ｜ 業務ツールと教材</span><h1>表を比べたあと、<br>何を手元に残したいですか？</h1><p>単価の差だけを見たい。行の出所を追いたい。毎月、Excelで報告したい。必要な結果から、既製品と個別制作を選べます。</p>
+<a href="../check/">まず無料で照合のつまずきを調べる</a>　<a href="#find">ほかの用途を探す ↓</a></header>
+<section><h2>価格表の例で比べる</h2>
+<p>商品Aの単価が300円から450円に変わり、行の位置も変わったとします。</p>
+<p><b>コードと単価の2列を貼り付ける</b>　<a href="#p9390590">価格表の差分</a>で＋150円を確認したい方へ。</p>
+<p><b>どのCSVの何行目か追う</b>　複数のファイルを扱うなら<a href="#p9390609">表合わせ</a>。</p>
+<p><b>自社のルールで比べる</b>　<a href="#p4583057">CSVで保存する専用ツール</a>か、<a href="#p4584204">Excel報告書を作る専用ツール</a>を相談できます。</p>
+<p><a href="#calc">5本セットと必要な単品の金額を比較する ↓</a></p></section>
+<section id="find"><h2>目的から選ぶ</h2><div class="bar" id="filters"></div>
+<label for="q">商品名・質問・具体例を検索</label><input type="search" id="q" placeholder="例　重複、申込人数、割合" autocomplete="off">
+<div class="bar"><select aria-label="表示内容" id="mode"><option value="">選び方と具体例</option><option>選び方</option><option>具体例</option></select><button id="reset">すべて表示</button></div>
+<p>具体例は説明用の架空事例・独自例題です。実際の納品実績や収録内容とは異なります。価格は2026年12月15日の確認時点。購入前に販売先で最新の価格・条件をご確認ください。</p>
+<p id="count" role="status">質問を読み込んでいます</p></section>
+<div id="cards"><article data-cat="表の比較" id="p9390609"><div class="head"><small>BOOTH　／　表の比較</small><strong>2,980円</strong></div><h3>複数CSVの取りまとめ・行の出所を追いたい</h3><p>表合わせ</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9390609">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="表の比較" id="p9390590"><div class="head"><small>BOOTH　／　表の比較</small><strong>4,980円</strong></div><h3>Excelからコードと単価の2列を貼り付けたい</h3><p>価格表の差分</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9390590">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="表の比較" id="p4583057"><div class="head"><small>ココナラ　／　表の比較</small><strong>20,000円</strong></div><h3>自社の照合ルールで比較し、CSVに保存したい</h3><p>新旧比較ツール制作</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://coconala.com/services/4583057">ココナラで見積もり条件を確認 ↗</a></article>
+<article data-cat="表の比較" id="p4584204"><div class="head"><small>ココナラ　／　表の比較</small><strong>100,000円</strong></div><h3>Windowsで毎月、CSVからExcelの3シートを作りたい</h3><p>月次報告ツール制作</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://coconala.com/services/4584204">ココナラで見積もり条件を確認 ↗</a></article>
+<article data-cat="AI・文書" id="p9390602"><div class="head"><small>BOOTH　／　AI・文書</small><strong>2,980円</strong></div><h3>週報の数字と原文を照合したい</h3><p>数字と議事録の点検帳</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9390602">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="AI・文書" id="p9384293"><div class="head"><small>BOOTH　／　AI・文書</small><strong>1,480円</strong></div><h3>12題の演習でAIの誤りを見つける練習をしたい</h3><p>AI文案の間違い探し</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9384293">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="AI・文書" id="p4583269"><div class="head"><small>ココナラ　／　AI・文書</small><strong>15,000円</strong></div><h3>自分の書式に合わせて作成用と確認用の指示文がほしい</h3><p>AI指示文の個別制作</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://coconala.com/services/4583269">ココナラで見積もり条件を確認 ↗</a></article>
+<article data-cat="テスト設計" id="p9386516"><div class="head"><small>BOOTH　／　テスト設計</small><strong>2,980円</strong></div><h3>人数・文字数・日付の上限と下限を試したい</h3><p>境界ノートPRO</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9386516">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="テスト設計" id="p9386665"><div class="head"><small>BOOTH　／　テスト設計</small><strong>2,980円</strong></div><h3>選択肢の組み合わせから禁止条件を除きたい</h3><p>組み合わせノートPRO</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9386665">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="テスト設計" id="p9390582"><div class="head"><small>BOOTH　／　テスト設計</small><strong>9,800円</strong></div><h3>項目書から実施後の再確認まで管理したい</h3><p>テスト設計室</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9390582">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="採算・セット" id="p9390543"><div class="head"><small>BOOTH　／　採算・セット</small><strong>2,980円</strong></div><h3>固定報酬の見込みと実額を分けたい</h3><p>案件と月次の採算帳</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9390543">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="採算・セット" id="p9390621"><div class="head"><small>BOOTH　／　採算・セット</small><strong>14,800円</strong></div><h3>業務ツール5本を単品と比べたい</h3><p>仕事の道具箱</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9390621">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="数学" id="p9384226"><div class="head"><small>BOOTH　／　数学</small><strong>1,980円</strong></div><h3>就職試験に向けて苦手分野を探したい</h3><p>SPI非言語集中演習</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9384226">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="数学" id="p9384292"><div class="head"><small>BOOTH　／　数学</small><strong>1,980円</strong></div><h3>数学Ⅰを30分で試したい</h3><p>高卒認定数学ミニ模試</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9384292">BOOTHで内容を確認 ↗</a></article>
+<article data-cat="数学" id="p9384281"><div class="head"><small>BOOTH　／　数学</small><strong>1,980円</strong></div><h3>苦手な単元のプリントを家庭で印刷したい</h3><p>きょうの算数プリント</p><details class="more"><summary>選び方と具体例を見る</summary><div class="list"></div></details><a href="https://sudamathaizu.booth.pm/items/9384281">BOOTHで内容を確認 ↗</a></article></div>
+<aside id="calc"><h2>仕事の道具箱 ｜ 必要な単品だけと比較</h2>まだお持ちでない商品のうち、使う予定のものだけ選んでください。5本セットには単品と同じ内容が含まれます。
+<div id="checks"></div><output id="total"></output><a href="https://sudamathaizu.booth.pm/items/9390621">BOOTHで5本の内訳を確認 ↗</a></aside>
+<aside><h2>購入を決める前に</h2><p>入力欄のテストなら <a href="https://sudamathaizu.booth.pm/items/9386517">境界ノート FREE</a> から。高校・大学数学は <a href="https://sudamathaizu.booth.pm/items/9363698">無料試し読み</a> から始められます。</p>
+<p>個別制作の相談は各ココナラの見積もり画面で。顧客情報や機密を避け、仮の列名と架空の値に置き換えてください。</p></aside>
+</main><footer><a href="guide.tsv" download>全300項目を一覧で保存（TSV）</a><a href="#find">条件を変更 ↑</a><a href="../../">数学の教室へ</a></footer>
+<script>
+const $=k=>document.getElementById(k),make=(k,t)=>{let e=document.createElement(k);e.textContent=t;return e},cards=Array.from(document.querySelectorAll('article')),norm=x=>x.normalize('NFKC').toLowerCase()
+let section='',rows=[]
+for(const title of ['すべて',...new Set(cards.map(c=>c.dataset.cat))]){
+ let b=make('button',title);b.onclick=()=>{section=title==='すべて'?'':title;render()};$('filters').append(b)
+}
+function render(){
+ let words=norm($('q').value).trim().split(/[\s、,]+/).filter(Boolean),mode=$('mode').value,n=0,k=0
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.textContent===(section||'すべて'))
+ for(const c of cards){
+ let l=c.querySelector('.list'),d=c.querySelector('.more'),name=c.querySelector('p').textContent
+ l.replaceChildren()
+ let a=rows.filter(r=>r[1]===name&&(!mode||mode===r[2])&&words.every(s=>norm(r.join(' ')+' '+c.querySelector('h3').textContent).includes(s)))
+ c.hidden=!!(section&&section!==c.dataset.cat||rows.length&&!a.length)
+ d.open=!!(words.length||mode)
+ if(c.hidden)continue
+ k++;n+=a.length
+ d.querySelector('summary').textContent='選び方と具体例（'+a.length+'件）'
+ for(let [id,,type,q,ans] of a){let x=make('details','');x.append(make('summary',type+' ｜ '+q),make('p',ans));l.append(x)}
+ }
+ $('count').textContent=k?k+'商品・サービス ／ '+n+'項目':'該当なし。条件を減らすか「すべて表示」を押してください。'
+}
+function reset(){section='';$('q').value='';$('mode').value='';render()}
+$('reset').onclick=reset;$('mode').onchange=render;$('q').oninput=render
+function showCard(){let c=cards.find(a=>'#'+a.id===location.hash);if(c){reset();c.querySelector('.more').open=true;c.scrollIntoView()}}
+window.addEventListener('hashchange',showCard)
+for(const a of document.querySelectorAll('a[href^="#p"]'))a.onclick=()=>{if(location.hash===a.hash)showCard()}
+const money=x=>x.toLocaleString('ja-JP')+'円'
+for(let id of [9390609,9390590,9390602,9390582,9390543]){
+ let c=$('p'+id),l=make('label',''),b=make('input',''),price=c.querySelector('strong').textContent
+ b.type='checkbox';b.value=price.replace(/[^0-9]/g,'');l.append(b,' '+c.querySelector('p').textContent+'　'+price);$('checks').append(l)
+}
+function calc(){let cost=Array.from($('checks').querySelectorAll('input:checked')).reduce((a,b)=>a+Number(b.value),0),diff=cost-14800
+ $('total').textContent=cost?'単品合計 '+money(cost)+' ／ '+(diff>0?'セットの方が'+money(diff)+'安くなります。':diff<0?'単品の方が'+money(-diff)+'安くなります。':'同額です。'):'5本セットは14,800円です。'}
+$('checks').onchange=calc;calc()
+fetch('guide.tsv').then(r=>{if(!r.ok)throw Error();return r.text()}).then(s=>{let a=s.trim().split(/\r?\n/).slice(1).map(x=>x.split('\t'));if(a.length!==300||cards.some(c=>a.filter(r=>r[1]===c.querySelector('p').textContent).length!==20))throw Error();rows=a;render();showCard()}).catch(()=>{$('count').textContent='質問を取得できませんでした。ページ下部から一覧を保存できます。';for(let c of cards)c.querySelector('.more').hidden=true})
+</script></body></html>
