@@ -1,0 +1,142 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel新旧比較・AI週報・Webフォームのテスト設計｜相談前の仕事体験｜数学の教室</title><meta name="description" content="表の比較、AIの報告文の確認、テスト項目書の3つを架空のデータで体験。依頼する前に完成例と相談の書き方を確認できます。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/work-tools/">
+<meta property="og:title" content="Excel新旧比較・AI週報・Webフォームのテスト設計｜相談前の仕事体験"><meta property="og:description" content="表の比較、AIの報告文の確認、テスト項目書の3つを架空のデータで体験。依頼する前に完成例と相談の書き方を確認できます。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/work-tools/"><meta property="og:type" content="article">
+<script defer src="/math-site/ga.js"></script><style>
+*{box-sizing:border-box}body{margin:0;color:#102c43;background:#f6f9f9;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}a{color:#006759;text-underline-offset:4px}button,a{touch-action:manipulation}main,nav,footer{width:min(940px,92%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:.88rem}nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#102c43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero,.finish{background:#102c43;color:white;border-radius:22px;padding:clamp(19px,4vw,40px);position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:228px;height:228px;right:-128px;top:-152px;border:22px solid #195165;border-radius:50%;box-shadow:0 0 0 13px #102c43,0 0 0 16px #eab453}.label{color:#93e4d6;font-size:.83rem;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.4;margin:10px 0 14px;letter-spacing:.01em;position:relative}.hero p,.finish p{margin:.4em 0}.hero strong{color:#ffcd69}.hero a{color:#aff3ec;display:inline-block;margin-top:10px;font-size:.92rem}.ex{padding:0 clamp(4px,2.6vw,28px)}.ex h2,.finish h2{font-size:clamp(1.25rem,3.3vw,1.65rem);line-height:1.5;margin:8px 0}.ex p{margin:.6em 0}.rule{border-left:4px solid #00796c;padding:9px 16px;background:#e2f4ef;font-weight:750}.ex details{padding:14px 0;border-bottom:1px solid #ccdddf}.ex summary{cursor:pointer;color:#006759;font-weight:700}.finish a{display:inline-block;background:#ffcb62;color:#102c43;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px}.finish small{display:block;color:#d5e3ec;margin-top:10px}footer{padding:25px 0 38px;font-size:.85rem}footer a{display:inline-block;margin-right:1em}a:focus-visible,summary:focus-visible{outline:3px solid #db8420;outline-offset:3px}
+#lab{margin:26px auto}#quiz,#lab{scroll-margin-top:14px}
+.jump{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0;font-weight:bold}
+.jump a{padding:10px 0}.label{position:relative}.hero h1{text-wrap:balance;font-size:clamp(1.52rem,4.2vw,2.5rem)}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.topic{display:flex;flex-direction:column;box-shadow:0 5px 20px #122e4510;border:1px solid #cee1e0;border-radius:19px;padding:clamp(17px,3.4vw,28px);background:white;text-decoration:none;color:#102c43}
+.topic:focus-visible,.topic:hover{border-color:#00796c;box-shadow:0 6px 19px #00796c20}
+.topic svg{width:124px;height:66px;margin-left:auto}.topic .visual{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.topic span{font-weight:bold;color:#00695d;font-size:.91rem}
+.topic h2{line-height:1.55;margin:12px 0 6px;font-size:1.26rem}
+.topic p{margin:0 0 14px;color:#405a6d;font-size:.96rem}
+.topic b{margin-top:auto;color:#00695d;font-size:.94rem}
+@media(max-width:670px){.topics{grid-template-columns:1fr}.topic svg{width:100px}.jump a{padding:4px}.hero h1{line-height:1.6}}
+
+#lab{max-width:940px;margin:28px auto;color:#102c43;font:inherit;line-height:1.75;overflow-wrap:anywhere;--wt:#00796c;--wt-line:#c9dddf}
+#lab *{box-sizing:border-box}
+#lab [hidden]{display:none!important}
+#lab h2,#lab h3,#lab p{margin:0 0 .65em;color:inherit}
+#lab h2{font-size:clamp(1.2rem,3.6vw,1.65rem);line-height:1.5}
+#lab h3{font-size:1.12rem;line-height:1.6}
+#lab button,#lab .wt-action{font:inherit;line-height:1.5;cursor:pointer;min-height:46px;padding:11px 16px;border-radius:10px;border:1px solid var(--wt);background:white;color:#00675c;text-align:center;font-weight:700}
+#lab button:hover,#lab .wt-action:hover{background:#ebf8f5}
+#lab :is(button,a,summary,textarea):focus-visible{outline:3px solid #cf7800;outline-offset:3px}
+#lab .wt-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 22px}
+#lab .wt-picks button{text-align:left;padding:14px 16px;background:white;border-color:#91b9b8;color:#102c43}
+#lab .wt-picks button small{display:block;font-size:.78rem;font-weight:600;color:#00675c;margin-bottom:4px}
+#lab .wt-picks button[aria-pressed=true]{background:#102c43;color:white;border-color:#102c43}
+#lab .wt-picks button[aria-pressed=true] small{color:#8bedd9}
+#lab article{padding:clamp(14px,3.5vw,32px);background:white;border:1px solid var(--wt-line);border-radius:20px;margin:18px 0;box-shadow:0 12px 32px #12334f09}
+#lab .wt-label{font-weight:700;font-size:.83rem;color:#00675c;letter-spacing:.05em}
+#lab .wt-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 20px}
+#lab .wt-in>div{padding:14px;background:#eff5f9;border-radius:12px}
+#lab .wt-in>div+div{background:#e7f6f2}
+#lab .wt-in strong{display:block;margin-bottom:6px;font-size:.9rem;color:#0e5561}
+#lab .wt-in table{background:transparent;width:100%;font-size:.95rem;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#lab .wt-in td{padding:3px;text-align:left;border:0;border-bottom:1px solid #c8dadd}
+#lab .wt-in td:last-child{text-align:right;font-weight:700}
+#lab .wt-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#lab button[aria-pressed=true],#lab .wt-main{background:#00796c;color:white}
+#lab .wt-main:hover{background:#015c53}
+#lab .wt-result{padding:12px 14px;border-left:4px solid #e6a12c;background:#fff8e9;margin:12px 0}
+#lab details{margin:12px 0}
+#lab summary{cursor:pointer;color:#005e56;font-weight:700;padding:8px 0}
+#lab .wt-service{border-top:1px solid var(--wt-line);padding-top:22px;margin-top:18px}
+#lab .wt-links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+#lab .wt-action{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+#lab .wt-note{color:#495f6e;font-size:.89rem}
+#lab textarea{width:100%;resize:vertical;min-height:7.5em;font:inherit;line-height:1.65;color:#102c43;border-radius:10px;border:1px solid #8db5b8;padding:12px;background:#f8fbfc}
+#lab .wt-status{display:block;color:#005e56;font-size:.9rem;margin-top:6px}
+@media(max-width:660px){#lab .wt-picks,#lab .wt-in{grid-template-columns:1fr;gap:7px}#lab .wt-picks button{padding:10px 13px}#lab .wt-picks button small{display:inline-block;margin:0 8px 0 0}#lab .wt-options button{flex:auto}#lab .wt-action{width:100%}#lab textarea{min-height:11em}}
+</style></head><body>
+<nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>数学の教室</a><a href="#lab">例を選ぶ ↓</a></nav>
+<main><header class="hero"><span class="label">須田 貴之　／　仕事で使うIT</span><h1>仕事の困りごとを、<br>小さな例で試してみる。</h1><p>Excelの照合、AI週報の確認、フォームのテスト設計。実データは不要です。相談文はご自身で確認してから各サービスでお送りください。</p></header><section id="lab" aria-labelledby="wt-title">
+
+<h2 id="wt-title">どの作業で困っていますか？</h2>
+<p>架空の例題で、作業のどこを確認するか試せます。ファイルのアップロードやログインは不要です。</p>
+<div class="wt-picks" role="group" aria-label="試したい作業" hidden>
+<button type="button" aria-controls="wt-excel" aria-pressed="true"><small>01　Excel・CSV</small>先月と今月の表を比べる</button>
+<button type="button" aria-controls="wt-ai" aria-pressed="false"><small>02　AI週報</small>下書きの誤りを見つける</button>
+<button type="button" aria-controls="wt-test" aria-pressed="false"><small>03　テスト設計</small>入力欄の条件を確かめる</button>
+</div>
+<article id="wt-excel" aria-labelledby="wt-h1">
+<p class="wt-label">01　Excel・CSV ／ 商品IDで照合</p>
+<h2 id="wt-h1">先月も今月も3行。値上げした商品は？</h2>
+<div class="wt-in">
+<div><strong>先月の単価</strong><table aria-label="先月の商品ID・商品名・単価"><tbody><tr><td>A01</td><td>ノート</td><td>300円</td></tr><tr><td>A02</td><td>鉛筆</td><td>100円</td></tr><tr><td>A03</td><td>付箋</td><td>200円</td></tr></tbody></table></div>
+<div><strong>今月の単価</strong><table aria-label="今月の商品ID・商品名・単価"><tbody><tr><td>A03</td><td>付箋</td><td>200円</td></tr><tr><td>A01</td><td>ノート</td><td>450円</td></tr><tr><td>A04</td><td>封筒</td><td>300円</td></tr></tbody></table></div>
+</div>
+<div class="wt-options" role="group" aria-label="値上げした商品" hidden>
+<button type="button" data-tip="正解です。A01は300円から450円へ、150円上がりました。">ノート</button>
+<button type="button" data-tip="A03はどちらも200円。変わったのは行の位置です。">付箋</button>
+<button type="button" data-tip="A04は今月の表だけにあります。先月の単価が分からないので、値上げとは判断できません。">封筒</button>
+</div>
+<div role="status"></div>
+<details><summary>照合結果の見本を見る</summary><p>A01は＋150円、A02は先月のみ、A03は変更なし、A04は今月のみ。同じ商品ID同士を比べると、並べ替えと金額変更を区別できます。鉛筆が販売終了かどうかまでは分かりません。</p></details>
+<div class="wt-service">
+<h3>毎月届く表に合わせて、比較ツールを作りたい方へ</h3>
+<p>同じ形式の新旧2表をPCのブラウザで比較し、差分をCSVにする専用ツールと手順書をお渡しします。比較する列や空欄の扱いは制作前に決めます。</p>
+<div class="wt-links"><a class="wt-action" href="https://suda-table-check.recentwalnut128.chatgpt.site/" target="_blank" rel="noopener">無料で表の比較を練習する ↗</a><a class="wt-action wt-main" href="https://coconala.com/services/4583057" target="_blank" rel="noopener">ココナラで個別制作を見る（20,000円）↗</a></div>
+</div>
+<details class="wt-copy"><summary>Excel比較の相談文を使う</summary><textarea readonly aria-label="Excel比較の相談文" rows="5">毎月、価格表1種類を比較しています。形式は［ExcelまたはCSV］、各月約［行数］行です。［商品ID］を基準に、追加・削除・単価変更をCSVで見たいです。環境は［OS・ブラウザ］です。見出しと架空の3行ずつを用意します。対応範囲と費用、納期を教えてください。</textarea></details>
+</article>
+<article id="wt-ai" aria-labelledby="wt-h2">
+<p class="wt-label">02　AI週報 ／ 原文との照合</p>
+<h2 id="wt-h2">下書きで、元のメモと合っているのは？</h2>
+<div class="wt-in"><div><strong>会議メモ</strong>確認対象は10件。今週7件を確認した。残り3件は来週確認する予定。担当は未定。</div><div><strong>週報の下書き</strong>確認対象は10件です。今週すべての確認が終わりました。担当は営業部です。</div></div>
+<div class="wt-options" role="group" aria-label="原文と一致する記述" hidden>
+<button type="button" data-tip="今週確認したのは7件。来週の予定だった3件も完了扱いになっています。">今週すべて完了</button>
+<button type="button" data-tip="正解です。10件は対象の総数です。完了した数とは別に確認しましょう。">対象は10件</button>
+<button type="button" data-tip="元のメモでは未定です。営業部が担当という根拠はありません。">担当は営業部</button>
+</div>
+<div role="status"></div>
+<details><summary>修正後の週報を見る</summary><p>今週の実績　10件中7件を確認済み<br>来週の予定　残り3件を確認予定<br>担当　未定</p><p>数字が何を数えているか、予定は残っているか、担当者の記載に根拠があるか。この3点を原文に戻って確かめます。</p></details>
+<div class="wt-service">
+<h3>毎週の書式に合わせて、AIへの指示を整えたい方へ</h3>
+<p>文書1種類について、ChatGPTで使う下書き用と原文照合用の指示文を、手順書・架空の例と一緒にお渡しします。実際の文書は送らず、最終確認はご自身で行ってください。</p>
+<div class="wt-links"><a class="wt-action wt-main" href="https://coconala.com/services/4583269" target="_blank" rel="noopener">ココナラで指示文制作を見る（15,000円）↗</a></div>
+</div>
+<details class="wt-copy"><summary>AI週報の相談文を使う</summary><textarea readonly aria-label="AI週報の相談文" rows="5">ChatGPTで［週報］を［読み手］向けにまとめたいです。見出しは［実績・予定・担当］です。［予定が完了扱いになる］点に困っています。架空のメモで、作成用と照合用の指示文を相談できますか。希望納期は［日付］です。</textarea></details>
+</article>
+<article id="wt-test" aria-labelledby="wt-h3">
+<p class="wt-label">03　テスト設計 ／ 入力の境界</p>
+<h2 id="wt-h3">「5人まで」の上限を、どの2つで確かめる？</h2>
+<div class="wt-in"><div><strong>架空の申込フォーム</strong>人数は必須。半角数字1桁で、1〜5人を受け付けます。ほかの入力欄はすべて正しく入力済みです。</div><div><strong>確認したいこと</strong>「次へ」を押したとき、上限までは確認画面に進めて、上限を1人超えると入力画面にとどまること。</div></div>
+<div class="wt-options" role="group" aria-label="上限とその直後の組み合わせ" hidden>
+<button type="button" data-tip="0人と1人で確かめられるのは、下限の境目です。">0人と1人</button>
+<button type="button" data-tip="4人も5人も範囲内です。上限を超えたときの動きも確かめましょう。">4人と5人</button>
+<button type="button" data-tip="正解です。5人は上限ちょうど、6人は上限を1人超えた値です。">5人と6人</button>
+</div>
+<div role="status"></div>
+<details><summary>テスト項目書の見本を見る</summary><p>項目01　人数に「5」を入力し「次へ」を押す。期待結果は確認画面へ進むこと。</p><p>項目02　人数に「6」を入力し「次へ」を押す。期待結果は入力画面にとどまること。</p><p>エラー文の内容や表示位置は未指定なので、仕様の確認事項として分けます。ここでは実際のフォームを操作していません。</p></details>
+<div class="wt-service">
+<h3>開発前に、画面案からテストの手順を整理したい方へ</h3>
+<p>ベーシックは最大1画面、入力欄5つまで、合計10件まで。操作手順と期待結果をまとめたCSVと、仕様の不明点一覧をお渡しします。実機でのテスト実行は含みません。</p>
+<div class="wt-links"><a class="wt-action wt-main" href="https://www.lancers.jp/menu/detail/1362087" target="_blank" rel="noopener">ランサーズでテスト設計を見る（税抜15,000円〜）↗</a></div>
+</div>
+<details class="wt-copy"><summary>テスト設計の相談文を使う</summary><textarea readonly aria-label="テスト設計の相談文" rows="5">［申込フォーム］の［1］画面についてテスト設計を相談したいです。入力欄は［人数・希望日］、［人数は必須、1〜5人］です。［範囲外なら確認画面に進まないこと］を中心に、［10件以内］を希望します。架空の画面案と仕様を用意します。希望納期は［日付］です。</textarea></details>
+</article>
+<p class="wt-note">相談は各サービス内で、会議なしのメッセージ対応です。［ ］内は必要に応じて書き換えてください。個人情報・社外秘・パスワードは送らず、架空の例をご用意ください。料金・条件は各掲載先でご確認ください。リンクは別タブで開きます。</p>
+<script>
+(()=>{
+ const lab=document.getElementById('lab'),picks=lab.querySelector('.wt-picks'),buttons=Array.from(picks.querySelectorAll('button'));
+ function select(current){buttons.forEach(b=>{b.setAttribute('aria-pressed',String(b===current));document.getElementById(b.getAttribute('aria-controls')).hidden=b!==current;});}
+ buttons.forEach(b=>b.addEventListener('click',()=>select(b)));select(buttons[0]);picks.hidden=false;
+ lab.querySelectorAll('article').forEach(card=>{
+ const group=card.querySelector('.wt-options'),status=card.querySelector('[role=status]'),choices=Array.from(group.querySelectorAll('button'));
+ group.hidden=false;
+ choices.forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{choices.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));status.className='wt-result';status.textContent=b.dataset.tip;card.querySelector('details').open=true;});});
+ const box=card.querySelector('.wt-copy'),text=box.querySelector('textarea'),copy=document.createElement('button'),msg=document.createElement('span');
+ copy.type='button';copy.textContent='相談文をコピー';msg.className='wt-status';msg.setAttribute('role','status');box.append(copy,msg);
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text.value);msg.textContent='コピーしました。ご自身の状況に合わせて書き換えてください。';}catch(e){text.focus();text.select();msg.textContent='枠内の文章を選択しました。コピー操作を行ってください。';}});
+ });
+})();
+</script>
+</section>
+</main>
+<footer><a href="/math-site/">数学の教室に戻る</a>須田 貴之　｜　業務の例はすべて架空です。</footer></body></html>
