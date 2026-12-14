@@ -1521,7 +1521,7 @@ window.FieldMap=function(zoneId){
         '<div class="fm-card-viz">'+(c.svg||('<div class="fm-card-e">'+c.e+'</div>'))+'</div>'+
         '<div class="fm-card-t">'+c.e+' '+c.t+'</div>'+
         '<div class="fm-card-b">'+c.b+'</div>'+
-        '<div class="fm-card-hint">'+(KIDS?'ずかんに とうろくされたよ':'図鑑に登録されました')+'</div>'+
+        '<div class="fm-card-hint">'+(CFG.zone==='ko'?'<a style="color:#fff2bf" target="_blank" rel="noopener" href="/math-site/practice/math-i/?from=math_rpg">図鑑に登録済み ｜ 数学Ⅰ 無料16問 ↗</a>':CFG.zone==='dai'?'<a style="color:#fff2bf" target="_blank" rel="noopener" href="/math-site/spi/retry/?from=math_rpg">図鑑に登録済み ｜ SPI 無料10問 ↗</a>':KIDS?'ずかんに とうろくされたよ':'図鑑に登録されました')+'</div>'+
         '<button class="fm-go" id="fmCardClose">'+(KIDS?'とじて マップに もどる':'とじてマップに戻る')+'</button>'+
       '</div>';
     document.body.appendChild(ov);
