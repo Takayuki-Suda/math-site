@@ -21,7 +21,7 @@ button.alt{font-size:14px;background:white;color:#00594e;padding:7px 10px}button
 :focus-visible{outline:3px solid #bf6413;outline-offset:3px}summary{cursor:pointer;font-weight:bold}
 table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid #d2dfd8;text-align:right;overflow-wrap:anywhere}th:first-child{text-align:left;width:21%}th:last-child{width:30%}thead{background:#edf5f2}tr[data-kind="要確認"]{background:#fff3ca}tr[data-kind="値上げ"] td:last-child,tr[data-kind="値下げ"] td:last-child{font-weight:bold;color:#005952}
 #summary{font-weight:700}#error{color:#a33518;font-weight:bold}#next{background:#103e3a;color:white}#next .go{background:#ffdb89;color:#143b37}#next a:not(.go){color:#bcf7e3}
-@media(max-width:580px){.cols{grid-template-columns:1fr;gap:9px}textarea{height:104px}td,th{font-size:13px}body{font-size:15px}.bar{gap:6px}nav{font-size:13px}.go{width:100%;text-align:center}}
+@media(max-width:580px){.cols{grid-template-columns:1fr;gap:9px}textarea{height:128px}td,th{font-size:13px}body{font-size:15px}.bar{gap:6px}nav{font-size:13px}.go{width:100%;text-align:center}}
 @media print{body{background:white}nav,button,#next,#entry,footer,details{display:none}section{border:0;padding:0}tr{break-inside:avoid}}
 </style></head><body><main>
 <nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
@@ -45,6 +45,8 @@ table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font
 <p id="summary" aria-live="polite"></p>
 <table aria-label="商品コードごとの単価と差額（円）"><thead><tr><th>コード</th><th>先月</th><th>今月</th><th>判定・差額</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="help" class="note"></p>
+<button id="share" type="button" class="alt">見本のURLをコピー</button>
+<small id="msg" role="status">共有するのは架空の見本だけです。入力した表や結果は含みません。</small>
 </section>
 <section id="next"><h2>来月も同じ比較をする方へ</h2>
 <p>自社の列名やルールに合わせて、差分をCSVに残す専用ツールの制作を相談できます。最初は架空の列名と、およその行数だけで十分です。</p>
@@ -80,12 +82,12 @@ const el=id=>document.getElementById(id);
 const examples=[['A01\t300\nA02\t100\nA03\t200','A03\t200\nA01\t450\nA04\t300'],['001\t800\n002\t900\n004\t800','004\t850\n003\t720\n001\t850\n004\t780']];
 let example=location.hash==='#duplicate'?1:0,edited=false;
 function record(step){if(typeof window.gtag==='function')window.gtag('event','suda_price_check',{step_id:step})}
-function invalidate(){el('results').hidden=true;el('rows').replaceChildren();el('error').textContent='';el('summary').textContent=''}
+function invalidate(){el('msg').textContent='共有するのは架空の見本だけです。入力した表や結果は含みません。';el('results').hidden=true;el('rows').replaceChildren();el('error').textContent='';el('summary').textContent=''}
 function render(move){
  invalidate();
  let entries;
  try{entries=comparePrices(el('old').value,el('now').value)}catch(e){el('error').textContent=e.message;return}
- const totals=new Map();
+ const totals=new Map([['値上げ',0],['値下げ',0]]);
  for(const r of entries){
   totals.set(r.kind,(totals.get(r.kind)||0)+1);
   const row=el('rows').insertRow();row.dataset.kind=r.kind;
@@ -104,6 +106,11 @@ el('compare').onclick=()=>render(true);
 el('clear').onclick=()=>{if(edited&&!confirm('入力した2表を消しますか？'))return;el('old').value=el('now').value='';edited=false;invalidate();el('old').focus()};
 el('swap').onclick=()=>{if(edited&&!confirm('入力した2表を見本に置き換えますか？'))return;example=1-example;loadSample();record('sample')};
 el('print').onclick=()=>window.print();
+el('share').onclick=async()=>{
+ const url='https://takayuki-suda.github.io/math-site/work-tools/price-check/?utm_source=reader&utm_medium=share&utm_campaign=price_sample'+(example?'#duplicate':'');
+ try{await navigator.clipboard.writeText(url);el('msg').textContent='見本のURLをコピーしました。入力内容は共有されません。';record('share_sample')}
+ catch{el('msg').textContent=url;el('msg').style.overflowWrap='anywhere'}
+};
 document.querySelectorAll('[data-step]').forEach(a=>a.onclick=()=>record(a.dataset.step));
 loadSample();
 </script></body></html>
