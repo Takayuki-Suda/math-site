@@ -1,0 +1,245 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI非言語の集合算｜40人のクラスで、英語25人、数学18人。両方は何人？｜数学の教室</title><meta name="description" content="40人のクラスで、英語25人、数学18人。両方は何人？どちらも選ばない人は5人。人数を変えて、ベン図の重なりを調べます。解説付き練習3問。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/spi/sets/">
+<meta property="og:title" content="SPI非言語の集合算｜40人のクラスで、英語25人、数学18人。両方は何人？"><meta property="og:description" content="40人のクラスで、英語25人、数学18人。両方は何人？どちらも選ばない人は5人。人数を変えて、ベン図の重なりを調べます。解説付き練習3問。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/spi/sets/"><meta property="og:type" content="article">
+<script defer src="/math-site/ga.js"></script><style>
+*{box-sizing:border-box}body{margin:0;color:#102c43;background:#f6f9f9;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}a{color:#006759;text-underline-offset:4px}button,a{touch-action:manipulation}main,nav,footer{width:min(940px,92%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:.88rem}nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#102c43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero,.finish{background:#102c43;color:white;border-radius:22px;padding:clamp(19px,4vw,40px);position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:228px;height:228px;right:-128px;top:-152px;border:22px solid #195165;border-radius:50%;box-shadow:0 0 0 13px #102c43,0 0 0 16px #eab453}.label{color:#93e4d6;font-size:.83rem;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.4;margin:10px 0 14px;letter-spacing:.01em;position:relative}.hero p,.finish p{margin:.4em 0}.hero strong{color:#ffcd69}.hero a{color:#aff3ec;display:inline-block;margin-top:10px;font-size:.92rem}.ex{padding:0 clamp(4px,2.6vw,28px)}.ex h2,.finish h2{font-size:clamp(1.25rem,3.3vw,1.65rem);line-height:1.5;margin:8px 0}.ex p{margin:.6em 0}.rule{border-left:4px solid #00796c;padding:9px 16px;background:#e2f4ef;font-weight:750}.ex details{padding:14px 0;border-bottom:1px solid #ccdddf}.ex summary{cursor:pointer;color:#006759;font-weight:700}.finish a{display:inline-block;background:#ffcb62;color:#102c43;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px}.finish small{display:block;color:#d5e3ec;margin-top:10px}footer{padding:25px 0 38px;font-size:.85rem}footer a{display:inline-block;margin-right:1em}a:focus-visible,summary:focus-visible{outline:3px solid #db8420;outline-offset:3px}
+#lab{margin:26px auto}#quiz,#lab{scroll-margin-top:14px}
+.jump{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0;font-weight:bold}
+.jump a{padding:10px 0}.label{position:relative}.hero h1{text-wrap:balance;font-size:clamp(1.52rem,4.2vw,2.5rem)}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.topic{display:flex;flex-direction:column;box-shadow:0 5px 20px #122e4510;border:1px solid #cee1e0;border-radius:19px;padding:clamp(17px,3.4vw,28px);background:white;text-decoration:none;color:#102c43}
+.topic:focus-visible,.topic:hover{border-color:#00796c;box-shadow:0 6px 19px #00796c20}
+.topic svg{width:124px;height:66px;margin-left:auto}.topic .visual{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.topic span{font-weight:bold;color:#00695d;font-size:.91rem}
+.topic h2{line-height:1.55;margin:12px 0 6px;font-size:1.26rem}
+.topic p{margin:0 0 14px;color:#405a6d;font-size:.96rem}
+.topic b{margin-top:auto;color:#00695d;font-size:.94rem}
+@media(max-width:670px){.topics{grid-template-columns:1fr}.topic svg{width:100px}.jump a{padding:4px}.hero h1{line-height:1.6}}
+
+#lab{color:#102c43;line-height:1.8;max-width:940px;margin:1.75rem auto;--ven-pad:clamp(15px,3vw,28px);font-variant-numeric:tabular-nums}
+#lab *{box-sizing:border-box}
+#lab [hidden]{display:none!important}
+#lab h2,#lab h3,#lab p{margin:0;color:inherit;line-height:1.7}
+#lab h2{font-size:clamp(1.14rem,3vw,1.48rem)}
+#lab h3{font-size:1.09rem}
+#lab .ven-panel{border:1px solid #c8deda;background:white;border-radius:22px;box-shadow:0 12px 35px #1039470d;overflow:hidden}
+#lab .ven-edit{background:#edf7f5;padding:var(--ven-pad)}
+#lab .ven-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;margin-bottom:8px}
+#lab button{background:white;border:1px solid #9dbdba;color:#00655b;padding:8px 14px;min-height:44px;border-radius:12px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:700}
+#lab button:hover{background:#e0f4ed}
+#lab :is(button,input):focus-visible{outline:3px solid #00796c;outline-offset:3px}
+#lab .ven-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 10px}
+#lab label{font-weight:bold;font-size:.94rem}
+#lab .ven-in{display:flex;align-items:center;gap:5px;background:white;border:1px solid #9dbdba;padding:4px 12px 4px 4px;border-radius:11px;margin-top:4px}
+#lab input{background:white;color:#102c43;text-align:center;font:inherit;font-size:1.3rem;min-height:44px;min-width:0;width:100%;border:0;border-radius:7px;padding:2px;appearance:none}
+#lab input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #a23a16;background:#fff6ee}
+#lab #ven-help,#lab .ven-caption{font-size:.84rem;color:#3c5963}
+#lab #ven-error{margin:var(--ven-pad);background:#fff5e8;color:#792e0d;padding:14px;border-left:4px solid #be5415}
+#lab .ven-main{display:grid;grid-template-columns:1.45fr 1fr;align-items:center}
+#lab figure{margin:0;padding:var(--ven-pad);text-align:center}
+#lab svg{width:100%;max-width:490px;display:block;margin:0 auto 8px;height:auto}
+#lab .ven-results{padding:var(--ven-pad);background:#102c43;color:white;align-self:stretch;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+#lab .ven-results h3{font-size:1rem;color:#c7eee6}
+#lab .ven-answer{font-size:1.26rem;font-weight:700;margin:0 0 14px;color:#ffce73;line-height:1.28}
+#lab #ven-both{font-size:clamp(2.2rem,5vw,3.15rem);margin-right:4px}
+#lab .ven-results p{font-size:.89rem;color:#d7e3ec}
+#lab .ven-results strong{display:block;font-size:1.07rem}
+#lab .ven-results strong+p{margin-top:12px}
+#lab .ven-bottom{padding:14px var(--ven-pad);background:#fffaec;border-top:1px solid #eadfc3;font-size:.96rem}
+#lab .ven-example{margin:30px auto 0;padding:0 clamp(3px,2vw,23px)}
+#lab .ven-example p{margin:10px 0}
+#lab .ven-rule{border-left:4px solid #00796c;padding:10px 16px;background:#e3f4ef;font-weight:700}
+#lab details{padding:12px 0;border-bottom:1px solid #c8deda}
+#lab summary{color:#00665d;font-weight:bold;cursor:pointer}
+@media(max-width:710px){#lab .ven-main{grid-template-columns:1fr}#lab .ven-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#lab figure{padding:12px 8px}#lab .ven-results{padding:18px}#lab .ven-caption{padding-inline:8px}}
+
+#quiz{max-width:940px;margin:clamp(28px,5vw,54px) auto;padding:clamp(16px,4vw,34px);background:#fff;color:#102c43;border:1px solid #d6e4e7;border-radius:22px;line-height:1.75;scroll-margin-top:6rem;font-variant-numeric:tabular-nums}
+#quiz *{box-sizing:border-box}
+#quiz [hidden]{display:none!important}
+#quiz h2,#quiz h3,#quiz p{margin:0;color:inherit}
+#quiz h2{font-size:clamp(1.24rem,3vw,1.6rem);line-height:1.45;text-align:left}
+#quiz .sq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#quiz .sq-kicker{color:#006e62;font-size:.86rem;letter-spacing:.05em;font-weight:700}
+#quiz button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;border-radius:12px;cursor:pointer;background:#fff;color:#102c43;border:1px solid #bccfd4;box-shadow:none;font:inherit;font-weight:700;line-height:1.45;white-space:normal;touch-action:manipulation}
+#quiz button:focus-visible,#quiz h3:focus-visible{outline:3px solid #00796c;outline-offset:4px}
+#quiz button.sq-reset{border:0;padding:6px 2px;background:none;color:#386074;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+#quiz .sq-track{display:flex;gap:6px;margin:16px 0 20px}
+#quiz .sq-track span{flex:1;height:6px;border-radius:6px;background:#e3edef}
+#quiz .sq-track .sq-now{background:#e6a12c}
+#quiz .sq-track .sq-hit{background:#00796c}
+#quiz .sq-track .sq-miss{background:#ae6536}
+#quiz h3{font-size:clamp(1.03rem,2.2vw,1.2rem);line-height:1.75;scroll-margin-top:8rem}
+#quiz .sq-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#quiz .sq-choices button{padding:14px 10px;gap:8px;justify-content:flex-start}
+#quiz .sq-letter{width:1.8em;height:1.8em;display:grid;place-items:center;background:#ecf3f5;border-radius:50%;font-size:.85em;flex-shrink:0}
+#quiz button:disabled{opacity:1;cursor:default;color:#526a7a}
+#quiz .sq-choices button.sq-right{background:#e7f6f2;border:2px solid #00796c;color:#00584d}
+#quiz .sq-choices button.sq-wrong{background:#fff5e6;border:2px solid #a55b25;color:#733c16}
+#quiz .sq-answer{background:#eff7f6;border-radius:12px;padding:15px 18px;margin-top:16px;overflow-wrap:anywhere}
+#quiz .sq-answer strong{display:block;color:#005e53}
+#quiz .sq-answer p{font-size:.96rem;margin-top:6px}
+#quiz .sq-answer.sq-warm{background:#fff6e7}
+#quiz .sq-answer.sq-warm strong{color:#84400e}
+#quiz .sq-note{margin:12px 0 0;font-size:.95rem}
+#quiz .sq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+#quiz button.sq-primary{background:#00796c;border-color:#00796c;color:white}
+@media(hover:hover){#quiz button:not(:disabled):hover{border-color:#00796c;background:#eff9f7;color:#005e53}#quiz button.sq-primary:hover{background:#005c52;color:white}}
+@media(max-width:380px){#quiz .sq-choices{grid-template-columns:1fr}#quiz .sq-actions button{width:100%}}
+</style></head><body>
+<nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>数学の教室</a><a href="/math-site/spi/">SPIの5分野へ</a></nav>
+<main><header class="hero"><span class="label">SPI 非言語　／　集合算</span><h1>40人のクラスで、英語25人、数学18人。両方は何人？</h1><p>どちらも選ばない人は5人。人数を変えて、ベン図の重なりを調べます。 登録不要です。</p><a href="#quiz">練習3問へ ↓</a></header><section id="lab" aria-labelledby="ven-title">
+
+<div class="ven-panel">
+<div class="ven-edit">
+<div class="ven-line"><h2 id="ven-title">両方を選んだのは何人？</h2><button type="button" id="ven-reset">最初に戻す</button></div>
+<p>講習会で英語と数学の受講希望を聞きました。両方を選んでも、どちらも選ばなくても構いません。</p>
+<div class="ven-fields">
+<label>全員<span class="ven-in"><input id="ven-total" type="text" inputmode="numeric" autocomplete="off" value="40" aria-describedby="ven-help ven-error">人</span></label>
+<label>英語（A）<span class="ven-in"><input id="ven-a" type="text" inputmode="numeric" autocomplete="off" value="25" aria-describedby="ven-help ven-error">人</span></label>
+<label>数学（B）<span class="ven-in"><input id="ven-b" type="text" inputmode="numeric" autocomplete="off" value="18" aria-describedby="ven-help ven-error">人</span></label>
+<label>どちらもなし<span class="ven-in"><input id="ven-neither" type="text" inputmode="numeric" autocomplete="off" value="5" aria-describedby="ven-help ven-error">人</span></label>
+</div>
+<p id="ven-help">全員は1〜999、ほかは0〜999の整数で入力。英語・数学の人数には、それぞれ両方を選んだ人も含みます。</p>
+</div>
+<p id="ven-error" role="alert" hidden></p>
+<div id="ven-view">
+<div class="ven-main">
+<figure>
+<svg viewBox="0 0 420 301" role="img" aria-labelledby="ven-title-svg ven-desc">
+<title id="ven-title-svg">英語と数学の受講希望のベン図</title>
+<desc id="ven-desc">英語だけ17人、両方8人、数学だけ10人、どちらもなし5人。</desc>
+<rect x="1" y="1" width="418" height="299" rx="17" fill="#f6fafb" stroke="#adc4cd" stroke-width="2"/>
+<defs><clipPath id="ven-overlap"><circle cx="145" cy="126" r="110"/></clipPath></defs>
+<circle cx="145" cy="126" r="110" fill="#c5eee5" stroke="#00796c" stroke-width="2.5"/>
+<circle cx="275" cy="126" r="110" fill="#ffe7ac" stroke="#b17000" stroke-width="2.5"/>
+<circle cx="275" cy="126" r="110" fill="#102c43" stroke="#102c43" stroke-width="3" clip-path="url(#ven-overlap)"/>
+<g text-anchor="middle" font-weight="700" font-size="18">
+<g fill="#00594e"><text x="100" y="113">英語だけ</text><text id="ven-only-a" x="100" y="154" font-size="32">17</text></g>
+<g fill="white"><text x="210" y="113">両方</text><text id="ven-mid" x="210" y="154" font-size="32">8</text></g>
+<g fill="#764604"><text x="320" y="113">数学だけ</text><text id="ven-only-b" x="320" y="154" font-size="32">10</text></g>
+<g fill="#102c43"><text x="172" y="275">どちらもなし</text><text id="ven-none" x="278" y="277" font-size="27">5</text></g>
+</g>
+</svg>
+<figcaption class="ven-caption">単位は人。円の大きさは人数に比例しません。</figcaption>
+</figure>
+<div class="ven-results" role="status" aria-atomic="true">
+<h3>英語と数学の両方</h3>
+<div class="ven-answer"><span id="ven-both">8</span>人</div>
+<p>① 少なくとも一方を選んだ人</p><strong id="ven-union">40 − 5 ＝ 35人</strong>
+<p>② 二重に数えた人</p><strong id="ven-intersection">25 ＋ 18 − 35 ＝ 8人</strong>
+<p>③ 4つの領域を合計して確認</p><strong id="ven-proof">17 ＋ 8 ＋ 10 ＋ 5 ＝ 40人</strong>
+</div>
+</div>
+<p class="ven-bottom" id="ven-note">片方だけを選んだ人は、英語だけと数学だけを合わせて17 ＋ 10 ＝ 27人です。</p>
+</div>
+</div>
+<div class="ven-example">
+<h2>25人と18人を足すと、なぜ40人を超える？</h2>
+<p>最初の例では、40人のうち5人がどちらも選んでいません。円の中にいるのは、40 − 5 ＝ 35人です。</p>
+<p>英語を選んだ25人が手を挙げ、次に数学を選んだ18人が手を挙げると、手が挙がるのは延べ43回。両方を選んだ人だけが2回手を挙げるので、43回と35人の差は、その人たちの2回目の分です。</p>
+<p class="ven-rule">両方 ＝ 英語 ＋ 数学 −（全員 − どちらもなし）<br>25 ＋ 18 −（40 − 5）＝ 8人</p>
+<p>重なりの8人を引くと、英語だけは25 − 8 ＝ 17人、数学だけは18 − 8 ＝ 10人です。</p>
+<details><summary>「少なくとも一方」と「片方だけ」の違いは？</summary><p>少なくとも一方なら両方を含めて35人。片方だけなら両方を除き、35 − 8 ＝ 27人です。</p></details>
+<details><summary>どちらも選ばない人が0人なら？</summary><p>ほかの条件を変えずに0人にしてみましょう。全員が円の中に入るので、25 ＋ 18 − 40 ＝ 3人が両方を選んだことになります。</p></details>
+</div>
+<script>
+(()=>{
+'use strict';
+const by=name=>document.getElementById('ven-'+name),put=(k,v)=>by(k).textContent=v;
+const inputs=['total','a','b','neither'].map(by),names=['全員','英語','数学','どちらもなし'];
+function fail(message,idx){
+ by('view').hidden=true;
+ by('error').hidden=false;
+ put('error',message);
+ idx.forEach(i=>inputs[i].setAttribute('aria-invalid','true'));
+}
+function render(){
+ const values=inputs.map(input=>{
+  input.removeAttribute('aria-invalid');
+  const v=input.value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+  return /^\d+$/.test(v)?Number(v):NaN;
+ });
+ const invalid=values.findIndex((v,i)=>!Number.isSafeInteger(v)||v<(i===0?1:0)||v>999);
+ if(invalid>=0)return fail(names[invalid]+'の人数は'+(invalid===0?1:0)+'〜999の整数で入力してください。',[invalid]);
+ const [n,a,b,z]=values;
+ const large=values.findIndex(v=>v>n);
+ if(large>=0)return fail(names[large]+'の人数が全員の'+n+'人を超えています。',[large]);
+ const lower=Math.max(0,n-a-b),upper=n-Math.max(a,b);
+ if(z<lower||z>upper){
+  const reason=z<lower?'2科目を足しても、希望者の人数に届きません。':'1科目の人数が、希望者全体の人数を超えています。';
+  return fail(reason+'ほかの3つを変えない場合、「どちらもなし」は'+(lower===upper?lower+'人':lower+'〜'+upper+'人')+'にしてください。',[3]);
+ }
+ const u=n-z,m=a+b-u,x=a-m,y=b-m;
+ put('error','');by('error').hidden=true;
+ put('only-a',x);put('only-b',y);put('mid',m);put('none',z);put('both',m);
+ put('desc','英語だけ'+x+'人、両方'+m+'人、数学だけ'+y+'人、どちらもなし'+z+'人。');
+ put('union',n+' − '+z+' ＝ '+u+'人');
+ put('intersection',a+' ＋ '+b+' − '+u+' ＝ '+m+'人');
+ put('proof',x+' ＋ '+m+' ＋ '+y+' ＋ '+z+' ＝ '+n+'人');
+ put('note','片方だけを選んだ人は、英語だけと数学だけを合わせて'+x+' ＋ '+y+' ＝ '+(x+y)+'人です。');
+ by('view').hidden=false;
+}
+inputs.forEach(input=>input.addEventListener('input',render));
+by('reset').addEventListener('click',()=>{inputs.forEach(input=>input.value=input.defaultValue);render()});
+render();
+})();
+</script>
+</section>
+<section id="quiz" aria-labelledby="sq-title" lang="ja">
+
+<div class="sq-row"><p class="sq-kicker">オリジナル練習問題 ・ 全3問</p><button type="button" class="sq-reset" id="sq-reset">最初からやり直す</button></div>
+<h2 id="sq-title">集合算に挑戦しよう</h2>
+<div class="sq-track" aria-hidden="true"><span></span><span></span><span></span></div>
+<p id="sq-count" class="sq-kicker"></p>
+<h3 id="sq-question" tabindex="-1"></h3>
+<div class="sq-choices" role="group" aria-labelledby="sq-question" id="sq-options"></div>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="sq-answer" id="sq-feedback" hidden><strong id="sq-verdict"></strong><p id="sq-reason"></p><p id="sq-math"></p></div></div>
+<p class="sq-note" id="sq-summary" hidden></p>
+<div class="sq-actions" id="sq-actions" hidden><button type="button" id="sq-retry" class="sq-primary" hidden>間違えた問題を解き直す</button><button type="button" id="sq-next" class="sq-primary">次の問題へ</button></div>
+<noscript>練習問題を解くには、ブラウザでJavaScriptを有効にしてください。</noscript>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('quiz'), el=id=>root.querySelector('#sq-'+id);
+const questions=[{"q": "50人に休日の過ごし方を聞くと、読書をする人が32人、運動をする人が24人、どちらもしない人が8人いました。両方する人は何人ですか。", "a": ["6人", "8人", "10人", "14人"], "key": 3, "why": ["全員がどちらかをする場合の答えです。どちらもしない8人を除きましょう。", "8人は2つの円の外にいる人です。", "10人は運動だけをする人です。", "どちらもしない人を除いてから、二重に数えた分を求められました。"], "math": "少なくとも一方をする人は50−8＝42人。読書と運動の人数を足した32＋24＝56人には、両方する人が2回ずつ入っています。重なりは56−42＝14人です。"}, {"q": "研修で、講座Aを受けた人は35人、講座Bを受けた人は28人でした。このうち15人は両方受けました。片方だけ受けた人は全部で何人ですか。", "a": ["20人", "33人", "48人", "63人"], "key": 1, "why": ["20人はAだけを受けた人です。Bだけの人も足しましょう。", "両方受けた15人を、AとBのそれぞれから除けました。", "48人には両方受けた人も含まれています。", "35人と28人をそのまま足すと、両方受けた人を2回数えます。"], "math": "Aだけは35−15＝20人、Bだけは28−15＝13人。片方だけの人は20＋13＝33人です。"}, {"q": "社員56人のうち、英語と中国語の片方だけを話せる人が37人、両方を話せる人が12人います。どちらも話せない人は何人ですか。", "a": ["19人", "31人", "7人", "44人"], "key": 2, "why": ["19人には両方を話せる12人が含まれています。", "片方だけの37人には、両方を話せる人は含まれません。12人を足せます。", "片方だけの人と両方の人は、重ならない2つのグループです。", "44人には片方だけを話せる人も含まれています。"], "math": "少なくとも一方を話せる人は、片方だけの37人と両方の12人を合わせて49人。どちらも話せない人は56−49＝7人です。"}];
+let queue,pos,results,first;
+const all=()=>questions.map((_,i)=>i);
+function track(){root.querySelectorAll('.sq-track span').forEach((s,i)=>{s.className=results[i]===true?'sq-hit':results[i]===false?'sq-miss':queue[pos]===i?'sq-now':''})}
+function show(focus=true){
+ const i=queue[pos],item=questions[i];
+ el('count').textContent=(first?'':'解き直し　')+(pos+1)+' / '+queue.length+'　問題 '+(i+1);
+ el('question').textContent=item.q;el('question').setAttribute('aria-describedby','sq-count');
+ el('options').hidden=false;el('options').replaceChildren();
+ el('actions').hidden=true;el('feedback').hidden=true;el('summary').hidden=true;el('retry').hidden=true;
+ item.a.forEach((n,k)=>{const b=document.createElement('button'),mark=document.createElement('span');b.type='button';b.dataset.choice=k;mark.className='sq-letter';mark.textContent='ABCD'[k];b.append(mark,' '+n+'');b.addEventListener('click',()=>choose(i,k));el('options').append(b)});
+ track();if(focus)el('question').focus();
+}
+function choose(i,k){
+ if(i!==queue[pos]||results[i]!==null)return;
+ const item=questions[i],ok=k===item.key;
+ results[i]=ok;track();
+ Array.from(el('options').children).forEach((b,j)=>{const c=j===item.key,sel=j===k;b.disabled=true;b.className=c?'sq-right':sel?'sq-wrong':'';b.setAttribute('aria-label','ABCD'[j]+' '+item.a[j]+''+(sel?'、あなたの解答':'')+(c?'、正解':''))});
+ el('feedback').classList.toggle('sq-warm',!ok);
+ el('verdict').textContent=(ok?'正解！ ':'あなたの答えは'+item.a[k]+'。正解は')+'ABCD'[item.key]+' の '+item.a[item.key]+' です。';
+ el('reason').textContent=item.why[k];el('math').textContent=item.math;el('feedback').hidden=false;
+ el('next').textContent=pos===queue.length-1?'結果を見る':'次の問題へ';el('actions').hidden=false;
+}
+function finish(){
+ const misses=all().filter(i=>!results[i]);const score=questions.length-misses.length;
+ el('count').textContent=first?'練習結果':'解き直し後の結果';el('question').textContent='全3問中 '+score+'問正解';
+ el('feedback').hidden=true;el('options').hidden=true;
+ el('summary').textContent=misses.length?'問題 '+misses.map(i=>i+1).join('・')+' をもう一度。全体から「どちらでもない」を引き、重なった人数を数えます。':'全問クリア！ どの数字を使ったか、言葉でも説明してみましょう。';
+ el('summary').hidden=false;el('retry').hidden=!misses.length;el('next').hidden=true;el('actions').hidden=!misses.length;el('question').focus();
+}
+function begin(retry=false,focus=true){queue=all().filter(i=>!retry||results[i]===false);if(!queue.length)return;first=!retry;pos=0;results=all().map(i=>queue.includes(i)?null:true);el('next').hidden=false;show(focus)}
+el('next').onclick=()=>{if(results[queue[pos]]==null)return;pos++;if(pos===queue.length)finish();else show()};
+el('retry').onclick=()=>begin(true);el('reset').onclick=()=>begin();begin(false,false);
+})();
+</script>
+</section>
+<div class="jump"><a href="/math-site/spi/">← 5分野から選ぶ</a><a href="/math-site/spi/work/">次は仕事算を試す →</a></div><section class="finish"><span class="label">次の練習　／　すだ数学</span><h2>別の問題も解いてみよう</h2>
+<p>割合・損益、集合算、場合の数、確率、速さを各2問。解説を読みながら進めるか、5分で挑戦するかを選べます。</p>
+<a href="https://suda-spi-10.recentwalnut128.chatgpt.site/" target="_blank" rel="noopener">無料でSPI非言語10問を試す ↗</a>
+<small>登録不要。別のタブで開きます。このページでの操作は引き継ぎません。</small></section></main>
+<footer><a href="/math-site/">数学の教室に戻る</a>須田 貴之　｜　独自に作成した教材です。試験実施団体とは関係ありません。</footer></body></html>
