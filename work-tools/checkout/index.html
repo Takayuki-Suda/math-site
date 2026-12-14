@@ -1,0 +1,45 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>送料とクーポンの境界値テスト｜須田 貴之</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;font:15px/1.65 "Yu Gothic",sans-serif;color:#182e48;font-variant-numeric:tabular-nums}main{width:min(1040px,94%);margin:32px auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{border-bottom:1px solid #cad6df;padding-bottom:14px;color:#4c6278;font-size:13px}header b{color:#006c64;letter-spacing:2px}h1{font-size:clamp(23px,3.5vw,36px);letter-spacing:-.03em;line-height:1.4;margin:26px 0 8px}p{margin:0 0 19px}h2{margin:0 0 16px;font-size:19px}article{display:grid;grid-template-columns:4fr 5fr;gap:18px}section{min-width:0;padding:23px;background:white;border:1px solid #dde4ea;border-radius:16px}input,button,select{font:inherit;color:inherit;max-width:100%;padding:9px 11px;border-radius:8px;background:white;border:1px solid #b9cad5}input[type=text]{width:100%;font-size:24px;font-weight:bold;text-align:right}input[type=checkbox]{width:19px;height:19px;vertical-align:middle;accent-color:#00776e}label{display:block;margin:10px 0}button,select{cursor:pointer}button:hover{border-color:#00776e;background:#effbf7}button:disabled{opacity:.55;cursor:default}#hint{font-size:14px;min-height:52px;background:#e8f6f1;padding:10px;border-radius:8px;margin-bottom:12px}#hint.warn,.fail{background:#fff0d9;color:#8e4107}#total{font-size:26px}hr{border:0;border-top:1px dashed #bcccd6}.run{display:block;background:#173754;color:white;width:100%;margin:12px 0}.run:hover{background:#245075}select{width:100%}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:6px 3px;border-bottom:1px solid #e0e8ec}th{font-weight:500;color:#50657b}td:first-child,th:first-child{text-align:left}td button{padding:2px 9px;color:#00675e;font-weight:bold}#status{color:#00675e;font-weight:bold}small{display:block;font-size:13px;color:#526880;margin:12px 0}details{margin-top:18px}summary{cursor:pointer;font-weight:bold}#confirm{width:100%}#receipt{margin-top:6px;color:#00675e}@media(max-width:760px){article{grid-template-columns:1fr}section{padding:15px}main{margin:15px auto}table{font-size:13px}header{font-size:11px}}
+</style><main><header><b>須田 貴之　/　QA LAB</b><span>自主制作　・　架空の注文画面</span></header>
+<h1>500円引きで、支払いが100円増える？</h1>
+<p>商品合計3,000円以上で500円引き。値引き後に5,000円を下回ると、送料が600円かかります。</p>
+<article><section><h2>01　注文内容を変える</h2><label for="price">商品合計（円）</label><input type="text" id="price" inputmode="numeric" maxlength="12" value="5200">
+<div class="row" style="margin-top:8px"><button id="minus">−1円</button><button id="plus">＋1円</button><button id="clear">空にする</button></div>
+<label><input type="checkbox" id="coupon" checked> 500円引きクーポンを使う</label><div id="hint" role="status"></div>
+<div class="row">値引き後<b id="net"></b></div><div class="row">送料<b id="fee"></b></div><hr><div class="row">支払額<strong id="total"></strong></div>
+<button id="confirm">内容を確認する</button><div id="receipt" role="status"></div><small>0円は空のカートです。実際の注文や送信は行いません。</small></section>
+<section><h2>02　判定の違いを見つける</h2><label for="mode">計算ルール</label><select id="mode"><option value="ok">仕様どおり</option><option value="before">不具合例 A　割引前に送料を判定</option><option value="strict">不具合例 B　5,000円ちょうどでも送料加算</option><option value="discount">不具合例 C　3,000円では割引なし</option></select>
+<button class="run" id="reset">5,200円の例に戻す</button>
+<div id="status" aria-live="polite"></div>
+<table><thead><tr><th>再現</th><th>商品計</th><th>指定</th><th>期待額</th><th>画面の額</th></tr></thead><tbody></tbody></table>
+<small>単位は円。番号を押すと、その条件を注文欄で再現できます。× は仕様と違う金額です。</small></section></article>
+<details open><summary>テスト設計と、依頼者に確認する点</summary><p>05と06を比べると、割引の適用で支払いが増えます。計算は仕様どおりです。適用前に差額を示し、利用者が割引を外せるようにするか確認します。07と08は送料無料になる境界の前後を比べます。</p></details>
+<small>実演用の金額は半角整数で0〜999,999円。上の一覧は画面内の簡易照合です。</small><p><a href="../guides/coupon.html">判定ルールの解説</a>　<a href="../#fees">自動テストの料金と相談方法</a></p></main>
+<script>
+const el=id=>document.getElementById(id),pr=el('price'),cp=el('coupon'),mode=el('mode'),fmt=n=>n.toLocaleString('ja-JP'),yen=n=>fmt(n)+'円';
+const samples=[[2999,1,3599],[3000,1,3100],[4999,0,5599],[5000,0,5000],[5200,0,5200],[5200,1,5300],[5499,1,5599],[5500,1,5000]];
+function bill(p,on){
+ const cut=on&&(mode.value==='discount'?p>3000:p>=3000)?500:0,net=p-cut,base=mode.value==='before'?p:net,free=mode.value==='strict'?base>5000:base>=5000,fee=(!p||free)?0:600;
+ return {net,fee,total:net+fee,cut}
+}
+function render(){
+ el('receipt').textContent='';
+ let valid=/^[0-9]{1,6}$/.test(pr.value),p=Number(pr.value),h=el('hint');
+ el('confirm').disabled=!valid||!p;el('minus').disabled=!valid||p===0;el('plus').disabled=!valid||p===999999;
+ h.className='';
+ if(!valid){h.textContent='0〜999,999の半角整数を入力してください。';h.className='warn';for(let k of ['total','fee','net'])el(k).textContent='—';return}
+ let a=bill(p,cp.checked),delta=a.total-bill(p,false).total;
+ for(let k of ['total','fee','net'])el(k).textContent=yen(a[k]);
+ h.textContent=!p?'カートは空です。':!cp.checked?'クーポンは未使用です。':!a.cut?'割引の対象外です。':delta>0?'送料が加わり、クーポンなしより'+yen(delta)+'高くなります。':'クーポンで'+yen(-delta)+'安くなります。';
+ if(delta>0)h.className='warn'
+}
+function set(p,c){pr.value=p;cp.checked=!!c;render()}
+function compare(){let bad=0,t=document.querySelector('tbody');t.replaceChildren();
+ samples.forEach(([p,c,want],i)=>{let got=bill(p,c).total,row=t.insertRow(),btn=document.createElement('button');btn.textContent=String(i+1).padStart(2,'0');btn.onclick=()=>{set(p,c);pr.focus()};row.insertCell().append(btn);if(got!==want){bad++;row.className='fail'}for(let v of [fmt(p),c?'あり':'なし',fmt(want),(got===want?'':'× ')+fmt(got)])row.insertCell().textContent=v});
+ el('status').textContent='8件中 '+(8-bad)+'件一致　／　差異 '+bad+'件';render()}
+pr.oninput=cp.onchange=render;mode.onchange=compare;
+el('minus').onclick=()=>set(+pr.value-1,cp.checked);el('plus').onclick=()=>set(+pr.value+1,cp.checked);el('clear').onclick=()=>set(0,0);el('reset').onclick=()=>{mode.value='ok';set(5200,1);compare()};
+el('confirm').onclick=()=>el('receipt').textContent='確認した支払額　'+el('total').textContent;
+compare()
+</script></html>
