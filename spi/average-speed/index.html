@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI非言語｜平均の速さはなぜ48km/h？往復と同じ時間の違いを図で練習｜数学の教室</title>
+<meta name="description" content="行きは時速60km、帰りは40km。往復の平均が50km/hにならない理由を、数字を変えられる図と解説付きの練習3問で学びます。登録不要。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/spi/average-speed/">
+<meta property="og:title" content="時速60kmと40km。平均は48？ 50？｜数学の教室">
+<meta property="og:type" content="article"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/spi/average-speed/">
+<script defer src="/math-site/ga.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102c43;background:#f6f9f9;font:16px/1.85 system-ui,"Yu Gothic",sans-serif}a{color:#006759;text-underline-offset:4px}button,a{touch-action:manipulation}main,nav,footer{width:min(940px,92%);margin:auto}nav{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:.88rem}nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#102c43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero,.finish{background:#102c43;color:white;border-radius:22px;padding:clamp(19px,4vw,40px);position:relative;overflow:hidden}.hero:before{content:'';position:absolute;width:228px;height:228px;right:-128px;top:-152px;border:22px solid #195165;border-radius:50%;box-shadow:0 0 0 13px #102c43,0 0 0 16px #eab453}.label{color:#93e4d6;font-size:.83rem;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(1.55rem,4.2vw,2.75rem);line-height:1.4;margin:10px 0 14px;letter-spacing:.01em;position:relative}.hero p,.finish p{margin:.4em 0}.hero strong{color:#ffcd69}.hero a{color:#aff3ec;display:inline-block;margin-top:10px;font-size:.92rem}.ex{padding:0 clamp(4px,2.6vw,28px)}.ex h2,.finish h2{font-size:clamp(1.25rem,3.3vw,1.65rem);line-height:1.5;margin:8px 0}.ex p{margin:.6em 0}.rule{border-left:4px solid #00796c;padding:9px 16px;background:#e2f4ef;font-weight:750}.ex details{padding:14px 0;border-bottom:1px solid #ccdddf}.ex summary{cursor:pointer;color:#006759;font-weight:700}.finish a{display:inline-block;background:#ffcb62;color:#102c43;padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none;margin-top:10px}.finish small{display:block;color:#d5e3ec;margin-top:10px}footer{padding:25px 0 38px;font-size:.85rem}footer a{display:inline-block;margin-right:1em}a:focus-visible,summary:focus-visible{outline:3px solid #db8420;outline-offset:3px}#sim{scroll-margin-top:1rem}
+
+#sim{color:#102c43;background:#fff;isolation:isolate;max-width:940px;margin:1.8rem auto;border:1px solid #cbdedc;border-radius:22px;box-shadow:0 12px 35px #1039470d;overflow:hidden;line-height:1.65;font-variant-numeric:tabular-nums}
+#sim *{box-sizing:border-box}
+#sim [hidden]{display:none!important}
+#sim .s-top,#sim .s-graph,#sim .s-result{padding:clamp(16px,3.3vw,32px)}
+#sim .s-top{background:#f0f7f6}
+#sim h2,#sim p{margin:0;padding:0;border:none}
+#sim h2{font-size:clamp(1.15rem,3.5vw,1.4rem);font-weight:800;letter-spacing:.01em;line-height:1.4;color:inherit}
+#sim .s-flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#sim button,#sim input{font:inherit;color:inherit;margin:0;text-align:center;min-height:46px;appearance:none;background:none;border:0;box-shadow:none}
+#sim button{cursor:pointer;line-height:1.4;padding:10px 6px;font-weight:700;border-radius:10px}
+#sim button:focus-visible,#sim input:focus-visible{outline:3px solid #1168bc;outline-offset:3px}
+#sim #s-reset{color:#00685d;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
+#sim .s-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+#sim .s-switch{border:1px solid #b8d0cd;border-radius:15px;background:#fff;padding:4px;gap:4px;margin:12px 0}
+#sim .s-switch button{font-size:clamp(.92rem,2.3vw,1.05rem)}
+#sim .s-switch button[aria-pressed=true]{background:#00796c;color:white}
+#sim .s-switch button[aria-pressed=false]:hover{background:#e7f2f1}
+#sim #s-rule{font-weight:600;font-size:.95rem;margin-bottom:16px}
+#sim .s-input{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.96rem;font-weight:700;min-width:0}
+#sim .s-field{display:flex;align-items:center;background:white;border-radius:10px;flex:1 1 122px;min-width:0;border:1px solid #a4bfbd;padding:0 12px 0 0;color:#425c6c;font-size:.9rem;font-weight:500}
+#sim .s-input input{min-width:0;width:100%;font-size:1.38rem;font-weight:750;color:#102c43;border-radius:9px;padding:4px}
+#sim input[aria-invalid=true]{background:#fff1ed;outline:2px solid #b12a0b}
+#sim #s-help{font-size:.85rem;margin-top:10px;color:#405d69}
+#sim #s-error{color:#a42a11;margin-top:8px;font-weight:700}
+#sim .s-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#sim .s-graph{display:flex;flex-direction:column;gap:17px;justify-content:center}
+#sim #s-measure{font-size:1rem;font-weight:800}
+#sim .s-row .s-flex{font-size:.88rem;color:#405d69}
+#sim .s-row b{font-size:1.04rem;color:#102c43}
+#sim .s-track{height:21px;background:#eef2f4;border-radius:5px;overflow:hidden;margin-top:5px}
+#sim .s-track i{height:100%;display:block;background:#00796c;border-radius:0 4px 4px 0}
+#sim #s-fill2{background:repeating-linear-gradient(120deg,#e6a12c 0 8px,#f1b951 8px 12px)}
+#sim .s-result{background:#102c43;color:white;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#sim .s-result strong{color:#8ce4d4;letter-spacing:.04em}
+#sim .s-number{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1.15}
+#sim #answer{font-size:clamp(2.45rem,6vw,3.5rem);font-weight:800;letter-spacing:-.03em}
+#sim #s-eq{border-top:1px solid #ffffff41;margin-top:8px;padding-top:12px;font-size:.98rem;overflow-wrap:anywhere}
+#sim #s-eq span{display:block}
+#sim #s-insight{padding:18px clamp(16px,3.3vw,32px);background:#fffaef;border-top:1px solid #f5e2be;font-weight:600;font-size:.96rem}
+@media(max-width:680px){#sim .s-main{grid-template-columns:1fr}#sim .s-graph{gap:12px}#sim .s-input{display:block}#sim .s-field{margin-top:4px}#sim .s-top>.s-flex{gap:4px}#sim .s-switch{margin-top:7px}}
+
+
+#quiz{max-width:940px;margin:clamp(28px,5vw,54px) auto;padding:clamp(16px,4vw,34px);background:#fff;color:#102c43;border:1px solid #d6e4e7;border-radius:22px;line-height:1.75;scroll-margin-top:6rem;font-variant-numeric:tabular-nums}
+#quiz *{box-sizing:border-box}
+#quiz [hidden]{display:none!important}
+#quiz h2,#quiz h3,#quiz p{margin:0;color:inherit}
+#quiz h2{font-size:clamp(1.24rem,3vw,1.6rem);line-height:1.45;text-align:left}
+#quiz .sq-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#quiz .sq-kicker{color:#006e62;font-size:.86rem;letter-spacing:.05em;font-weight:700}
+#quiz button{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:46px;border-radius:12px;cursor:pointer;background:#fff;color:#102c43;border:1px solid #bccfd4;box-shadow:none;font:inherit;font-weight:700;line-height:1.45;white-space:normal;touch-action:manipulation}
+#quiz button:focus-visible,#quiz h3:focus-visible{outline:3px solid #00796c;outline-offset:4px}
+#quiz button.sq-reset{border:0;padding:6px 2px;background:none;color:#386074;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+#quiz .sq-track{display:flex;gap:6px;margin:16px 0 20px}
+#quiz .sq-track span{flex:1;height:6px;border-radius:6px;background:#e3edef}
+#quiz .sq-track .sq-now{background:#e6a12c}
+#quiz .sq-track .sq-hit{background:#00796c}
+#quiz .sq-track .sq-miss{background:#ae6536}
+#quiz h3{font-size:clamp(1.03rem,2.2vw,1.2rem);line-height:1.75;scroll-margin-top:8rem}
+#quiz .sq-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#quiz .sq-choices button{padding:14px 10px;gap:8px;justify-content:flex-start}
+#quiz .sq-letter{width:1.8em;height:1.8em;display:grid;place-items:center;background:#ecf3f5;border-radius:50%;font-size:.85em;flex-shrink:0}
+#quiz button:disabled{opacity:1;cursor:default;color:#526a7a}
+#quiz .sq-choices button.sq-right{background:#e7f6f2;border:2px solid #00796c;color:#00584d}
+#quiz .sq-choices button.sq-wrong{background:#fff5e6;border:2px solid #a55b25;color:#733c16}
+#quiz .sq-answer{background:#eff7f6;border-radius:12px;padding:15px 18px;margin-top:16px;overflow-wrap:anywhere}
+#quiz .sq-answer strong{display:block;color:#005e53}
+#quiz .sq-answer p{font-size:.96rem;margin-top:6px}
+#quiz .sq-answer.sq-warm{background:#fff6e7}
+#quiz .sq-answer.sq-warm strong{color:#84400e}
+#quiz .sq-note{margin:12px 0 0;font-size:.95rem}
+#quiz .sq-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+#quiz button.sq-primary{background:#00796c;border-color:#00796c;color:white}
+@media(hover:hover){#quiz button:not(:disabled):hover{border-color:#00796c;background:#eff9f7;color:#005e53}#quiz button.sq-primary:hover{background:#005c52;color:white}}
+@media(max-width:380px){#quiz .sq-choices{grid-template-columns:1fr}#quiz .sq-actions button{width:100%}}
+</style></head>
+<body><nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>数学の教室</a><a href="#quiz">練習3問へ ↓</a></nav>
+<main><header class="hero"><span class="label">SPI 非言語　／　速度算</span>
+<h1>時速60kmと40km。<br>平均の速さは<strong>48？ 50？</strong></h1>
+<p>同じ道を往復するなら時速48km。1時間ずつ走るなら時速50km。<br>同じ2つの速さでも、走った時間の配分で答えが変わります。</p>
+<a href="#sim">図を切り替えて、違いを確かめる ↓</a></header>
+<noscript><p>図の操作と練習にはJavaScriptが必要です。下の例題はそのまま読めます。</p></noscript>
+<section id="sim" aria-labelledby="sim-title">
+
+<div class="s-top">
+  <div class="s-flex"><h2 id="sim-title">何を同じにする？</h2><button id="s-reset" type="button">最初に戻す</button></div>
+  <div class="s-pair s-switch" role="group" aria-label="移動の条件">
+    <button id="dist" type="button" aria-pressed="true">同じ距離</button>
+    <button id="time" type="button" aria-pressed="false">同じ時間</button>
+  </div>
+  <p id="s-rule">片道120 kmの道を往復します。休憩時間は含めません。</p>
+  <div class="s-pair">
+    <label class="s-input" for="v1"><span id="s-label1">行き</span><span class="s-field"><input id="v1" value="60" type="text" inputmode="numeric" autocomplete="off" aria-describedby="s-help s-error">km/h</span></label>
+    <label class="s-input" for="v2"><span id="s-label2">帰り</span><span class="s-field"><input id="v2" value="40" type="text" inputmode="numeric" autocomplete="off" aria-describedby="s-help s-error">km/h</span></label>
+  </div>
+  <p id="s-help">速さは1〜300の整数で入力してください。「約」は小数第3位を四捨五入した値です。</p>
+  <p id="s-error" role="alert" hidden></p>
+</div>
+<div id="s-view">
+  <div class="s-main">
+    <div class="s-graph">
+      <p id="s-measure">かかった時間の比較</p>
+      <div class="s-row"><div class="s-flex"><span id="s-desc1">行き・60 km/h</span><b id="s-qty1">2時間</b></div><div class="s-track" aria-hidden="true"><i id="s-fill1" style="width:66.666667%"></i></div></div>
+      <div class="s-row"><div class="s-flex"><span id="s-desc2">帰り・40 km/h</span><b id="s-qty2">3時間</b></div><div class="s-track" aria-hidden="true"><i id="s-fill2" style="width:100%"></i></div></div>
+    </div>
+    <div class="s-result" aria-live="polite" aria-atomic="true">
+      <strong>平均の速さ</strong>
+      <div class="s-number"><span id="s-about" hidden>約</span><span id="answer">48</span><span>km/h</span></div>
+      <div id="s-eq"><span>道のりの合計 ÷ 時間の合計</span><span id="s-calc">240 ÷ (2 ＋ 3) ＝ 48</span></div>
+    </div>
+  </div>
+  <p id="s-insight">帰りは行きよりも時間がかかります。ゆっくり走った時間が長いので、平均の速さは50 km/hより小さくなります。</p>
+</div>
+<noscript>条件の切り替えや再計算にはJavaScriptを有効にしてください。</noscript>
+<script>
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id), set=(id,v)=>{get(id).textContent=v};
+  const inputs=[get('v1'),get('v2')];
+  let equalDistance=true;
+  function parseSpeed(input){
+    const s=input.value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+    const v=/^[0-9]+$/.test(s)?Number(s):0;
+    const valid=v>=1&&v<=300;
+    input.setAttribute('aria-invalid',String(!valid));
+    return valid?v:0;
+  }
+  function gcd(a,b){while(b){const t=a%b;a=b;b=t}return a}
+  function exactHours(v){
+    if(12000%v===0)return String(120/v);
+    const d=gcd(120,v);
+    return (120/d)+'/'+(v/d);
+  }
+  function draw(){
+    const D=equalDistance;
+    get('dist').setAttribute('aria-pressed',String(D));
+    get('time').setAttribute('aria-pressed',String(!D));
+    const labels=D?['行き','帰り']:['区間1','区間2'];
+    labels.forEach((s,i)=>set('s-label'+(i+1),s));
+    set('s-rule',D?'片道120 kmの道を往復します。休憩時間は含めません。':'同じ方向に、2つの区間をそれぞれ1時間ずつ進みます。');
+    const speeds=inputs.map(parseSpeed),[a,b]=speeds;
+    const missing=labels.filter((_,i)=>!speeds[i]);
+    get('s-view').hidden=!!missing.length;
+    get('s-error').hidden=!missing.length;
+    if(missing.length){
+      set('s-error',missing.join('・')+'の速さを1〜300の整数で入力してください。');
+      set('answer','');set('s-calc','');set('s-insight','');
+      return;
+    }
+    set('s-error','');
+    if(!D)set('s-rule','同じ方向に各1時間ずつ進みます。道のりは合計'+(a+b)+' kmです。');
+    const weights=D?[b,a]:[a,b];
+    set('s-measure',D?'かかった時間の比較':'進んだ道のりの比較');
+    speeds.forEach((v,i)=>{
+      set('s-desc'+(i+1),labels[i]+'・'+v+' km/h');
+      set('s-qty'+(i+1),D?exactHours(v)+'時間':v+' km');
+      get('s-fill'+(i+1)).style.width=100*weights[i]/Math.max(a,b)+'%';
+    });
+    const n=D?2*a*b:a+b,d=D?a+b:2;
+    const approx=n*100%d!==0;
+    const result=String(Math.round(n*100/d)/100);
+    get('s-about').hidden=!approx;
+    set('answer',result);
+    const expr=D?'240 ÷ ('+exactHours(a)+' ＋ '+exactHours(b)+')':'('+a+' ＋ '+b+') ÷ 2';
+    set('s-calc',expr+(approx?' ≈ ':' ＝ ')+result);
+    const middle=(a+b)/2;
+    set('s-insight',a===b?'両方とも時速'+a+' kmなので、同じ距離でも同じ時間でも、平均の速さは変わりません。':D?
+      (a<b?'行き':'帰り')+'のほうが長い時間走ります。遅いほうの速さで走る時間が長いので、平均の速さは単純平均の'+middle+' km/hより小さくなります。':
+      'どちらの速さでも、走った時間は1時間ずつです。時間が等しいので、2つの速さを足して2で割ると平均の速さが求まります。');
+  }
+  inputs.forEach(input=>input.addEventListener('input',draw));
+  get('dist').addEventListener('click',()=>{equalDistance=true;draw()});
+  get('time').addEventListener('click',()=>{equalDistance=false;draw()});
+  get('s-reset').addEventListener('click',()=>{inputs[0].value='60';inputs[1].value='40';equalDistance=true;draw()});
+  draw();
+})();
+</script>
+</section>
+
+<section class="ex"><h2>なぜ、往復では50km/hにならない？</h2>
+<p class="rule">平均の速さ ＝ 道のりの合計 ÷ かかった時間の合計</p>
+<p>ここで求めるのは、向きに関係なく進んだ道のりを使う「速さ」です。最初の例に戻りましょう。片道120kmなら、時速60kmの行きは2時間、時速40kmの帰りは3時間。遅いほうで、1時間長く走っています。</p>
+<p>1時間ごとの道のりに分けると、<b>60、60、40、40、40km</b>。合計240kmを5時間で走るので、240 ÷ 5 ＝ <b>時速48km</b>です。</p>
+<p>一方、1時間ずつなら60kmと40km。合計100kmを2時間で走るので、100 ÷ 2 ＝ <b>時速50km</b>です。こちらは2つの区間の長さが違います。</p>
+<details><summary>片道の距離が問題文にないときは？</summary><p>同じ道を往復するなら、計算しやすい距離を置けます。片道を半分の60kmにすると、行き1時間、帰り1.5時間。120 ÷ 2.5 ＝ 48。道のりと時間がどちらも半分になるので、平均の速さは変わりません。</p></details>
+<details><summary>式で確かめるとどうなる？</summary><p>片道を d km、行きと帰りの時速を a、b とします。休憩なしなら、往復の平均は 2d ÷ (d/a ＋ d/b) ＝ 2ab/(a＋b)。これを調和平均と呼びます。等しい時間ずつ進むときは (a＋b)/2 です。</p></details></section>
+<section id="quiz" aria-labelledby="sq-title" lang="ja">
+
+<div class="sq-row"><p class="sq-kicker">オリジナル練習問題 ・ 全3問</p><button type="button" class="sq-reset" id="sq-reset">最初からやり直す</button></div>
+<h2 id="sq-title">平均の速さを自分で求めよう</h2>
+<div class="sq-track" aria-hidden="true"><span></span><span></span><span></span></div>
+<p id="sq-count" class="sq-kicker"></p>
+<h3 id="sq-question" tabindex="-1"></h3>
+<div class="sq-choices" role="group" aria-labelledby="sq-question" id="sq-options"></div>
+<div role="status" aria-live="polite" aria-atomic="true"><div class="sq-answer" id="sq-feedback" hidden><strong id="sq-verdict"></strong><p id="sq-reason"></p><p id="sq-math"></p></div></div>
+<p class="sq-note" id="sq-summary" hidden></p>
+<div class="sq-actions" id="sq-actions" hidden><button type="button" id="sq-retry" class="sq-primary" hidden>間違えた問題を解き直す</button><button type="button" id="sq-next" class="sq-primary">次の問題へ</button></div>
+<noscript>練習問題を解くには、ブラウザでJavaScriptを有効にしてください。</noscript>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('quiz'), el=id=>root.querySelector('#sq-'+id);
+const questions=[
+{q:'片道60 kmの道を、行きは時速30 km、帰りは時速20 kmで往復しました。休憩なしで、往復の平均の速さは？',
+a:[25,24,50,12],key:1,
+why:['25 km/h は同じ時間ずつ進んだときの平均です。帰りのほうが長く走っています。','帰りは行きより1時間長く走るので、平均は遅いほうに少し近づきます。','速さを足すと、最も速い区間の30 km/hを超えます。往復で足すのは道のりと時間です。','60 kmは片道分です。5時間で進んだ往復の道のりを使いましょう。'],
+math:'行きは60 ÷ 30 ＝ 2時間、帰りは60 ÷ 20 ＝ 3時間。合計120 kmを5時間で進むので、120 ÷ 5 ＝ 24 km/h です。'},
+{q:'今度は、前半の30分を時速30 km、後半の30分を時速20 kmで進みました。1時間全体の平均の速さは？',
+a:[24,50,12.5,25],key:3,
+why:['24 km/h は同じ距離ずつ進んだ場合です。今回はどちらも30分ずつです。','各区間を1時間ずつ進むと合計50 kmですが、その場合は2時間かかります。','15 kmと10 kmの平均は12.5 km。これは30分あたりの道のりです。1時間ではどうでしょう。','同じ時間ずつなら、2つの速さを足して2で割る方法でも求められます。'],
+math:'30分は0.5時間。前半は30 × 0.5 ＝ 15 km、後半は20 × 0.5 ＝ 10 km。1時間で25 km進むので、25 km/h です。'},
+{q:'最初の30 kmを時速60 kmで、次の45 kmを時速30 kmで進みました。休憩はありません。全区間の平均の速さは？',
+a:[45,40,37.5,75],key:2,
+why:['45 km/h は同じ時間ずつ走ったときの平均です。今回は後半に前半の3倍の時間を使います。','40 km/h は同じ距離ずつ走ったときの平均です。今回は区間の長さが異なります。','距離も時間も違う場合にも、合計の道のりを合計の時間で割れば求められます。','75 kmは道のりの合計です。これを移動にかかった時間で割りましょう。'],
+math:'前半は30 ÷ 60 ＝ 0.5時間、後半は45 ÷ 30 ＝ 1.5時間。合計75 kmを2時間で進むので、75 ÷ 2 ＝ 37.5 km/h です。'}
+];
+let queue,pos,results,first;
+const all=()=>questions.map((_,i)=>i);
+function track(){root.querySelectorAll('.sq-track span').forEach((s,i)=>{s.className=results[i]===true?'sq-hit':results[i]===false?'sq-miss':queue[pos]===i?'sq-now':''})}
+function show(focus=true){
+ const i=queue[pos],item=questions[i];
+ el('count').textContent=(first?'':'解き直し　')+(pos+1)+' / '+queue.length+'　問題 '+(i+1);
+ el('question').textContent=item.q;el('question').setAttribute('aria-describedby','sq-count');
+ el('options').hidden=false;el('options').replaceChildren();
+ el('actions').hidden=true;el('feedback').hidden=true;el('summary').hidden=true;el('retry').hidden=true;
+ item.a.forEach((n,k)=>{const b=document.createElement('button'),mark=document.createElement('span');b.type='button';b.dataset.choice=k;mark.className='sq-letter';mark.textContent='ABCD'[k];b.append(mark,' '+n+' km/h');b.addEventListener('click',()=>choose(i,k));el('options').append(b)});
+ track();if(focus)el('question').focus();
+}
+function choose(i,k){
+ if(i!==queue[pos]||results[i]!==null)return;
+ const item=questions[i],ok=k===item.key;
+ results[i]=ok;track();
+ Array.from(el('options').children).forEach((b,j)=>{const c=j===item.key,sel=j===k;b.disabled=true;b.className=c?'sq-right':sel?'sq-wrong':'';b.setAttribute('aria-label','ABCD'[j]+' '+item.a[j]+' km/h'+(sel?'、あなたの解答':'')+(c?'、正解':''))});
+ el('feedback').classList.toggle('sq-warm',!ok);
+ el('verdict').textContent=(ok?'正解！ ':'あなたの答えは'+item.a[k]+' km/h。正解は')+'ABCD'[item.key]+' の '+item.a[item.key]+' km/h です。';
+ el('reason').textContent=item.why[k];el('math').textContent=item.math;el('feedback').hidden=false;
+ el('next').textContent=pos===queue.length-1?'結果を見る':'次の問題へ';el('actions').hidden=false;
+}
+function finish(){
+ const misses=all().filter(i=>!results[i]);const score=questions.length-misses.length;
+ el('count').textContent=first?'練習結果':'解き直し後の結果';el('question').textContent='全3問中 '+score+'問正解';
+ el('feedback').hidden=true;el('options').hidden=true;
+ el('summary').textContent=misses.length?'問題 '+misses.map(i=>i+1).join('・')+' をもう一度。各区間の道のりと時間を書き出してみましょう。':'全問クリア！ 同じ時間、同じ距離、どちらでも「道のりの合計 ÷ 時間の合計」が使えます。';
+ el('summary').hidden=false;el('retry').hidden=!misses.length;el('next').hidden=true;el('actions').hidden=!misses.length;el('question').focus();
+}
+function begin(retry=false,focus=true){queue=all().filter(i=>!retry||results[i]===false);if(!queue.length)return;first=!retry;pos=0;results=all().map(i=>queue.includes(i)?null:true);el('next').hidden=false;show(focus)}
+el('next').onclick=()=>{if(results[queue[pos]]==null)return;pos++;if(pos===queue.length)finish();else show()};
+el('retry').onclick=()=>begin(true);el('reset').onclick=()=>begin();begin(false,false);
+})();
+</script>
+</section>
+
+<section class="finish"><span class="label">次の練習　／　すだ数学</span><h2>速さのほかに、どこでつまずく？</h2>
+<p>割合・損益、集合算、場合の数、確率、速さを各2問。解説を読みながら進めるか、5分で挑戦するかを選べます。</p>
+<a href="https://suda-spi-10.recentwalnut128.chatgpt.site/" target="_blank" rel="noopener">無料でSPI非言語10問を試す ↗</a>
+<small>登録不要。別のタブで開きます。このページの解答は引き継ぎません。</small></section></main>
+<footer><a href="/math-site/">数学の教室に戻る</a>須田 貴之　｜　独自に作成した練習教材です。試験実施団体とは関係ありません。</footer></body></html>
