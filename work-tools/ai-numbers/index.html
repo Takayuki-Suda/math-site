@@ -1,0 +1,115 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIの要約で数字が間違っていないか確認する方法｜週報・議事録の4例とチェックリスト</title>
+<meta name="description" content="ChatGPTなどで週報や議事録を要約したら、数字の抜け、金額と会社名の取り違え、全角・半角、万円と円をどう確認する？ 4つの架空例とコピーできる確認手順で練習。入力・登録は不要です。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/work-tools/ai-numbers/">
+<meta property="og:title" content="A社とB社の金額、逆になっていませんか？ AI週報の数字を確かめる4例">
+<meta property="og:type" content="website"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/work-tools/ai-numbers/">
+<meta property="og:description" content="原文とAIの下書きを見比べる無料演習。週報・議事録に使える確認手順付き。">
+<script defer src="/math-site/ga.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#172f38;font:16px/1.75 system-ui,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main,nav{width:min(1000px,92%);margin:auto}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:14px 0;border-bottom:1px solid #bdcec9;font-size:14px}a{font-weight:700;color:#005c53;text-underline-offset:4px}
+header{padding:25px 0 15px}h1,h2,h3,p{margin:0 0 12px}h1{line-height:1.25;font-weight:850;font-size:clamp(30px,4.6vw,50px);letter-spacing:-.04em}h1 span{color:#007265;display:inline-block}
+h2{font-size:clamp(21px,3.1vw,30px);line-height:1.45}h3{font-size:19px}small,.sub{font-size:14px}small{display:block;color:#47605d}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}button,.action{font:inherit;font-weight:700;border:1px solid #b1c9c3;background:white;color:#094a43;border-radius:10px;cursor:pointer;padding:11px 15px;min-height:46px}
+button:hover,.action:hover{border-color:#003d37;box-shadow:0 2px 5px #12343424}button[aria-pressed=true],.action{background:#065e54;color:white;border-color:#065e54}
+button i{font-style:normal;font-size:13px;margin-right:10px;color:#067466}button[aria-pressed=true] i{color:#aaf3d8}.action{display:inline-block;text-decoration:none}
+:focus-visible{outline:3px solid #ce6b13;outline-offset:4px}
+.panel{padding:clamp(17px,3vw,30px);border:1px solid #cedfd9;background:white;border-radius:17px;margin-bottom:20px}
+.pair,.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pair>div{border-top:4px solid #0a786c;background:#eff8f3;border-radius:7px;padding:16px}.pair>div+div{background:#fff7df;border-color:#db932a}.pair p{font-size:clamp(18px,2.3vw,24px);font-weight:700;margin:6px 0}.pair small{font-weight:bold}
+mark{background:#ffe08a;color:#492b03;border-bottom:2px solid #ac641e;padding:0 2px;border-radius:3px}
+.actions{margin-top:18px}.explain{margin-top:15px;padding:17px 20px;background:#f3f6fa;border-radius:9px}
+.explain p:last-child{margin-bottom:0}.explain strong{color:#005c53}
+#result{scroll-margin-top:15px}.check{background:#133d3c;color:white}.check small,.check a{color:#b2edda}.check p{margin:12px 0}.check .action{color:#123837;background:#ffdd8b}
+pre{white-space:pre-wrap;font:inherit;line-height:1.85;user-select:text}summary{font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.cols article{display:flex;flex-direction:column;min-width:0}.cols a{margin-top:auto}footer{padding:20px 0 42px}footer a{display:inline-block;margin:0 20px 10px 0}
+[hidden]{display:none!important}section{scroll-margin-top:15px}
+@media(max-width:730px){.tabs{grid-template-columns:1fr 1fr;gap:7px}.pair,.cols{grid-template-columns:1fr;gap:9px}.pair>div{padding:11px 13px}.pair p{margin:0}.tabs button{padding:10px 4px;font-size:14px}.tabs i{margin-right:4px}.actions button{flex-grow:1}header{padding:18px 0 9px}.cols article{margin-bottom:8px}body{font-size:15px}h1{font-size:clamp(27px,7vw,32px)}}
+@media print{nav,header,#exercise,.cols,footer,button,#buy,#catalog,.sub{display:none}body,.check{background:white;color:black}.check small{color:#333}}
+</style></head>
+<body><nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
+<main><header><h1>AIの要約、<span>数字は合っている？</span></h1>
+<p>会社名と金額が入れ替わっても、数字の一覧は同じです。原文と週報の下書きを、4つの架空例で見比べてみましょう。</p>
+<p class="sub">文章の入力・登録は不要です。　<a href="#check">週報と議事録の確認手順をコピーする ↓</a></p></header>
+<section id="exercise" aria-label="無料の照合演習" hidden>
+<div id="tabs" class="tabs" role="group" aria-label="例を選ぶ"></div>
+<div class="panel" id="example"><h2 id="question"></h2>
+<div class="pair"><div><small>原文のメモ</small><p id="before"></p></div><div><small>AIの下書き例</small><p id="after"></p></div></div>
+<div class="flex actions"><button class="action" id="reveal" aria-expanded="false" aria-controls="result">数字を照合して答えを見る</button><button id="next">次の例へ →</button></div>
+<div id="result" aria-live="polite" hidden><div class="explain"><strong id="badge"></strong><h3 id="answer"></h3><p id="reason"></p><p><b>確認後の文例　</b><span id="model"></span></p></div></div>
+</div></section>
+<noscript>数字が同じでも、A社30万円・B社50万円をA社50万円・B社30万円と書けば誤りです。会社名との対応も必ず確かめましょう。演習にはJavaScriptを有効にしてください。</noscript>
+<section id="check" class="panel check">
+<h2>送信前の確認手順</h2><small>手元のメモに貼って使えます。原文や機密情報をここに入力する必要はありません。</small>
+<div class="flex actions" role="group" aria-label="用途を選ぶ"><div><button id="weekly" aria-pressed="true">週報</button> <button id="minutes" aria-pressed="false">議事録</button></div><button id="copy" class="action">手順をコピー</button></div>
+<pre id="template">週報を送る前に
+□ 原文の件数・金額を単位と一緒に拾う。
+□ 件数の抜けや重複、桁区切り、円と万円を確認する。
+□ 顧客名・対象・期間と数字を一組ずつ照合する。
+□ 完了と予定を分け、割合の分母と基準日を確認する。
+□ 根拠のない記載を「要確認」として原文の行を残す。</pre><span role="status" id="msg"></span>
+</section>
+<h2 id="buy">次の週報で、どこまで確認したいですか？</h2>
+<div class="cols" id="catalog">
+<article class="panel"><h3>自分で見比べる練習を続けたい</h3><p>短い文なら、上の手順で原文に戻って確かめられます。「10件中7件完了」を「10件完了」に変えていないか、次の練習で確認しましょう。</p><a data-action="practice" href="../practice/#ai">無料でAI週報の5問を解く →</a></article>
+<article class="panel"><h3>長い文章の数字を拾い出したい</h3><p>PC用「数字と議事録の点検帳」は原文と下書きの数字・単位の出現回数を比較します。議事録の仮分類、手直し、点検メモの保存、JSONでの再開もできます。</p>
+<p class="sub">原文と下書きは各5万文字、照合の詳細は先頭120種類まで。議事録は4万文字・300行以内です。単位換算、意味の判断、音声認識はできません。「仕事の道具箱」にも同じ版が含まれます。</p>
+<a class="action" data-action="booth" href="https://sudamathaizu.booth.pm/items/9390602">BOOTHで仕様を見る　2,980円 ↗</a></article></div>
+<details class="panel"><summary>なぜ数字の一致だけでは不十分？</summary><p>原文が「A社30万円・B社50万円」で、下書きが「A社50万円・B社30万円」なら、数字の種類と出現回数は同じです。どの会社にいくらなのか、対応関係を目で確かめます。逆に、1.5万円と15,000円は単位が違っても同額です。</p><p>ここでの照合は4例に限った見本です。点検帳も事実の真偽や文脈を自動で判定しません。</p></details>
+<footer><a href="../guides/weekly-base.html">週報の完了率と分母を確認</a><a href="../guides/meeting-status.html">議事録の決定事項を確認</a><a href="../choose/#p9390602">ほかの道具と比較</a><small>アクセス解析を利用しています。操作の種類だけを記録し、クリップボードの中身は読み取りません。料金と対応環境は販売ページでご確認ください。</small></footer></main><script>
+'use strict';
+const examples=[["抜けた件数","今週は受注7件、解約3件。","今週の受注は7件です。","3件が下書きにありません","原文では「3件」が1回、下書きでは0回。受注の数は合っていますが、解約の報告が抜けています。","今週は受注7件、解約3件でした。","数字と単位の抜けを確認しましたか？"],["会社の取り違え","A社に30万円、B社に50万円。","A社に50万円、B社に30万円。","金額はそろっていても、会社が逆です","30万円と50万円はどちらの文にも1回ずつ。数えるだけでは取り違えを見つけられません。原文の会社名と金額を一組ずつ確認します。","A社に30万円、B社に50万円です。","金額ごとに会社名・対象・担当を確認しましたか？"],["全角と半角","消耗品の予算は50,000円。","消耗品の予算は５００００円です。","どちらも5万円です","数字を半角にそろえ、桁区切りのカンマを除くと、どちらも50000円です。ここでは表記を統一するだけで足ります。","消耗品の予算は50,000円です。","表記をそろえてから数値を比べましたか？"],["万円と円","交通費の上限は1.5万円。","交通費の上限は15,000円です。","単位は違いますが、金額は同じです","点検帳は単位を換算しないため「1.5万円」と「15000円」の2種類が確認対象です。1.5 × 10,000 ＝ 15,000。確認対象に出ても誤りとは限りません。","交通費の上限は15,000円です。","円・万円などの単位を換算して照合しましたか？"]];
+function tokens(text){
+ const found=new Map();
+ for(const m of text.normalize("NFKC").matchAll(/(\d[\d,]*(?:\.\d+)?)(万円|円|件)/g)){
+  const key=Number(m[1].replace(/,/g,''))+m[2];
+  found.set(key,(found.get(key)||0)+1);
+ }
+ return found;
+}
+function tally(a,b){
+ const x=tokens(a),y=tokens(b);
+ return [...new Set([...x.keys(),...y.keys()])].filter(k=>x.get(k)!==y.get(k)).map(k=>k+'（原文'+(x.get(k)||0)+'回、下書き'+(y.get(k)||0)+'回）');
+}
+const el=id=>document.getElementById(id);
+let cur=0;
+const track=step=>{if(typeof window.gtag==='function')window.gtag('event','suda_number_check',{step_id:step})};
+function show(i){
+ cur=i;const lines=examples[i];
+ Array.from(el('tabs').children).forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+ el('question').textContent=lines[6];el('before').textContent=lines[1];el('after').textContent=lines[2];
+ el('reveal').setAttribute('aria-expanded','false');el('reveal').textContent='数字を照合して答えを見る';el('result').hidden=true;
+ el('next').textContent=cur===examples.length-1?'最初の例に戻る ↻':'次の例へ →';
+}
+examples.forEach(([name],i)=>{const b=document.createElement('button'),n=document.createElement('i');n.textContent='0'+(i+1);b.append(n,name);b.onclick=()=>{show(i);track('case_'+(i+1))};el('tabs').append(b)});
+function markNumbers(id){
+ const node=el(id),words=node.textContent.split(/([0-9０-９][0-9０-９.,]*(?:万円|円|件))/g);node.replaceChildren();
+ words.forEach((s,i)=>{if(i%2){const m=document.createElement('mark');m.textContent=s;node.append(m)}else node.append(s)});
+}
+el('reveal').onclick=()=>{
+ if(!el('result').hidden){show(cur);return}
+ const [,a,b,answer,reason,model]=examples[cur],delta=tally(a,b);
+ markNumbers('before');markNumbers('after');
+ el('answer').textContent=answer;el('reason').textContent=reason;el('model').textContent=model;
+ el('badge').textContent=delta.length?'回数の差　'+delta.join(' ／ '):'数字と単位の出現回数は一致';
+ el('result').hidden=false;el('reveal').setAttribute('aria-expanded','true');el('reveal').textContent='答えを隠す';
+ if(el('result').getBoundingClientRect().bottom>innerHeight)el('result').scrollIntoView({block:'nearest'});
+ track('answer_'+(cur+1));
+};
+el('next').onclick=()=>{show((cur+1)%examples.length);el('exercise').scrollIntoView({block:'nearest'});track('next')};
+const texts={weekly:el('template').textContent,minutes:'議事録を共有する前に\n□ 決定・提案・保留を分ける。\n□ 会社名、金額、単位、期限を一組ずつ原文と比べる。\n□ 担当者と作業内容を確認し、未定の項目を補わない。\n□ 否定や条件付きの発言を決定扱いしていないか確かめる。\n□ 判断できない行は原文を添えて「要確認」とする。'};
+let kind='weekly';
+for(const key of Object.keys(texts))el(key).onclick=()=>{
+ kind=key;for(const k of Object.keys(texts))el(k).setAttribute('aria-pressed',String(k===key));
+ el('template').textContent=texts[key];el('msg').textContent='';
+};
+el('copy').onclick=async()=>{
+ const chosen=kind;
+ try{await navigator.clipboard.writeText(texts[chosen]);el('msg').textContent=(chosen==='weekly'?'週報':'議事録')+'の確認手順をコピーしました。';track('copy_'+chosen)}
+ catch{el('msg').textContent='上の確認手順を選択してコピーしてください。'}
+};
+document.querySelectorAll('[data-action]').forEach(a=>a.onclick=()=>track(a.dataset.action));
+show(location.hash==='#swap'?1:0);el('exercise').hidden=false;
+</script></body></html>
