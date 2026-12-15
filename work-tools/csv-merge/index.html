@@ -14,6 +14,7 @@
 button,.btn,select{font:inherit;border:1px solid #197462;min-height:44px;padding:9px 14px;border-radius:10px;background:white;color:#005f53;cursor:pointer;font-weight:bold}button:hover,.btn:hover{filter:brightness(.94)}.btn{text-decoration:none;display:inline-block;background:#076352;color:white}select{display:block;width:100%;margin:5px 0 20px;max-width:100%;color:#173d36}summary{cursor:pointer;font-weight:700;padding:10px 0}details{margin:9px 0}summary::marker{color:#b77922}:focus-visible{outline:3px solid #e59725;outline-offset:3px}
 .count{font-size:31px;font-weight:850;line-height:1.3;letter-spacing:-.02em}.count b{color:#057462}.call{background:#fff2cf;border-left:4px solid #d39632;border-radius:5px;padding:12px 14px;color:#633d0f;margin:14px 0}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:7px 8px;border-bottom:1px solid #dee9e5}thead{background:#ebf4ef}td:last-child,th:last-child{text-align:right}.paper{border-radius:16px;background:white;border:1px solid #c8dad2;margin:23px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:26px}.fit{padding:20px;background:#ebf5ef;border-radius:14px;align-self:start}.fit a{margin-top:8px}ul,ol{padding-left:1.4em}.navlinks{padding:20px 0 42px}.navlinks a{display:inline-block;margin:4px 24px 10px 0}#match{scroll-margin-top:12px}.result small{display:block;margin:8px 0}button.alt{border:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}a[hidden],[hidden]{display:none!important}
 @media(max-width:760px){.lab,.split{grid-template-columns:1fr}.controls,.result{padding:19px}.files{grid-template-columns:repeat(3,1fr);font-size:13px;gap:5px}.files li{display:block;text-align:center;padding:6px 2px;border-left:0;border-top:4px solid #7de1c0}.files li span{display:block}.count{font-size:26px}.split{gap:5px}td,th{padding:7px 4px;font-size:14px}body{font-size:15px}nav{font-size:13px}.btn{width:100%;text-align:center}header{padding-top:19px}}
+.paid-env{border-left:4px solid #137569;background:#eff7f3;color:#21443d;font-size:15px;line-height:1.7;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}.paid-env strong{color:#07594d}
 </style></head>
 <body>
 <nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
@@ -40,7 +41,8 @@ button,.btn,select{font:inherit;border:1px solid #197462;min-height:44px;padding
 </div></div>
 <section class="paper" id="match">
 <h2>手元のファイルでも使える？</h2>
-<p>買い切り版「表合わせ」の結合機能について、形式と上限を確認できます。ファイルの送信は不要です。</p>
+<p>無料見本で使えるのは架空の3店舗のデータです。お手元のCSVをまとめるには、買い切り版「表合わせ」（2,980円）の条件を確認してください。ファイルの送信は不要です。</p>
+<p class="paid-env" id="paid-env"><strong>有料版の動作確認</strong>　Linux上のChromium 158で確認済みです。Windows、Edge、Excel本体、スマホ実機では未確認です。</p>
 <div id="fitbox" class="split" hidden>
 <div>
 <label for="format">どんなデータを使いますか？</label>
@@ -55,8 +57,8 @@ button,.btn,select{font:inherit;border:1px solid #197462;min-height:44px;padding
 <li>購入者本人1名がPCで利用。複数人での共有やスマホでの利用を前提に購入しないでください。</li>
 <li>元の表に「出典ファイル」列がある場合、そのままでは出典列を追加できません。コピーで列名を変更してからお試しください。</li>
 </ul>
-<p><b>表合わせ　2,980円（買い切り）</b><br>「仕事の道具箱」にも含まれます。セットをお持ちなら再購入は不要です。価格・対応環境は購入前に販売先でご確認ください。</p>
-<details><summary>購入後、最初のCSVを保存するまで</summary><ol>
+<p>「仕事の道具箱」には「表合わせ」も含まれます。セットをお持ちなら再購入は不要です。</p>
+<details><summary>Windowsでの操作手順（実機未確認）</summary><ol>
 <li>BOOTHの購入履歴でZIPをダウンロード。Windowsで右クリックして「すべて展開」します。</li><li>展開したフォルダの Start.html をChromeまたはEdgeで開き、最初は見本で操作を確認します。</li>
 <li>「自分のCSVに差し替える」で形式を選び、元ファイルのコピーを読み込みます。社外秘や個人情報は使わないでください。</li><li>出典をすべて残すときは集約をオフにします。CSVを保存し、保存先を確認してから閉じます。入力は自動保存されません。</li></ol></details>
 <details><summary>同じ商品コードで単価が違う場合は？</summary><p>この見本では3列すべてが一致する行だけを集約します。同じコードでも単価が違えば両方残ります。新旧比較でどちらの単価を使うかは、店舗や適用日を確認して決めてください。</p></details>

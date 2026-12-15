@@ -23,6 +23,7 @@ table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font
 #next h3{margin:0;font-size:19px}#next details{border-block:1px solid #70938e;padding:12px 0;margin:12px 0}#next .cols>div{padding-block:10px;border-top:1px solid #70938e}#summary{font-weight:700}#error{color:#a33518;font-weight:bold}#next{background:#103e3a;color:white}#next .go{background:#ffdb89;color:#143b37}#next a:not(.go){color:#bcf7e3}
 @media(max-width:580px){.cols{grid-template-columns:1fr;gap:9px}textarea{height:128px}td,th{font-size:13px}body{font-size:15px}.bar{gap:6px}nav{font-size:13px}.go{width:100%;text-align:center}}
 @media print{body{background:white}nav,button,#next,#entry,footer,details{display:none}section{border:0;padding:0}tr{break-inside:avoid}}
+.paid-env{border-left:4px solid #137569;background:#eff7f3;color:#21443d;font-size:15px;line-height:1.7;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}.paid-env strong{color:#07594d}
 </style></head><body><main>
 <nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
 <h1>価格表を貼って、<span>差額を見つける。</span></h1>
@@ -50,15 +51,18 @@ table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font
 </section>
 <section id="next"><h2>来月も比べるなら、どこまで必要ですか？</h2>
 <p><b>各20行までで、画面や印刷で確認できれば十分</b><br>このページで引き続き無料で比較できます。<a href="#entry" data-step="reuse">新旧の表に戻る ↑</a></p>
+<h3>20行を超える表や、複数のCSVを扱う場合</h3>
+<p>以下の2本はPC向けの買い切り版です。「仕事の道具箱」をお持ちなら、どちらも追加購入は不要です。</p>
+<p class="paid-env" id="paid-env"><strong>有料版の動作確認</strong>　Linux上のChromium 158で確認済みです。Windows、Edge、Excel本体、スマホ実機では未確認です。</p>
 <div class="cols">
 <div><h3>Excelから2列を貼り付けたい</h3>
 <p>「価格表の差分」は各1万行まで。商品コードと単価を貼り、値上げ・値下げを絞り込んでCSVに保存できます。Excelブックの直接入出力には対応しません。</p>
-<a class="go" data-step="price_booth" href="https://sudamathaizu.booth.pm/items/9390590">価格表の差分　4,980円 ↗</a></div>
+<a class="go" data-step="price_booth" aria-describedby="paid-env" href="https://sudamathaizu.booth.pm/items/9390590">価格表の差分　4,980円 ↗</a></div>
 <div><h3>複数のCSVをまとめたい</h3>
 <p>「表合わせ」は同じ列名のCSVを最大10個まで結合。元のファイル名を残す方法や、同じ行をまとめるときの注意を見本で試せます。</p>
-<a class="go" data-step="merge_trial" href="../csv-merge/">3店舗のCSVを無料で結合 →</a><p><a href="https://sudamathaizu.booth.pm/items/9390609" data-step="merge_booth">表合わせ　2,980円 ↗</a></p></div></div>
-<p>どちらもBOOTHで販売するPC向けの買い切りツールです。「仕事の道具箱」を購入済みの方は両方とも同梱されています。価格と利用条件は販売先をご確認ください。</p>
-<details><summary>購入したら、最初に何をする？</summary><p>BOOTHの購入履歴からZIPをダウンロードし、Windowsで「すべて展開」。展開先の Start.html をChromeかEdgeで開きます。見本で操作を確かめてから、元の表のコピーでお試しください。結果は画面を閉じる前に保存します。</p></details>
+<a class="go" data-step="merge_trial" href="../csv-merge/">3店舗のCSVを無料で結合 →</a><p><a href="https://sudamathaizu.booth.pm/items/9390609" data-step="merge_booth" aria-describedby="paid-env">表合わせ　2,980円 ↗</a></p></div></div>
+
+<details><summary>Windowsでの開き方（実機未確認）</summary><p>BOOTHの購入履歴からZIPをダウンロードし、Windowsで「すべて展開」。展開先の Start.html をChromeかEdgeで開きます。見本で操作を確かめてから、元の表のコピーでお試しください。結果は画面を閉じる前に保存します。</p></details>
 <p><a data-step="shop" href="../choose/#calc">単品とセットを比較する</a>　／　<a data-step="custom" href="../business/#consult">独自ルールでの個別制作を相談する</a></p></section>
 <footer><b>判定に迷ったときは</b><p><a href="../guides/duplicate-key.html">同じ商品に2つの価格があったら？</a>　<a href="../guides/leading-zero.html">「0007」が「7」になったら？</a></p>
 <small>このページではサイトのアクセス解析を利用しています。比較欄の内容・計算結果を解析イベントには含めません。見本の切替やページの再読み込みで、入力内容は失われます。</small></footer>
