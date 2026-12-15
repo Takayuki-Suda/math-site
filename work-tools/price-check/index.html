@@ -20,7 +20,7 @@ small,.note{font-size:14px;color:#405e58}button,.go{color:#fff;font:inherit;font
 button.alt{font-size:14px;background:white;color:#00594e;padding:7px 10px}button:hover,.go:hover{box-shadow:0 0 0 2px #588e82}button:disabled{opacity:.55;cursor:default}
 :focus-visible{outline:3px solid #bf6413;outline-offset:3px}summary{cursor:pointer;font-weight:bold}
 table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 4px;border-bottom:1px solid #d2dfd8;text-align:right;overflow-wrap:anywhere}th:first-child{text-align:left;width:21%}th:last-child{width:30%}thead{background:#edf5f2}tr[data-kind="要確認"]{background:#fff3ca}tr[data-kind="値上げ"] td:last-child,tr[data-kind="値下げ"] td:last-child{font-weight:bold;color:#005952}
-#summary{font-weight:700}#error{color:#a33518;font-weight:bold}#next{background:#103e3a;color:white}#next .go{background:#ffdb89;color:#143b37}#next a:not(.go){color:#bcf7e3}
+#next h3{margin:0;font-size:19px}#next details{border-block:1px solid #70938e;padding:12px 0;margin:12px 0}#next .cols>div{padding-block:10px;border-top:1px solid #70938e}#summary{font-weight:700}#error{color:#a33518;font-weight:bold}#next{background:#103e3a;color:white}#next .go{background:#ffdb89;color:#143b37}#next a:not(.go){color:#bcf7e3}
 @media(max-width:580px){.cols{grid-template-columns:1fr;gap:9px}textarea{height:128px}td,th{font-size:13px}body{font-size:15px}.bar{gap:6px}nav{font-size:13px}.go{width:100%;text-align:center}}
 @media print{body{background:white}nav,button,#next,#entry,footer,details{display:none}section{border:0;padding:0}tr{break-inside:avoid}}
 </style></head><body><main>
@@ -48,10 +48,18 @@ table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font
 <button id="share" type="button" class="alt">見本のURLをコピー</button>
 <small id="msg" role="status">共有するのは架空の見本だけです。入力した表や結果は含みません。</small>
 </section>
-<section id="next"><h2>来月も同じ比較をする方へ</h2>
-<p>自社の列名やルールに合わせて、差分をCSVに残す専用ツールの制作を相談できます。最初は架空の列名と、およその行数だけで十分です。</p>
-<a class="go" data-step="custom" href="../business/#consult">相談文の例と制作料金を見る →</a>
-<p>自分で使える既製品を探している方は、<a data-step="shop" href="../business/#shop">買い切りツールの対応範囲を見る</a></p></section>
+<section id="next"><h2>来月も比べるなら、どこまで必要ですか？</h2>
+<p><b>各20行までで、画面や印刷で確認できれば十分</b><br>このページで引き続き無料で比較できます。<a href="#entry" data-step="reuse">新旧の表に戻る ↑</a></p>
+<div class="cols">
+<div><h3>Excelから2列を貼り付けたい</h3>
+<p>「価格表の差分」は各1万行まで。商品コードと単価を貼り、値上げ・値下げを絞り込んでCSVに保存できます。Excelブックの直接入出力には対応しません。</p>
+<a class="go" data-step="price_booth" href="https://sudamathaizu.booth.pm/items/9390590">価格表の差分　4,980円 ↗</a></div>
+<div><h3>複数のCSVをまとめたい</h3>
+<p>「表合わせ」は同じ列名のCSVを最大10個まで結合。元のファイル名を残す方法や、同じ行をまとめるときの注意を見本で試せます。</p>
+<a class="go" data-step="merge_trial" href="../csv-merge/">3店舗のCSVを無料で結合 →</a><p><a href="https://sudamathaizu.booth.pm/items/9390609" data-step="merge_booth">表合わせ　2,980円 ↗</a></p></div></div>
+<p>どちらもBOOTHで販売するPC向けの買い切りツールです。「仕事の道具箱」を購入済みの方は両方とも同梱されています。価格と利用条件は販売先をご確認ください。</p>
+<details><summary>購入したら、最初に何をする？</summary><p>BOOTHの購入履歴からZIPをダウンロードし、Windowsで「すべて展開」。展開先の Start.html をChromeかEdgeで開きます。見本で操作を確かめてから、元の表のコピーでお試しください。結果は画面を閉じる前に保存します。</p></details>
+<p><a data-step="shop" href="../choose/#calc">単品とセットを比較する</a>　／　<a data-step="custom" href="../business/#consult">独自ルールでの個別制作を相談する</a></p></section>
 <footer><b>判定に迷ったときは</b><p><a href="../guides/duplicate-key.html">同じ商品に2つの価格があったら？</a>　<a href="../guides/leading-zero.html">「0007」が「7」になったら？</a></p>
 <small>このページではサイトのアクセス解析を利用しています。比較欄の内容・計算結果を解析イベントには含めません。見本の切替やページの再読み込みで、入力内容は失われます。</small></footer>
 <noscript>比較にはJavaScriptを有効にしてください。</noscript>

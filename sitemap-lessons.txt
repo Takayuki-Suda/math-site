@@ -26,3 +26,4 @@ https://takayuki-suda.github.io/math-site/work-tools/choose/
 https://takayuki-suda.github.io/math-site/work-tools/practice/
 https://takayuki-suda.github.io/math-site/work-tools/price-check/
 https://takayuki-suda.github.io/math-site/practice/math-i/inequality/
+https://takayuki-suda.github.io/math-site/work-tools/csv-merge/

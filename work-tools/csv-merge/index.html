@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>複数のCSVを結合して元のファイル名を残す方法｜無料の操作見本｜須田貴之</title>
+<meta name="description" content="3店舗のCSVを結合する無料体験。出典ファイル名を追加し、重複行をまとめるとどの出典が残るかを確認。結果のCSVを保存でき、買い切り版「表合わせ」の対応条件も確認できます。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/work-tools/csv-merge/">
+<meta property="og:title" content="3店舗のCSVを1つに。12行が11行になる理由は？"><meta property="og:type" content="website">
+<meta property="og:description" content="ファイルを送らず、架空のデータで結合と重複の扱いを試せます。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/work-tools/csv-merge/">
+<script defer src="/math-site/ga.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.72 system-ui,"Yu Gothic",sans-serif;color:#183732;background:#f7f7f0;overflow-wrap:anywhere}main,nav{width:min(1040px,92%);margin:auto}nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}nav{padding:16px 0;border-bottom:1px solid #b5cbc1;font-size:14px}a{font-weight:700;color:#065d55;text-underline-offset:4px}header{padding:24px 0 14px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(31px,4.6vw,49px);letter-spacing:-.04em;line-height:1.3}h1 span{display:inline-block;color:#02756b}h2{font-size:clamp(21px,3.2vw,28px);line-height:1.45}h3{font-size:18px}small,.small{font-size:14px}small{color:#50665f}strong{color:#006154}
+.lab{border:1px solid #c5d8d1;display:grid;grid-template-columns:39% 61%;border-radius:20px;background:white;overflow:hidden}.controls,.result,section{padding:clamp(16px,2.5vw,30px);min-width:0}.controls{color:white;background:#113e3b}.controls small,.controls a{color:#b3f4dd}.files{display:grid;gap:7px;margin:16px 0}.files li{display:flex;align-items:center;justify-content:space-between;background:#ffffff13;border-radius:8px;padding:7px 13px;border-left:5px solid #7de1c0}.files li:nth-child(2){border-color:#ffcc76}.files li:nth-child(3){border-color:#95c5ff}.files{padding:0;list-style:none}.controls label{display:flex;gap:10px;align-items:center;font-weight:650;cursor:pointer;padding:10px 0;border-top:1px solid #ffffff30}input{width:21px;height:21px;accent-color:#087562;flex-shrink:0;margin:0}
+button,.btn,select{font:inherit;border:1px solid #197462;min-height:44px;padding:9px 14px;border-radius:10px;background:white;color:#005f53;cursor:pointer;font-weight:bold}button:hover,.btn:hover{filter:brightness(.94)}.btn{text-decoration:none;display:inline-block;background:#076352;color:white}select{display:block;width:100%;margin:5px 0 20px;max-width:100%;color:#173d36}summary{cursor:pointer;font-weight:700;padding:10px 0}details{margin:9px 0}summary::marker{color:#b77922}:focus-visible{outline:3px solid #e59725;outline-offset:3px}
+.count{font-size:31px;font-weight:850;line-height:1.3;letter-spacing:-.02em}.count b{color:#057462}.call{background:#fff2cf;border-left:4px solid #d39632;border-radius:5px;padding:12px 14px;color:#633d0f;margin:14px 0}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;font-size:15px}td,th{padding:7px 8px;border-bottom:1px solid #dee9e5}thead{background:#ebf4ef}td:last-child,th:last-child{text-align:right}.paper{border-radius:16px;background:white;border:1px solid #c8dad2;margin:23px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:26px}.fit{padding:20px;background:#ebf5ef;border-radius:14px;align-self:start}.fit a{margin-top:8px}ul,ol{padding-left:1.4em}.navlinks{padding:20px 0 42px}.navlinks a{display:inline-block;margin:4px 24px 10px 0}#match{scroll-margin-top:12px}.result small{display:block;margin:8px 0}button.alt{border:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}a[hidden],[hidden]{display:none!important}
+@media(max-width:760px){.lab,.split{grid-template-columns:1fr}.controls,.result{padding:19px}.files{grid-template-columns:repeat(3,1fr);font-size:13px;gap:5px}.files li{display:block;text-align:center;padding:6px 2px;border-left:0;border-top:4px solid #7de1c0}.files li span{display:block}.count{font-size:26px}.split{gap:5px}td,th{padding:7px 4px;font-size:14px}body{font-size:15px}nav{font-size:13px}.btn{width:100%;text-align:center}header{padding-top:19px}}
+</style></head>
+<body>
+<nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
+<main><header><h1>3つのCSVを1つに。<br><span>この行、どの店から？</span></h1>
+<p>同じ商品が同じ価格でも、店舗が違えば別の記録です。架空の3店舗で、出典を残す方法を試しましょう。</p>
+<a href="#match" data-action="jump">先に「表合わせ」が使える条件を確認する ↓</a></header>
+<noscript>操作見本と条件チェックにはJavaScriptが必要です。下の対応条件と購入手順はそのまま読めます。</noscript>
+<div class="lab" id="lab" hidden>
+<div class="controls"><small>無料の操作見本　／　架空データのみ</small><h2>結合の設定</h2>
+<ul class="files"><li>店舗A.csv<span>4行</span></li><li>店舗B.csv<span>4行</span></li><li>店舗C.csv<span>4行</span></li></ul>
+<p class="small">上からA、B、Cの順に読み込みます。見本の全ファイルに「商品コード」「商品」「単価」の3列があります。</p>
+<label><input type="checkbox" id="origin">出典ファイル名を追加</label>
+<label><input type="checkbox" id="unique">同一行を1件に集約</label>
+<p class="small">まず出典を追加し、次に集約をオンにしてください。りんごの行がどう変わるでしょう？</p>
+<small>購入版の動きを説明する見本です。お手元のファイルは使いません。</small></div>
+<div class="result"><div class="bar"><div class="count" id="count"></div><button class="alt" id="reset">最初に戻す</button></div>
+<div role="status" id="notice" class="call"></div>
+<h3>商品コード001の行</h3>
+<table aria-label="りんごの比較"><thead></thead><tbody></tbody></table>
+<details><summary id="alltext">全行を見る</summary><table aria-label="結合した全行"><thead></thead><tbody></tbody></table></details>
+<p id="stat" class="small"></p>
+<button class="btn" id="save">この結果をCSVで保存</button>
+<small>UTF-8（BOM付き）の架空データです。Excelでは「データ」→「テキストまたはCSVから」でコード列をテキストとして読み込むと、先頭の0を残せます。</small>
+</div></div>
+<section class="paper" id="match">
+<h2>手元のファイルでも使える？</h2>
+<p>買い切り版「表合わせ」の結合機能について、形式と上限を確認できます。ファイルの送信は不要です。</p>
+<div id="fitbox" class="split" hidden>
+<div>
+<label for="format">どんなデータを使いますか？</label>
+<select id="format"><option value="">選んでください</option><option value="csv">各ファイルの列名が同じCSV</option><option value="different">列名が異なるCSV</option><option value="paste">Excelからコードと単価の2列を貼る</option><option value="xlsx">Excelブックを直接読みたい</option><option value="sample">この見本で仕組みを知りたいだけ</option></select>
+<div id="fits" hidden><label for="limits">容量、文字コード、使う人数は？</label>
+<select id="limits"><option value="">下の条件を確認して選択</option><option value="yes">下の条件をすべて満たす</option><option value="no">条件を超える・まだ分からない</option></select></div>
+</div>
+<div class="fit" aria-live="polite"><h3 id="verdict">先に対応条件を確認</h3><p id="why">CSVの結合と、新旧2表の照合に対応。Excelブックの直接入出力には対応していません。</p><a id="route" class="btn" href="https://sudamathaizu.booth.pm/items/9390609" data-action="booth">表合わせの仕様を見る ↗</a></div></div>
+<h3>「表合わせ」の結合条件</h3><ul>
+<li>同じ列名のCSVを1〜10個。列順は違っていても、先頭のファイルに合わせます。文字コード（UTF-8またはShift_JIS）と区切りはそろえます。</li>
+<li>1ファイルあたり1万行・20列・5MBまで。合計5万行・20MBまで。</li>
+<li>購入者本人1名がPCで利用。複数人での共有やスマホでの利用を前提に購入しないでください。</li>
+<li>元の表に「出典ファイル」列がある場合、そのままでは出典列を追加できません。コピーで列名を変更してからお試しください。</li>
+</ul>
+<p><b>表合わせ　2,980円（買い切り）</b><br>「仕事の道具箱」にも含まれます。セットをお持ちなら再購入は不要です。価格・対応環境は購入前に販売先でご確認ください。</p>
+<details><summary>購入後、最初のCSVを保存するまで</summary><ol>
+<li>BOOTHの購入履歴でZIPをダウンロード。Windowsで右クリックして「すべて展開」します。</li><li>展開したフォルダの Start.html をChromeまたはEdgeで開き、最初は見本で操作を確認します。</li>
+<li>「自分のCSVに差し替える」で形式を選び、元ファイルのコピーを読み込みます。社外秘や個人情報は使わないでください。</li><li>出典をすべて残すときは集約をオフにします。CSVを保存し、保存先を確認してから閉じます。入力は自動保存されません。</li></ol></details>
+<details><summary>同じ商品コードで単価が違う場合は？</summary><p>この見本では3列すべてが一致する行だけを集約します。同じコードでも単価が違えば両方残ります。新旧比較でどちらの単価を使うかは、店舗や適用日を確認して決めてください。</p></details>
+<noscript><a href="https://sudamathaizu.booth.pm/items/9390609">BOOTHで表合わせの仕様を見る</a></noscript>
+</section>
+<footer class="navlinks"><a href="../price-check/#duplicate">2列を貼って価格差を試す →</a><a href="../choose/">単品とセットの金額を比較 →</a><a href="../guides/leading-zero.html">先頭の0を残す方法 →</a><br><small>このページはサイトのアクセス解析を利用しています。購入条件の回答内容は解析イベントに含めません。</small></footer>
+</main>
+<script>
+'use strict';
+const input=[
+ [['001','りんご',180],['002','みかん',90],['003','ぶどう',490],['004','すもも',160]],
+ [['001','りんご',180],['002','みかん',120],['005','いちご',620],['006','なし',220]],
+ [['007','キウイ',100],['008','もも',260],['003','ぶどう',540],['009','メロン',920]]
+];
+function combine(origin,unique){
+ const seen=new Set(),removed=[0,0,0],rows=[];
+ input.forEach((part,i)=>part.forEach(row=>{
+  const key=JSON.stringify(row);
+  if(unique&&seen.has(key)){removed[i]++;return}
+  seen.add(key);rows.push(origin?['店舗'+'ABC'[i]+'.csv',...row]:row.slice());
+ }));
+ return {heads:[...(origin?['出典ファイル']:[]),'商品コード','商品','単価'],rows,removed};
+}
+function toCSV(result){
+ return '\uFEFF'+[result.heads,...result.rows].map(row=>row.join(',')).join('\r\n')+'\r\n';
+}
+function choice(format,limits){
+ const booth='https://sudamathaizu.booth.pm/items/9390609';
+ if(format==='sample')return ['無料の見本で十分です','出典と集約の違いは、このページで何度でも確認できます。','#lab','操作見本に戻る'];
+ if(format==='paste')return ['まずは無料で2列を比較','商品コードと単価を貼り付けるなら、各20行までの価格比較を試せます。','../price-check/','価格表を貼ってみる'];
+ if(format==='xlsx')return ['Excelブックの直接入力は対象外','CSVに書き出して条件をそろえるか、独自の形式が必要なら個別制作の範囲を確認してください。','../business/#consult','個別制作の対応範囲を見る'];
+ if(format==='different')return ['先に列名と列数をそろえてください','「品番」と「商品コード」など、意味が同じでも名前の違う列は自動対応しません。元データを複製して整えましょう。',null,''];
+ if(format==='csv'&&limits==='no')return ['購入前に条件の確認が必要です','上限を超えたままでは使えません。共有利用や特殊な入出力が必要な場合も、購入を保留してください。','../business/#consult','別の方法を相談する'];
+ if(format==='csv'&&limits==='yes')return ['「表合わせ」が候補です','2,980円の買い切りです。すでに「仕事の道具箱」をお持ちなら、その中の「表合わせ」を使えます。',booth,'BOOTHで表合わせを見る ↗'];
+ return ['先に対応条件を確認','CSVの結合と新旧2表の照合に対応。Excelブックの直接入出力には対応していません。',booth,'表合わせの仕様を見る ↗'];
+}
+const el=id=>document.getElementById(id);
+function track(name){if(typeof window.gtag==='function')window.gtag('event','suda_merge_demo',{step_id:name})}
+function paint(table,heads,rows){
+ table.tHead.replaceChildren();const tr=table.tHead.insertRow();
+ for(const name of heads){const cell=document.createElement('th');cell.scope='col';cell.textContent=name;tr.append(cell)}
+ const tbody=table.tBodies[0];tbody.replaceChildren();
+ for(const values of rows){const row=tbody.insertRow();for(const value of values) row.insertCell().textContent=typeof value==='number'?value+'円':value}
+}
+function refresh(){
+ const origin=el('origin').checked,unique=el('unique').checked,result=combine(origin,unique);
+ el('count').textContent='12行 → '+result.rows.length+'行';
+ el('notice').textContent=unique?'店舗Bのりんごが1行減りました。3列とも同じなので先に読んだ店舗Aだけが残ります。出典を両方残すなら集約をオフにします。':origin?'同じ180円のりんごでも、店舗Aと店舗Bの2件だと分かります。':'りんごが2行あります。出典ファイル名を追加すると、どの店の記録か分かります。';
+ const tables=document.querySelectorAll('#lab table');
+ paint(tables[0],result.heads,result.rows.filter(row=>row[origin?1:0]==='001'));paint(tables[1],result.heads,result.rows);
+ el('alltext').textContent='全'+result.rows.length+'行の内訳を見る';
+ el('stat').textContent='集約で除いた行数　'+result.removed.map((n,i)=>'ABC'[i]+'店 '+n+'行').join(' ／ ');
+}
+function recommend(){
+ const type=el('format').value;el('fits').hidden=type!=='csv';
+ const [title,text,url,label]=choice(type,el('limits').value);
+ el('verdict').textContent=title;el('why').textContent=text;const a=el('route');a.hidden=!url;
+ if(url){a.href=url;a.textContent=label;a.dataset.action=url.startsWith('https:')?'booth':'next'}
+}
+for(const id of ['origin','unique'])el(id).onchange=()=>{refresh();track('try')};
+el('reset').onclick=()=>{el('origin').checked=el('unique').checked=false;refresh()};
+el('save').onclick=()=>{
+ const text=toCSV(combine(el('origin').checked,el('unique').checked));
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));link.href=url;link.download='suda-merge-example.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);track('example_csv');
+};
+el('format').onchange=()=>{el('limits').value='';recommend();track('check')};
+el('limits').onchange=recommend;
+document.querySelectorAll('[data-action]').forEach(a=>a.onclick=()=>track(a.dataset.action));
+refresh();recommend();el('lab').hidden=false;el('fitbox').hidden=false;
+</script></body></html>
