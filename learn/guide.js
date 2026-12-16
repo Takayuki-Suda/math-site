@@ -49,6 +49,7 @@
   function plan(fields) {
     const box=get('plan');
     if(!box) return;
+    const hint=get('before-plan');if(hint)hint.hidden=true;
     const retry=fields.filter(f=>f.dataset.ready==='again');
     const urls=retry.length?retry.map(f=>f.dataset.review):['learn/odd-proof/','spi/retry/'];
     const labels={'sho/bunsu.html':'通分を図で考える','learn/percent/':'割合の基準を確かめる','tochushiki/':'かっこの前の符号を確かめる','learn/odd-proof/':'理由を文章で書く練習','spi/retry/':'SPI非言語に挑戦'};

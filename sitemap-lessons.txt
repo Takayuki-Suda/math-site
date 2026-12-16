@@ -86,3 +86,6 @@ https://takayuki-suda.github.io/math-site/learn/division/
 https://takayuki-suda.github.io/math-site/learn/salt/
 https://takayuki-suda.github.io/math-site/learn/ranking/
 https://takayuki-suda.github.io/math-site/learn/counting/
+https://takayuki-suda.github.io/math-site/learn/data-reading/
+https://takayuki-suda.github.io/math-site/learn/meeting-speed/
+https://takayuki-suda.github.io/math-site/learn/divide-fractions/
