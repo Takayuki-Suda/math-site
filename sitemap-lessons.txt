@@ -94,3 +94,5 @@ https://takayuki-suda.github.io/math-site/spi/plan/
 https://takayuki-suda.github.io/math-site/learn/parent-talk/
 https://takayuki-suda.github.io/math-site/learn/complete-square/
 https://takayuki-suda.github.io/math-site/learn/cancellation/
+https://takayuki-suda.github.io/math-site/shorts/
+https://takayuki-suda.github.io/math-site/learn/feedback/

@@ -64,6 +64,9 @@
     if(a.hostname==='www.amazon.co.jp' && (item=a.pathname.match(/^\/dp\/([A-Z0-9]{10})\/?$/))){
       trackOffer('suda_kindle_click',item[1]);return;
     }
+    if(a.hostname==='www.street-academy.com' && /^\/subscription\/services\/5196\/?$/.test(a.pathname)){
+      trackOffer('storeaca_click','subscription_5196');return;
+    }
     if(a.hostname==='www.street-academy.com' && (item=a.pathname.match(/^\/(myclass|steachers)\/(\d+)\/?$/))){
       if(!a.closest('#sa-cta'))trackOffer('storeaca_click',item[1]+'_'+item[2]);return;
     }
