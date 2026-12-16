@@ -33,7 +33,7 @@
       : 'この端末のアクセスも数えるように戻しました');
   }
 
-  if(!GA_ID || get()) return;
+  if(!GA_ID || get() || /[?&]suda_preview=1(?:&|$)/.test(location.search)) return;
   if(/^(localhost|127\.|192\.168\.)/.test(location.hostname)) return;
 
   var s=document.createElement('script');
@@ -44,4 +44,19 @@
   window.gtag=function(){ dataLayer.push(arguments); };
   gtag('js', new Date());
   gtag('config', GA_ID);
+  // Compare entry points and shop destinations. Only public product IDs, never form values.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href]');
+    if(!a || e.defaultPrevented || a.protocol!=='https:')return;
+    if(a.origin===location.origin && a.pathname==='/math-site/tochushiki/' && location.pathname!==a.pathname){
+      window.gtag('event','math_lab_open',{link_type:a.hash==='#sample'?'sample':'practice'});
+      return;
+    }
+    var item;
+    if(a.hostname==='coconala.com' && (item=a.pathname.match(/^\/(?:services|contents_market\/pictures)\/([a-zA-Z0-9_-]+)\/?$/))){
+      window.gtag('event',item[1]==='4588401'?'math_feedback_click':'suda_coconala_click',{product_id:item[1]});
+    }else if(a.hostname==='sudamathaizu.booth.pm' && (item=a.pathname.match(/^\/(?:ja\/)?items\/(\d+)\/?$/))){
+      window.gtag('event','suda_booth_click',{product_id:item[1]});
+    }
+  });
 })();

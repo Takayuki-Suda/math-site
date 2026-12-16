@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja" data-no-en>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>途中式チェック｜展開・分配法則・分数の計算ミスを確かめる無料ツール｜すだ数学</title>
+<meta name="description" content="(x+3)² が x²+9 にならないのはなぜ？ 等号の前後の式を入力すると、違いが出る x の値と見直す項を示します。展開の面積図、分配法則、分数の約分の例つき。登録不要。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/tochushiki/">
+<meta property="og:type" content="website"><meta property="og:title" content="その等号、合ってる？｜すだ数学の途中式チェック">
+<meta property="og:description" content="等号の前と後を比べて、どの項がずれたかを確かめよう。展開・分配法則・分数の3例付き。">
+<meta property="og:url" content="https://takayuki-suda.github.io/math-site/tochushiki/">
+<script src="../ga.js" defer></script>
+<script src="check.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#152f45;font:16px/1.8 system-ui,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
+:root{--ink:#122e46;--green:#006658;--orange:#aa401c}
+header{background:var(--ink);color:white;padding:0 0 92px}
+.wrap,main,footer{width:min(930px,91%);margin:auto}
+nav,.row,.tabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px 19px}
+nav{justify-content:space-between;padding:15px 0;border-bottom:1px solid #ffffff38;font-size:14px}
+a{color:var(--green);font-weight:700;text-underline-offset:4px}
+nav a,.offer a{color:white}nav b{color:#a2efdb;letter-spacing:.1em}
+h1,h2,h3,p{margin:0 0 12px}h1,h2,h3{line-height:1.45;letter-spacing:-.025em}
+h1{font-size:clamp(31px,5vw,48px);margin:6px 0}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:20px}
+.lead{max-width:580px}.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:26px}
+.eyebrow{font-size:14px;font-weight:700;color:#96e8d1;letter-spacing:.09em}
+.intro svg{width:156px;flex:none;transform:rotate(5deg)}
+main{margin-top:-72px}section,article,.paper{background:white;border-radius:18px;padding:clamp(18px,3.5vw,35px);border:1px solid #dbe3de}
+#lab{border-top:5px solid #30a68b;box-shadow:0 12px 34px #132e4410}#lab,.paper,.offer{margin-bottom:26px}
+section,article{scroll-margin-top:12px}#guide{margin:36px 0 14px}
+button,.go{font:inherit;font-weight:700;cursor:pointer;border-radius:10px;padding:10px 16px;border:1px solid #b0c8c1;background:#fff;color:#005f54;min-height:44px;text-decoration:none}
+button:hover,.go:hover{box-shadow:0 2px 7px #122e4620;border-color:var(--green)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d27522;outline-offset:4px}
+.tabs{gap:7px;margin:8px 0 20px}.tabs button{flex:1;padding:8px 6px;font-size:15px}
+button[aria-pressed=true]{background:#dcf4eb;border-color:#087963;box-shadow:inset 0 0 0 1px #087963}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:15px}
+label,.label{font-size:14px;font-weight:750;color:#405d68}input{display:block;width:100%;font:600 clamp(21px,3vw,27px)/1.5 Georgia,serif;padding:10px 14px;border:1px solid #92a6ac;border-radius:9px;color:var(--ink);background:#fcfdfb;margin-top:6px}
+.eq{font-size:28px;line-height:2.1}#preview{color:#324f63;font-weight:600}
+small,.note{display:block;font-size:14px;line-height:1.7;color:#44606c}
+.note{margin:12px 0}#check{background:var(--green);border:none;color:white;padding-inline:26px}
+#result{padding:18px;margin-top:19px;background:#fff3e4;border-radius:12px;border-left:5px solid #c1542b}
+#result h3{color:var(--orange)}#result.ok{background:#e7f7ef;border-color:var(--green)}#result.ok h3{color:var(--green)}
+#values,.math{font-size:clamp(19px,2vw,23px);font-weight:700}
+summary{cursor:pointer;font-weight:700;color:var(--green);padding:12px 0}
+details p{font-size:15px}.examples{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px}
+#expand{display:grid;grid-template-columns:1fr 32%;gap:16px;grid-column:1/-1;align-items:center}
+#expand svg{width:100%;max-width:245px;margin:auto}.tag{font-size:14px;font-weight:800;color:var(--green);margin-bottom:9px}
+.math{padding:12px 14px;background:#f2f7f5;border-radius:9px}.err{color:var(--orange);font-weight:700}
+.offer{background:var(--ink);color:white}.offer .go{color:var(--ink);background:#ffdc91;border:0;display:inline-block}
+.offer small{color:#dbecea;margin-top:13px}blockquote{margin:12px 0 22px;padding:14px 18px;background:#21435c;border-left:4px solid #91e8ce}
+footer{padding:8px 0 32px}footer small{margin-top:16px}.screenreader{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
+@media(max-width:680px){.intro svg,.eq{display:none}.intro{padding-top:18px}.lead p{font-size:15px}.pair,.examples,#expand{grid-template-columns:1fr;gap:12px}#expand svg{max-width:196px}.tabs button{font-size:14px;padding:7px 2px}.row{gap:10px 14px}#check{width:100%}nav{font-size:13px}.note,small{font-size:13px}.offer .go{text-align:center;width:100%}h1{font-size:clamp(26px,8vw,36px)}}
+[data-try]{display:none}body.ready [data-try]{display:inline-block}</style></head>
+<body><header><div class="wrap">
+<nav><a href="../">すだ数学　/　須田貴之</a><a href="#guide">3つの解説へ ↓</a></nav>
+<div class="intro"><div class="lead"><b class="eyebrow">中学数学　／　無料・登録不要</b>
+<h1>途中式チェック</h1>
+<p>「この等号、合ってる？」と思ったら、前と後の式を入れてみよう。どの項を見直せばよいか、一緒に探します。</p></div>
+<svg viewBox="0 0 164 134" aria-hidden="true"><rect x="10" y="6" width="144" height="122" rx="9" fill="#fff9e8"/><path d="M23 36H141M23 67H141M23 98H141" stroke="#bbd1d6"/><text x="27" y="60" fill="#132d45" font-size="24" font-family="serif">(x + 3)²</text><text x="26" y="90" fill="#132d45" font-size="24" font-family="serif">= x² + 9</text><path d="M24 101Q65 95 100 100M128 104v1M117 77Q116 62 128 64C144 67 139 79 131 81Q126 84 128 91" fill="none" stroke="#cc4928" stroke-width="4" stroke-linecap="round"/></svg></div>
+</div></header>
+<main>
+<section id="lab" hidden aria-labelledby="step">
+<h2 id="step">例のままでも、自分の式でも。</h2>
+<div class="tabs" role="group" aria-label="間違いの例を選ぶ">
+<button data-example>① 展開</button><button data-example>② 分配法則</button><button data-example>③ 分数</button></div>
+<div class="pair"><label>等号の前<input id="left" maxlength="80" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="rules"></label>
+<span class="eq" aria-hidden="true">＝</span><label>等号の後<input id="right" maxlength="80" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="rules"></label></div>
+<p class="note">読み取った式　<span id="preview"></span></p>
+<div class="row"><button id="check">途中式を確かめる →</button><small>入力した式はこの端末内で計算します。</small></div>
+<span role="status" class="screenreader" id="status"></span>
+<div id="result" hidden><h3 id="headline"></h3><p id="values"></p><p id="reason"></p><p id="hint"></p><div class="row"><button id="edit">右の式を書き直す</button><a id="help" href="#guide">この例の解説を見る ↓</a></div></div>
+<p id="rules" class="note">x の2次式まで。例　2x、(x+3)^2、(x+1)/3。<strong>方程式の解を求める機能ではありません。</strong></p>
+<details><summary>何を判定するの？　入力の決まりは？</summary>
+<p>すべての実数 x で左右が等しいか、展開して各項の係数を分数のまま比べます。違いがある場合は、x に 1、2、0 を順に入れ、違いが出る最初の値を表示します。例えば x² と x は x＝1 だと同じですが、x＝2 では 4 と 2 です。</p>
+<p>式は左右それぞれ80文字以内。整数、x、+、−、× または *、÷ または /、( )、² または ^2 が使えます。小数は分数に変え、分数の係数は (2/3)x と書きます。−x² と (−x)² の違いにも注意。計算途中の次数や数の大きさには制限があります。</p>
+<p>分母に x がある式は扱いません。例えば (x²−1)/(x−1) は、x＝1 では分母が0になるので、約分後も x≠1 が必要です。</p></details>
+</section>
+<noscript><p>式の自動チェックには JavaScript を有効にしてください。下の解説はこのまま読めます。</p></noscript>
+<h2 id="guide">計算ミスはどこ？　3つの見直し方</h2>
+<div class="examples"><article id="expand"><div><div class="tag">01　展開と面積図</div><h3>(x＋3)² は、なぜ x²＋9 にならない？</h3>
+<p>x が正のとき、一辺が x＋3 の正方形を分けると、黄色い長方形が2つできます。それぞれの面積が 3x です。</p>
+<p class="math">(x＋3)(x＋3)<br>＝ x²＋3x＋3x＋9<br>＝ x²＋6x＋9</p>
+<p>式をかけ合わせる方法なら、x が0でも負でも同じように展開できます。</p>
+<button data-try="0">展開の例を試す ↑</button></div>
+<svg viewBox="0 0 240 240" role="img" aria-label="正方形を x と 3 で縦横に分割。面積は x²、3x、3x、9。黄色の部分が合計6x。">
+<g stroke="#ffffff" stroke-width="3"><path fill="#b7ecda" d="M31 31h137v137H31Z"/><path fill="#ffda80" d="M168 31h65v137h-65ZM31 168h137v65H31Z"/><path fill="#c4deea" d="M168 168h65v65h-65Z"/></g>
+<g fill="#132d45" text-anchor="middle" font-size="18" font-weight="700"><text x="100" y="21">x</text><text x="200" y="21">3</text><text x="14" y="105">x</text><text x="14" y="207">3</text><text x="100" y="106" font-size="25">x²</text><text x="200" y="106">3x</text><text x="100" y="207">3x</text><text x="200" y="207">9</text></g></svg></article>
+<article id="distribute"><div class="tag">02　分配法則</div><h3>2(x−3) の 2 はどこにかかる？</h3>
+<p class="err">見直す式　2(x−3) ＝ 2x−3</p><p>同じものが2組あります。x を2回足すと、3 も2回引くことになります。</p>
+<p class="math">(x−3)＋(x−3) ＝ 2x−6</p><button data-try="1">分配法則の例を試す ↑</button></article>
+<article id="fraction"><div class="tag">03　分数の約分</div><h3>(2x＋6)/2 のどこを 2 で割る？</h3>
+<p class="err">見直す式　(2x＋6)/2 ＝ x＋6</p><p>分子全体を 2 で割ります。2x と 6 に共通する 2 をかっこの外に出しましょう。</p>
+<p class="math">2(x＋3)/2 ＝ x＋3</p><button data-try="2">分数の例を試す ↑</button></article></div>
+<section id="sample" class="offer"><b class="eyebrow">元小学校教員・須田貴之の文章添削</b>
+<h2>自分のノートも、一行ずつ見てほしい方へ</h2>
+<blockquote>添削の例　「3x をひとつ拾えましたね。では、もう一方のかっこの 3 は、どの x とかけ合わせましたか？」</blockquote>
+<p>算数・数学の途中式や証明を1問、A4片面1枚まで。できた点と見直す理由を文章でお返しします。必要な情報がそろってから3日以内に初回添削。通話はありません。</p>
+<a class="go" href="https://coconala.com/services/4588401">ココナラで添削見本と依頼条件を見る ↗</a>
+<small>2,000円／同じ問題の解き直し確認1回込み。自習用です。試験中の質問や提出前の課題は対象外です。</small></section>
+</main>
+<footer><div class="row"><a href="../chu/moji.html">文字式から復習する</a><a href="../chu/houteishiki.html">方程式の解き方を学ぶ</a><a href="../">教室トップへ</a></div>
+<small>アクセス解析を利用しています。操作の種類と例題の区分を計測し、入力した式や計算結果は送信しません。</small></footer>
+</body></html>

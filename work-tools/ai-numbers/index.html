@@ -29,6 +29,7 @@ pre{white-space:pre-wrap;font:inherit;line-height:1.85;user-select:text}summary{
 @media(max-width:730px){.tabs{grid-template-columns:1fr 1fr;gap:7px}.pair,.cols{grid-template-columns:1fr;gap:9px}.pair>div{padding:11px 13px}.pair p{margin:0}.tabs button{padding:10px 4px;font-size:14px}.tabs i{margin-right:4px}.actions button{flex-grow:1}header{padding:18px 0 9px}.cols article{margin-bottom:8px}body{font-size:15px}h1{font-size:clamp(27px,7vw,32px)}}
 @media print{nav,header,#exercise,.cols,footer,button,#buy,#catalog,.sub{display:none}body,.check{background:white;color:black}.check small{color:#333}}
 .paid-env{border-left:4px solid #137569;background:#eff7f3;color:#21443d;font-size:15px;line-height:1.7;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}.paid-env strong{color:#07594d}
+.verdict{padding:16px 0 10px}.verdict button{flex:1;padding:9px}.verdict b{color:#09594f}#verdictText{font-size:18px;font-weight:700}#progress{display:block;font-weight:650;margin-bottom:8px}#finish{margin:12px 0 0;padding:15px;background:#e6f6f0;border-radius:12px}.verdict [aria-pressed=true]{background:#153c50;color:white}@media(max-width:520px){.verdict .flex{gap:6px}.verdict button{font-size:14px}.actions #reveal{font-size:14px;padding:8px 10px}}
 </style></head>
 <body><nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
 <main><header><h1>AIの要約、<span>数字は合っている？</span></h1>
@@ -38,8 +39,10 @@ pre{white-space:pre-wrap;font:inherit;line-height:1.85;user-select:text}summary{
 <div id="tabs" class="tabs" role="group" aria-label="例を選ぶ"></div>
 <div class="panel" id="example"><h2 id="question"></h2>
 <div class="pair"><div><small>原文のメモ</small><p id="before"></p></div><div><small>AIの下書き例</small><p id="after"></p></div></div>
+<div class="verdict"><small id="progress" role="status"></small><b>数字とその意味は、原文どおりですか？</b>
+<div class="flex" role="group" aria-label="下書きの判定"><button id="wrong" aria-pressed="false">抜け・取り違えがある</button><button id="right" aria-pressed="false">意味は同じ</button></div></div>
 <div class="flex actions"><button class="action" id="reveal" aria-expanded="false" aria-controls="result">数字を照合して答えを見る</button><button id="next">次の例へ →</button></div>
-<div id="result" aria-live="polite" hidden><div class="explain"><strong id="badge"></strong><h3 id="answer"></h3><p id="reason"></p><p><b>確認後の文例　</b><span id="model"></span></p></div></div>
+<div id="result" aria-live="polite" hidden><div class="explain"><p id="verdictText"></p><strong id="badge"></strong><h3 id="answer"></h3><p id="reason"></p><p><b>確認後の文例　</b><span id="model"></span></p><div id="finish" hidden><p id="total"></p><a data-action="use_checklist" href="#check">週報・議事録で使える確認手順をコピーする ↓</a>　<a data-action="compare" href="#buy">長い文書の点検方法を見る ↓</a>　<button id="restart">もう一度解く</button></div></div></div>
 </div></section>
 <noscript>数字が同じでも、A社30万円・B社50万円をA社50万円・B社30万円と書けば誤りです。会社名との対応も必ず確かめましょう。演習にはJavaScriptを有効にしてください。</noscript>
 <section id="check" class="panel check">
@@ -78,7 +81,19 @@ function tally(a,b){
 const el=id=>document.getElementById(id);
 let cur=0;
 const track=step=>{if(typeof window.gtag==='function')window.gtag('event','suda_number_check',{step_id:step})};
+// Only the first choice per example counts. Viewing the explanation skips that question.
+const marks = new Map(), sameMeaning = [false,false,true,true];
+function updateCount(){
+ const values = [...marks.values()];
+ el('progress').textContent='確認済み '+marks.size+' / 4　・　初回正解 '+values.filter(v=>v===true).length+'問';
+ el('finish').hidden=marks.size!==4;
+ if(marks.size===4){
+  const review=examples.filter((_,i)=>marks.get(i)!==true).map(e=>e[0]);
+  el('total').textContent=review.length?'もう一度見たいポイント　'+review.join('、'):'全4問正解。実際の週報でも、数字と対象を一緒に確認しましょう。'
+ }
+}
 function show(i){
+ ['right','wrong'].forEach(k=>el(k).setAttribute('aria-pressed','false'));updateCount();
  cur=i;const lines=examples[i];
  Array.from(el('tabs').children).forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
  el('question').textContent=lines[6];el('before').textContent=lines[1];el('after').textContent=lines[2];
@@ -90,8 +105,18 @@ function markNumbers(id){
  const node=el(id),words=node.textContent.split(/([0-9０-９][0-9０-９.,]*(?:万円|円|件))/g);node.replaceChildren();
  words.forEach((s,i)=>{if(i%2){const m=document.createElement('mark');m.textContent=s;node.append(m)}else node.append(s)});
 }
-el('reveal').onclick=()=>{
- if(!el('result').hidden){show(cur);return}
+el('restart').onclick=()=>{marks.clear();show(0);el('exercise').scrollIntoView({block:'start'});el('wrong').focus({preventScroll:true})};
+el('right').onclick=()=>judge(true);el('wrong').onclick=()=>judge(false);
+el('reveal').onclick=()=>{if(!el('result').hidden){show(cur);return}judge(null)};
+function judge(choice){
+ const correct=choice===null?null:choice===sameMeaning[cur];
+ if(!marks.has(cur)){
+  marks.set(cur,correct);
+  if(marks.size===4&&typeof window.gtag==='function')window.gtag('event','ai_review_complete');
+ }
+ ['right','wrong'].forEach(k=>el(k).setAttribute('aria-pressed',String(choice!==null&&choice===(k==='right'))));
+ updateCount();
+ el('verdictText').textContent=(correct===null?'見方を確認　':correct?'正解です。':'ここに注目。')+(sameMeaning[cur]?'表記は違っても意味は同じです。':'抜け・取り違えがあります。');
  const [,a,b,answer,reason,model]=examples[cur],delta=tally(a,b);
  markNumbers('before');markNumbers('after');
  el('answer').textContent=answer;el('reason').textContent=reason;el('model').textContent=model;
