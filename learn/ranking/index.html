@@ -14,10 +14,10 @@
 <ol><li>D は1位。</li><li>A は B よりちょうど2つ上の順位。</li><li>C は E より先にゴール。</li><li>E は最下位ではない。</li></ol>
 <p>「2つ上」は順位の差が2という意味です。間に入る人は1人。Dが1位なので、AとBの位置は <b>2位と4位</b>、または <b>3位と5位</b>です。</p></section>
 <section class="lab"><span class="kicker">全120通りから絞る</span><h2>条件を1つずつ使ってみる</h2>
-<label for="rules">使う条件の数　<output id="rulesV">2</output></label><input id="rules" type="range" min="0" max="4" value="2" step="1">
-<p id="ruleName"></p><div id="rankResult" role="status"></div><div id="rankOptions"></div>
+<label for="rules">使う条件の数　<output id="rulesV">1</output></label><input id="rules" type="range" min="0" max="4" value="1" step="1">
+<p id="ruleName">まずDを1位に置きます。次の条件を使って候補を減らしましょう。</p><div id="rankResult" role="status"></div><div id="rankOptions"></div>
 <div class="tabs"><button data-step="-1">1つ戻す</button><button data-step="1">次の条件を使う</button></div><p class="hint">左から1位、2位、3位、4位、5位。色のついた中央が3位です。候補が多いときは最初の4通りを表示します。</p></section>
-<section><h2>紙には2行だけ書けば十分です</h2><p>条件3まで使うと、空いている2マスのうち前にC、後ろにEが入ります。</p>
+<section><h2>紙には2行だけ書けば十分です</h2><p>AとBの置き方は2通りです。それぞれに条件3を使うと、空いている2マスのうち前にC、後ろにEが入ります。</p>
 <table><thead><tr><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>5位</th></tr></thead><tbody><tr><td>D</td><td>A</td><td>C</td><td>B</td><td>E</td></tr><tr><td>D</td><td>C</td><td>A</td><td>E</td><td>B</td></tr></tbody></table>
 <p>1行目はEが最下位なので、条件4で消えます。残るのは2行目だけ。したがって<strong>3位はA</strong>です。</p>
 <p class="formula">「あり得る」なら1行でもよい。<br>「必ず正しい」なら残った全行で確認。</p></section>

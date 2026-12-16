@@ -40,3 +40,5 @@ div.suda-route>a.route-action:focus-visible{outline:3px solid #dc7217;outline-of
 .lab .mixer b{display:block;min-height:1.6em}
 @media(max-width:740px){.suda-picker{grid-template-columns:1fr;gap:8px}.suda-picker>a{padding:12px 16px}.lab .board{padding:12px}.lab .pile{padding:5px}.lab .pile i{width:15px}}
 @media print{.suda-route,.suda-picker{display:none!important}.lab .board{border:1px solid #123}}
+.unit{white-space:nowrap}
+@media(max-width:540px){.lab .rank{margin:9px auto}.lab .rank li{padding:4px 0;font-size:13px;line-height:1.5}.lab .rank b{font-size:19px}.lab .mixer{gap:2%}.lab .mixer b{font-size:13px}}

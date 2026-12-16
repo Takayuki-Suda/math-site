@@ -16,7 +16,10 @@
   function divide(){
     const n=mode==='people'?divisor:12/divisor,k=12/n;
     id('piles').innerHTML=Array.from({length:n},(_,i)=>'<div class="pile"><small>'+(i+1)+'人目</small>'+cards(k,'gold')+'</div>').join('');
-    put('divideResult','12 ÷ '+divisor+' ＝ '+12/divisor+'。'+(mode==='people'?'12個を'+n+'人で分けると、1人'+k+'個です。':'12個を1人に'+k+'個ずつ配ると、'+n+'人分です。'));
+    // All values are integers from the four fixed divisors.
+    const unit=s=>'<span class="unit">'+s+'</span>';
+    const sentence=mode==='people' ? unit('12個')+'を'+unit(n+'人')+'で分けると、'+unit('1人'+k+'個')+'です。' : unit('12個')+'を'+unit('1人に'+k+'個ずつ')+'配ると、'+unit(n+'人分')+'です。';
+    id('divideResult').innerHTML=unit('12 ÷ '+divisor+' ＝ '+12/divisor)+'。'+sentence;
   }
   function salt(){
     const a=value('waterA'),b=value('waterB'),x=a*8/100,y=b*2/100,s=x+y,t=a+b;
@@ -32,7 +35,7 @@
   function rank(){
     const n=value('rules'),tests=[s=>s[0]==='D',s=>s.indexOf('B')-s.indexOf('A')===2,s=>s.indexOf('C')<s.indexOf('E'),s=>s[4]!=='E'];
     const pool=ranks.filter(s=>tests.slice(0,n).every(test=>test(s)));
-    put('ruleName',['まだ条件を使いません。','① D は1位。','①〜② A は B より2つ上。','①〜③ C は E より先。','①〜④ E は最下位ではない。'][n]);
+    put('ruleName',['まだ条件を使いません。','① D は1位。残り4人はまだ自由に並べられます。','①〜② A は B より2つ上。','①〜③ C は E より先。','①〜④ E は最下位ではない。'][n]);
     put('rankResult','残り'+pool.length+'通り。'+(pool.length===1?'3位は'+pool[0][2]+'です。':'3位の候補は'+[...new Set(pool.map(s=>s[2]))].sort().join('、')+'。'));
     id('rankOptions').innerHTML=pool.slice(0,4).map(s=>'<ol class="rank">'+[...s].map((c,i)=>'<li class="'+(i===2?'on':'')+'">'+(i+1)+'位<b>'+c+'</b></li>').join('')+'</ol>').join('');
     lab.querySelectorAll('[data-step]').forEach(e=>{e.disabled=n+Number(e.dataset.step)<0||n+Number(e.dataset.step)>4;});
