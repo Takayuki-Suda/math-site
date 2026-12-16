@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平均値と中央値の違いと使い分け｜外れ値を動かして比べる｜すだ数学</title>
+<meta name="description" content="5人の待ち時間を例に、平均値・中央値の求め方、偶数個のときの計算、外れ値の影響を図で確認。典型的な待ち時間と合計時間で使い分けます。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/learn/mean-median/">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="平均値と中央値の違いと使い分け｜外れ値を動かして比べる"><meta property="og:description" content="5人の待ち時間を例に、平均値・中央値の求め方、偶数個のときの計算、外れ値の影響を図で確認。典型的な待ち時間と合計時間で使い分けます。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/learn/mean-median/"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
+<link rel="stylesheet" href="/math-site/learn/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"すだ数学","item":"https://takayuki-suda.github.io/math-site/"},{"@type":"ListItem","position":2,"name":"数学の学び直し","item":"https://takayuki-suda.github.io/math-site/learn/"},{"@type":"ListItem","position":3,"name":"平均値と中央値の違い","item":"https://takayuki-suda.github.io/math-site/learn/mean-median/"}]},{"@type":"Article","name":"平均値と中央値の違いと使い分け｜外れ値を動かして比べる","headline":"平均値と中央値の違い","url":"https://takayuki-suda.github.io/math-site/learn/mean-median/","description":"5人の待ち時間を例に、平均値・中央値の求め方、偶数個のときの計算、外れ値の影響を図で確認。典型的な待ち時間と合計時間で使い分けます。","inLanguage":"ja","author":{"@type":"Person","name":"須田貴之","url":"https://takayuki-suda.github.io/math-site/"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}]}</script>
+<script src="/math-site/learn/guide.js" defer></script><script src="/math-site/ga.js" defer></script></head>
+<body data-topic="mean-median"><header><nav aria-label="メイン"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/learn/">無料教材の目次 →</a></nav>
+<div class="crumb"><a href="/math-site/">すだ数学</a>　/　<a href="/math-site/learn/">数学の学び直し</a>　/　平均値と中央値の違い</div></header>
+<main><article><span class="kicker">統計の入り口　／　無料・登録不要</span><h1>平均値と中央値の違い</h1>
+<div class="intro"><p><strong>平均値は全員の合計を人数で割った値。中央値は小さい順に並べたときの真ん中の値</strong>です。ある窓口で5人が 2分、3分、4分、5分、36分 待ちました。平均は10分なのに、5人のうち4人は5分以内に呼ばれています。</p></div>
+<section class="lab"><span class="kicker">待ち時間の実験　／　架空の5人</span><h2>最後の人だけ、長く待ったら？</h2>
+<div class="bars"><div class="bar">1人目<i><span id="wait0" style="width:3.3333333333333335%"></span></i><b id="wait0Text">2分</b></div><div class="bar">2人目<i><span id="wait1" style="width:5%"></span></i><b id="wait1Text">3分</b></div><div class="bar">3人目<i><span id="wait2" style="width:6.666666666666667%"></span></i><b id="wait2Text">4分</b></div><div class="bar">4人目<i><span id="wait3" style="width:8.333333333333332%"></span></i><b id="wait3Text">5分</b></div><div class="bar">5人目<i><span id="wait4" style="width:60%"></span></i><b id="wait4Text">36分</b></div></div>
+<label for="wait">5人目の待ち時間　<output id="last">36分</output></label><input id="wait" type="range" min="5" max="60" value="36">
+<div><button data-set="wait" value="6">6分で比較</button><button data-set="wait" value="36">36分に戻す</button><button data-set="wait" value="60">60分なら？</button></div>
+<p id="mean" role="status">合計50分 ÷ 5人 ＝ 平均10分。中央値は4分。</p><small>横棒の右端は60分。5人目は5分以上なので、3番目の人は変わりません。</small></section>
+<section><h2>平均10分と中央値4分、どちらを伝える？</h2>
+<p>窓口を利用する人に「この5人で、真ん中の人はどれくらい待った？」と聞かれたら、<b>中央値の4分</b>です。一方、5人が待った時間を合計したいなら、<b>平均の10分 × 5人 ＝ 50分</b>。中央値を5倍しても合計にはなりません。</p>
+<p class="formula">待ち時間の報告例　「5人の中央値は4分。4人は5分以内で、1人は36分待ちました」</p>
+<p>外れた値が記録ミスか、何か特別な事情があったのかは、数字だけでは分かりません。理由が分かるまでは、長く待った人のことも報告に残します。</p></section>
+<section><h2>データが偶数個なら、中央の2つを平均する</h2>
+<p>4人の記録が 12分、2分、8分、3分 なら、まず <b>2、3、8、12</b> と並べ替えます。真ん中は3と8です。</p><p class="formula">中央値 ＝ (3 ＋ 8) ÷ 2 ＝ 5.5分</p>
+<p>実際に5.5分待った人がいなくてもかまいません。平均値は (2 ＋ 3 ＋ 8 ＋ 12) ÷ 4 ＝ 6.25分です。</p></section>
+<section class="quiz"><h2>自分で確かめる</h2><fieldset><legend>5人の待ち時間が 1、2、4、7、16 分。16分の人が26分になると、平均は？</legend><button type="button" data-tip="合計が10分増えるので、5人で割ると2分増えます。" data-good aria-pressed="false">2分増える</button><button type="button" data-tip="10分は合計の増加分。平均の増加分はその5分の1です。" aria-pressed="false">10分増える</button><button type="button" data-tip="真ん中の4分は変わりません。平均には全員の値が入ります。" aria-pressed="false">変わらない</button><div role="status" class="answer"></div></fieldset><fieldset><legend>1、2、4、7、16 のうち、1を20に置き換えたら中央値は？</legend><button type="button" data-tip="大きい値に変えると、並び順が変わることがあります。" aria-pressed="false">4</button><button type="button" data-tip="2、4、7、16、20 の3番目。中央値も順位が変われば動きます。" data-good aria-pressed="false">7</button><button type="button" data-tip="最大値ではなく並び替えた後の3番目を読みます。" aria-pressed="false">20</button><div role="status" class="answer"></div></fieldset></section>
+<section><h2>次に解いてみる</h2><div class="grid"><a href="/math-site/spi/average-speed/">平均の速さは足して2で割る？ →<small>時間の長さが違うときの平均。</small></a>
+<a href="/math-site/work-tools/guides/weekly-base.html">週報の完了率を読み直す →<small>平均を取る前に分母を確認。</small></a></div></section>
+<aside><span class="kicker">個別のご相談　／　有料</span><h2>統計の読み方で迷ったら</h2><p>ご自身の言葉で結果を説明できるよう、1テーマについて考え方を整理します。分析の代行は行いません。</p><a href="https://coconala.com/services/4530878">統計相談の対象と料金をココナラで確認 ↗</a></aside>
+<p class="hint">教材制作　須田貴之（元小学校教員・現役SE）　｜　公開 2026年12月16日</p></article></main>
+<footer><div><a href="/math-site/">会津若松の算数・数学教室</a><a href="/math-site/learn/">他の教材を探す</a></div><p>計算はこの画面で行います。アクセス解析で教材の利用状況を集計します。入力した数値や解答、正誤は送信しません。</p></footer></body></html>

@@ -26,7 +26,7 @@ table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font
 .paid-env{border-left:4px solid #137569;background:#eff7f3;color:#21443d;font-size:15px;line-height:1.7;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}.paid-env strong{color:#07594d}
 </style></head><body><main>
 <nav><a href="../">← 仕事の無料体験</a><b>すだ数学　／　須田 貴之</b></nav>
-<h1>価格表を貼って、<span>差額を見つける。</span></h1>
+<h1>Excel価格表の新旧比較<span>差額と重複を確認</span></h1>
 <p>Excelの「商品コード」と「単価」を、見出しを除いて2列ずつコピー。行の順番が変わっても、同じコード同士を比べます。</p>
 <section id="entry">
 <div class="bar"><h2>新旧の価格表</h2><div><button class="alt" id="swap">重複の見本へ</button> <button class="alt" id="clear">両方空にする</button></div></div>
@@ -67,6 +67,8 @@ table{border-collapse:collapse;table-layout:fixed;font-size:15px;width:100%;font
 <footer><b>判定に迷ったときは</b><p><a href="../guides/duplicate-key.html">同じ商品に2つの価格があったら？</a>　<a href="../guides/leading-zero.html">「0007」が「7」になったら？</a></p>
 <small>このページではサイトのアクセス解析を利用しています。比較欄の内容・計算結果を解析イベントには含めません。見本の切替やページの再読み込みで、入力内容は失われます。</small></footer>
 <noscript>比較にはJavaScriptを有効にしてください。</noscript>
+
+<div style="display:block;box-sizing:border-box;margin:24px auto;padding:18px 20px;max-width:880px;background:#fff9e9;color:#163640;border:1px solid #e5d8b2;border-radius:14px;text-align:left;font:16px/1.8 system-ui,sans-serif"><h2 style="font:bold 19px/1.6 system-ui,sans-serif;color:#163640;margin:0 0 6px">並び順の違う表を照合する前に</h2>行番号だけで結びつけると、1行の追加で以降がすべてずれることがあります。商品コードの先頭の0と同一コードの重複を先に見ます。<div style="display:flex;flex-wrap:wrap;gap:0 20px;margin-top:7px"><a style="display:inline-block;color:#005e58;text-decoration:underline;background:transparent;font:bold 16px/1.75 system-ui,sans-serif;padding:6px 0" href="/math-site/work-tools/guides/leading-zero.html">先頭の0を守る →</a><a style="display:inline-block;color:#005e58;text-decoration:underline;background:transparent;font:bold 16px/1.75 system-ui,sans-serif;padding:6px 0" href="/math-site/work-tools/guides/duplicate-key.html">重複キーを見つける →</a></div></div>
 </main><script>
 'use strict';
 function parsePrices(raw,label){
