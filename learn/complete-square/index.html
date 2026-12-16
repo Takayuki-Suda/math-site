@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平方完成のやり方｜なぜ半分にして引く？ 二次関数の頂点を図解｜すだ数学</title><meta name="description" content="高卒認定・数学Ⅰの二次関数。x²−4x＋1 を (x−2)²−3 に直す理由と、頂点の符号をグラフで確認。係数を変えて試せる例題と練習2問。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/learn/complete-square/"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/learn/complete-square/"><meta property="og:title" content="平方完成のやり方｜なぜ半分にして引く？ 二次関数の頂点を図解"><meta property="og:type" content="article"><meta property="og:description" content="高卒認定・数学Ⅰの二次関数。x²−4x＋1 を (x−2)²−3 に直す理由と、頂点の符号をグラフで確認。係数を変えて試せる例題と練習2問。"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
+<link rel="stylesheet" href="/math-site/learn/guide.css"><link rel="stylesheet" href="/math-site/learn/steps.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"すだ数学","item":"https://takayuki-suda.github.io/math-site/"},{"@type":"ListItem","position":2,"name":"数学の学び直し","item":"https://takayuki-suda.github.io/math-site/learn/"},{"@type":"ListItem","position":3,"name":"高卒認定・数学Ⅰ","item":"https://takayuki-suda.github.io/math-site/learn/complete-square/"}]},{"@type":"Article","headline":"平方完成の「−3」はどこから来たの？","name":"平方完成のやり方｜なぜ半分にして引く？ 二次関数の頂点を図解","url":"https://takayuki-suda.github.io/math-site/learn/complete-square/","description":"高卒認定・数学Ⅰの二次関数。x²−4x＋1 を (x−2)²−3 に直す理由と、頂点の符号をグラフで確認。係数を変えて試せる例題と練習2問。","inLanguage":"ja","author":{"@type":"Person","name":"須田貴之","url":"https://takayuki-suda.github.io/math-site/"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}]}</script>
+<script defer src="/math-site/ga.js"></script><script defer src="/math-site/learn/guide.js?v=20261216c"></script>
+<script defer src="/math-site/learn/mathsteps.js?v=1"></script>
+</head><body data-topic="complete-square" class="">
+<header><nav aria-label="メイン"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/learn/">数学の学び直しへ →</a></nav><div class="crumb"><a href="/math-site/">ホーム</a>　/　<a href="/math-site/learn/">数学の学び直し</a>　/　高卒認定・数学Ⅰ</div></header>
+<main><article><span class="kicker">高卒認定・数学Ⅰ　／　登録不要・無料</span><h1>平方完成の「−3」はどこから来たの？</h1>
+<div class="intro"><p>y ＝ x² − 4x ＋ 1 を見て、解説に突然 (x − 2)² − 3 と出てきたら、<strong>かっこを一度、展開してみます。</strong></p></div>
+<section><h2>真ん中の −4x を作りたい</h2><p>(x − 2)² は (x − 2)(x − 2)。掛け合わせると、−2x が2回出てきます。だから −4 の半分の −2 を使うのです。</p><p class="formula">(x − 2)² ＝ x² − 4x ＋ 4</p><p>ところが、欲しかった最後の数字は1です。4まで増えたので、3を引いて戻します。</p><p class="formula">x² − 4x ＋ 1<br>＝ (x − 2)² − 4 ＋ 1<br>＝ (x − 2)² − 3</p></section>
+<div class="bench"><h2>式を変えて、頂点を動かす</h2><div class="pane dark">
+<output id="eq">y ＝ x² − 4x ＋ 1</output>
+<svg class="chart" viewBox="0 0 360 270" role="img" aria-label="二次関数のグラフと頂点"><defs><pattern id="unitGrid" width="22" height="12" patternUnits="userSpaceOnUse" x="180" y="120"><path d="M22 0H0V12" stroke="#537283" fill="none" stroke-width="1"/></pattern><clipPath id="box"><rect x="26" y="12" width="308" height="240"/></clipPath></defs>
+<rect x="26" y="12" width="308" height="240" fill="url(#unitGrid)"/><path d="M26 120 H334 M180 12 V252" stroke="#abc8d0" stroke-width="1.5"/><g fill="#f1fffa" font-size="12"><text x="340" y="124">x</text><text x="187" y="14">y</text><text x="167" y="134">0</text><text x="65" y="137">−5</text><text x="287" y="137">5</text><text x="162" y="63">5</text><text x="154" y="184">−5</text></g>
+<g clip-path="url(#box)"><path id="squarePath" stroke="#89ecd2" stroke-width="3.4" fill="none"/><path id="vertexLine" stroke="#ffd180" stroke-width="1.6" stroke-dasharray="4 4"/><circle id="vertex" r="6" fill="#ffcc67" stroke="#103245" stroke-width="2"/></g></svg>
+<output id="answerSq" aria-live="polite"></output>
+<label for="coef">x の係数　<b id="bVal">−4</b></label><input type="range" min="-6" max="6" step="1" value="-4" id="coef">
+<label for="constant">定数項　<b id="cVal">1</b></label><input type="range" min="-1" max="5" value="1" id="constant"><small>横も縦も1マスが1。頂点は黄色の点です。奇数の係数では小数も現れます。</small></div>
+<div class="switchline"><button id="resetSq">最初の式に戻す</button><button id="positiveSq">係数が正の例を試す</button></div><p id="explainSq" class="tip"></p></div>
+<section><h2>頂点の x 座標が −2 ではない理由</h2><p>実数を2乗した値は0以上です。(x − 2)² がいちばん小さくなるのは、中身の x − 2 が0のとき。つまり x ＝ 2 で y ＝ −3。頂点は (2, −3) です。</p><p>係数が変わっても、x² の係数が1なら同じ考え方です。x² の係数が1以外のときは、先にその係数を x² と x の項からくくり出します。</p></section>
+<section class="quiz"><h2>手を動かして確認しよう</h2><fieldset><legend>x² ＋ 6x ＋ 5 を平方完成すると？</legend><button type="button" aria-pressed="false" data-tip="3² の9を引き、5を足すと−4です。" data-good>(x ＋ 3)² − 4</button><button type="button" aria-pressed="false" data-tip="展開すると真ん中が−6xになってしまいます。">(x − 3)² − 4</button><button type="button" aria-pressed="false" data-tip="展開したときに増えた9を引きます。">(x ＋ 3)² ＋ 5</button><div class="answer" role="status"></div></fieldset>
+<fieldset><legend>y ＝ (x ＋ 3)² − 4 の頂点は？</legend><button type="button" aria-pressed="false" data-tip="x＋3＝0 を解いてみましょう。">(3, −4)</button><button type="button" aria-pressed="false" data-tip="x＝−3で2乗の部分が0になります。" data-good>(−3, −4)</button><div class="answer" role="status"></div></fieldset></section>
+<div class="grid"><a href="/math-site/practice/math-i/">数学Ⅰのミニ模試16問 →<small>平方完成を使う問題に進む。</small></a>
+<a href="/math-site/learn/consult/#exam">高卒認定の学習相談 →<small>どの行で迷うのか、質問の例を作る。</small></a></div><p class="hint">独自に作成した例題です。</p>
+<p class="hint">教材制作　須田貴之（元小学校教員）　｜　公開 2026年12月16日</p></article></main>
+<footer><div><a href="/math-site/learn/">無料教材一覧</a><a href="/math-site/">会津若松の算数・数学教室</a></div><p>操作と計算はこの画面内で行います。アクセス解析では利用状況を集計します。解答、試験日、作った相談文を解析に送信しません。</p></footer>
+</body></html>

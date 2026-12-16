@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合同式の両辺を割れる条件｜6を法とする反例と消去律の証明｜すだ数学</title><meta name="description" content="2×1 と2×4は6で割るとどちらも余り2。法と掛ける数を変えて、合同式で約分できる条件を検証。最大公約数とベズーの等式による証明、練習問題付き。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/learn/cancellation/"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/learn/cancellation/"><meta property="og:title" content="合同式の両辺を割れる条件｜6を法とする反例と消去律の証明"><meta property="og:type" content="article"><meta property="og:description" content="2×1 と2×4は6で割るとどちらも余り2。法と掛ける数を変えて、合同式で約分できる条件を検証。最大公約数とベズーの等式による証明、練習問題付き。"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
+<link rel="stylesheet" href="/math-site/learn/guide.css"><link rel="stylesheet" href="/math-site/learn/steps.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"すだ数学","item":"https://takayuki-suda.github.io/math-site/"},{"@type":"ListItem","position":2,"name":"数学の学び直し","item":"https://takayuki-suda.github.io/math-site/learn/"},{"@type":"ListItem","position":3,"name":"大学数学・合同式","item":"https://takayuki-suda.github.io/math-site/learn/cancellation/"}]},{"@type":"Article","headline":"2倍すると同じ余り。元の数も同じ？","name":"合同式の両辺を割れる条件｜6を法とする反例と消去律の証明","url":"https://takayuki-suda.github.io/math-site/learn/cancellation/","description":"2×1 と2×4は6で割るとどちらも余り2。法と掛ける数を変えて、合同式で約分できる条件を検証。最大公約数とベズーの等式による証明、練習問題付き。","inLanguage":"ja","author":{"@type":"Person","name":"須田貴之","url":"https://takayuki-suda.github.io/math-site/"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}]}</script>
+<script defer src="/math-site/ga.js"></script><script defer src="/math-site/learn/guide.js?v=20261216c"></script>
+<script defer src="/math-site/learn/mathsteps.js?v=1"></script>
+</head><body data-topic="cancellation" class="">
+<header><nav aria-label="メイン"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/learn/">数学の学び直しへ →</a></nav><div class="crumb"><a href="/math-site/">ホーム</a>　/　<a href="/math-site/learn/">数学の学び直し</a>　/　大学数学・合同式</div></header>
+<main><article><span class="kicker">大学数学・合同式　／　登録不要・無料</span><h1>2倍すると同じ余り。元の数も同じ？</h1>
+<div class="intro"><p>2 × 1 ＝ 2、2 × 4 ＝ 8。6で割った余りはどちらも2です。ところが1と4の余りは違います。<strong>掛けた後で見分けがつかなくなる</strong>のは、どんなときでしょう。</p></div>
+<div class="bench"><h2>掛ける前と後で、余りを比べる</h2><div class="pane dark"><label for="modulus">法 n　<b id="nVal">6</b></label><input type="range" min="2" max="12" value="6" id="modulus">
+<label for="factor">掛ける数 a　<b id="aVal">2</b></label><input type="range" min="1" max="12" value="2" id="factor">
+<p class="muted" style="color:#c4ede6">上段が x、下段が ax を n で割った余り。黄色は同じ余りになる一組です。</p><div id="residues" class="tiles"></div><output id="collision" aria-live="polite"></output></div>
+<div class="switchline"><button id="twoMod">2倍・法6</button><button id="fiveMod">5倍・法6</button><button id="threeMod">3倍・法9</button></div>
+<p id="reduction" class="tip"></p></div>
+<section><h2>消してよい条件は、a と n が互いに素であること</h2><p>n ≥ 2 とします。すべての整数 x、y に対して次の推論が成り立つことと、最大公約数 gcd(a, n) が1であることは同値です。</p><p class="formula">ax ≡ ay (mod n)　⇒　x ≡ y (mod n)</p>
+<h3>互いに素なら、なぜ消せる？</h3><p>ベズーの等式で au ＋ nv ＝ 1 となる整数 u、v が取れます。両辺に x − y を掛けると、</p><p class="formula">x − y ＝ u・a(x − y) ＋ nv(x − y)</p><p>仮定から a(x − y) は n の倍数です。右辺の2項はどちらも n の倍数。だから x − y も n の倍数です。</p>
+<h3>最大公約数 d が1より大きいなら？</h3><p>x ＝ 0、y ＝ n/d と置きます。0 ＜ n/d ＜ n なので、この2数は n を法として合同ではありません。一方、ay ＝ (a/d)n は n の倍数。つまり ax と ay は合同です。消せない例が必ず見つかります。</p></section>
+<section><h2>では、2x ≡ 2y (mod 6) から何が言える？</h2><p>6 が 2(x − y) を割り切るので、3 が x − y を割り切ります。結論は x ≡ y (mod 3) です。一般に d ＝ gcd(a, n) とすれば、</p><p class="formula">ax ≡ ay (mod n)　⇔　x ≡ y (mod n/d)</p><p>n｜a(x − y) の両側を d で割ると、n/d｜(a/d)(x − y)。a/d と n/d は互いに素なので上の議論が使えます。n/d が1なら、すべての整数が1を法として合同です。</p></section>
+<section class="quiz"><h2>手を動かして確認しよう</h2><fieldset><legend>4x ≡ 4y (mod 10) と同値な条件は？</legend><button type="button" aria-pressed="false" data-tip="0と5に4を掛けると、どちらも10の倍数です。">x ≡ y (mod 10)</button><button type="button" aria-pressed="false" data-tip="最大公約数は2。法も10÷2＝5にします。" data-good>x ≡ y (mod 5)</button><div class="answer" role="status"></div></fieldset>
+<fieldset><legend>6を法として、5を掛けても元の余りを区別できる？</legend><button type="button" aria-pressed="false" data-tip="5×5＝25≡1なので、もう一度5倍すれば戻ります。" data-good>できる</button><button type="button" aria-pressed="false" data-tip="法が合成数でも、5と6は互いに素です。">できない</button><div class="answer" role="status"></div></fieldset></section>
+<div class="grid"><a href="/math-site/practice/proof/">線形写像の単射の証明へ →<small>異なる入力を区別できる条件を考える。</small></a>
+<a href="/math-site/learn/consult/#college">証明の一行を相談する →<small>大学数学の質問文と授業の準備を見る。</small></a></div>
+<p class="hint">教材制作　須田貴之（元小学校教員）　｜　公開 2026年12月16日</p></article></main>
+<footer><div><a href="/math-site/learn/">無料教材一覧</a><a href="/math-site/">会津若松の算数・数学教室</a></div><p>操作と計算はこの画面内で行います。アクセス解析では利用状況を集計します。解答、試験日、作った相談文を解析に送信しません。</p></footer>
+</body></html>

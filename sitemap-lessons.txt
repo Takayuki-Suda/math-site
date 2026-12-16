@@ -89,3 +89,8 @@ https://takayuki-suda.github.io/math-site/learn/counting/
 https://takayuki-suda.github.io/math-site/learn/data-reading/
 https://takayuki-suda.github.io/math-site/learn/meeting-speed/
 https://takayuki-suda.github.io/math-site/learn/divide-fractions/
+https://takayuki-suda.github.io/math-site/learn/consult/
+https://takayuki-suda.github.io/math-site/spi/plan/
+https://takayuki-suda.github.io/math-site/learn/parent-talk/
+https://takayuki-suda.github.io/math-site/learn/complete-square/
+https://takayuki-suda.github.io/math-site/learn/cancellation/
