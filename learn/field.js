@@ -3,6 +3,15 @@
   const el=id=>document.getElementById(id), set=(id,t)=>{el(id).textContent=t};
   const kind=document.body.dataset.topic, buttons=[...document.querySelectorAll('[data-mode]')];
   let mode=0;
+  function fraction(a,b){
+    let x=a,y=b;
+    while(y){const r=x%y;x=y;y=r}
+    return b===x?String(a/x):(a/x)+'/'+(b/x);
+  }
+  function litres(n){
+    const raw=n+'/8',short=fraction(n,8);
+    return raw+' L'+(raw!==short?'（＝'+short+' L）':'');
+  }
   function render(){
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
     if(kind==='data-reading'){
@@ -24,7 +33,9 @@
       [...el('cups').children].forEach((c,i)=>{
         c.className=(i<n?(Math.floor(i/size)%2?'alt':'filled'):'')+((i+1)%size===0?' edge':'');
       });
-      set('amount',n+'/8 L');set('out',n+'/8 ÷ 1/'+(8/size)+' ＝ '+n/size+'杯分。満杯は'+full+'杯'+(rem?'、余りは'+rem+'/8 L。':'、余りはありません。'));
+      const value=n/size,frac=fraction(n,size);
+      const written=Number.isInteger(value)?value+'杯分':frac+'杯分（'+value+'杯分）';
+      set('amount',litres(n));set('out',fraction(n,8)+' ÷ 1/'+(8/size)+' ＝ '+written+'。満杯は'+full+'杯'+(rem?'、余りは'+litres(rem)+'。':'、余りはありません。'));
       set('cupSize','1杯は'+size+'マス。白い縦線で1杯ずつ区切っています。');
     }
   }
