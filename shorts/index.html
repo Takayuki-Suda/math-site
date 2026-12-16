@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ショートの続き｜割引・確率・平方完成の練習3問｜すだ数学</title>
+<meta name="description" content="動画と数字を変えた3問。割引の基準、玉を戻さない確率、二次関数の頂点を選択式で復習。選んだ答えに合わせて途中式とヒントが出ます。登録不要・無料。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/shorts/">
+<script defer src="../ga.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102c3e;background:#f3f6f5;font:16px/1.75 system-ui,sans-serif}main,header>div{max-width:660px;margin:auto;padding:20px 16px}header{background:#0d2031;color:#fff9ec}header a{color:#62f3c8;text-decoration:none;font-weight:800}h1{font-size:clamp(24px,6vw,34px);margin:6px 0}p{margin:.6em 0}nav,.answers{display:flex;gap:7px}nav a,button{flex:1;text-align:center;font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 2px}nav a{background:#ffce60;color:#102c3e}nav a:nth-child(2){background:#62f3c8}nav a:last-child{background:#a7c8ff}section{background:white;box-shadow:0 4px 18px #17384f0c;border-radius:18px;padding:20px;margin:0 0 18px;scroll-margin-top:10px}section:target{outline:3px solid #138577}h2{font-size:20px;margin:0 0 8px;line-height:1.55}b{color:#087366;font-variant-numeric:tabular-nums}button{cursor:pointer;color:#103544;border:2px solid #ccdcd9;background:white}button:hover,button:focus-visible{border-color:#087366}button[aria-pressed=true]{color:white;background:#0d3644;border-color:#0d3644}a{color:#075e80;text-underline-offset:4px}output{display:block}output:not(:empty){padding:12px;background:#fff2d6;border-radius:12px;margin:14px 0}output.ok{background:#dff8ec}section a{display:inline-block;padding:10px 0 0;font-weight:700}summary{cursor:pointer;padding-top:12px}footer{padding:4px 2px 28px}footer a{display:inline-block;padding:6px 0}#score{font-weight:700;margin:0 0 14px;color:#096c5b}@media(max-width:370px){section{padding:14px}button{font-size:14px}}
+</style></head><body>
+<header><div><a href="../">すだ数学　/　須田貴之</a><h1>ショートの続き、練習３問</h1>
+<p>数字を変えて、もう一度。見たテーマを選んでください。無料・登録不要です。</p>
+<nav aria-label="問題を選ぶ"><a href="#sale">連続割引</a><a href="#balls">赤玉の確率</a><a href="#graph">平方完成</a></nav></div></header>
+<main><div id="score" aria-live="polite">正解した問題　0 / 3</div>
+<section id="sale"><h2><b>01</b>　２回目は何円から引く？</h2>
+<p>2,000円の服を２割引にし、そこからさらに１割引にしました。いくらで買えますか？</p>
+<div class="answers"><button>1,400円</button><button>1,440円</button><button>1,600円</button></div><output></output>
+<details><summary>途中式を見る</summary><p>１回目は2,000 × 0.8 ＝ 1,600円。次に引くのは1,600円の１割、つまり160円です。1,600 − 160 ＝ 1,440円。値引きは計560円で、最初の値段の28％です。</p></details><a href="../spi/profit/">原価・定価・売価を図で比べる →</a></section>
+<section id="balls"><h2><b>02</b>　戻さないと、赤は何個残る？</h2>
+<p>赤４個、青１個の袋から、無作為に１個ずつ２回引きます。玉を戻さないとき、２回とも赤になる確率は？</p>
+<div class="answers"><button>48％</button><button>64％</button><button>60％</button></div><output></output>
+<details><summary>途中式を見る</summary><p>最初の赤は５個中４個。赤を１個取ると、残りは赤３個と青１個です。２回とも赤になる確率は (4/5) × (3/4) ＝ 3/5 ＝ 60％。もし戻すなら (4/5)² ＝ 64％です。</p></details><a href="../spi/probability/">玉を戻す場合と図で比べる →</a></section>
+<section id="graph"><h2><b>03</b>　頂点は左？ 右？</h2>
+<p>二次関数 y ＝ x² ＋ 6x ＋ 5 のグラフの頂点はどこですか？</p>
+<div class="answers"><button>(−3, −4)</button><button>(3, −4)</button><button>(−3, 5)</button></div><output></output>
+<details><summary>途中式を見る</summary><p>(x ＋ 3)² を展開すると x² ＋ 6x ＋ 9。４だけ多いので y ＝ (x ＋ 3)² − 4 です。２乗が０になるのは x ＝ −3 のとき。このとき y ＝ −4 が最小です。</p></details><a href="../learn/complete-square/">係数を変えて頂点を動かす →</a></section>
+<footer><h2>もう少し練習したい方へ</h2>
+<a href="../spi/">SPI非言語の無料問題へ</a><br>
+<a href="../#online">オンライン個別指導・文章添削を選ぶ</a><br>
+<a href="https://coconala.com/services/4530863">SPIの１問を手書きで解説してもらう（有料）</a><br>
+<a href="https://www.youtube.com/@sudamathaizu/shorts">すだ数学のショートに戻る</a></footer></main>
+<script>
+const results=new Set();
+const feedback=[
+['２回とも2,000円から引いていませんか？ ２回目の基準は1,600円です。','正解！ ２回目は160円引き。1,600円から引けば1,440円です。','そこまで合っています。最後にその金額の１割を引いてみましょう。'],
+['赤を１個取ると、袋の中の合計も１個減ります。','これは玉を戻したときの答えです。残る４個を数えてみましょう。','正解！ ２回目は残り４個のうち赤が３個。4/5 × 3/4 ＝ 60％です。'],
+['正解！ x ＋ 3 ＝ 0 のとき、２乗が消えて −4 が残ります。','かっこは x ＋ 3 です。これを０にするのはどちらの符号でしょう？','x は正解です。y の値は元の式に −3 を代入して確認してみましょう。']];
+document.querySelectorAll('section').forEach((s,i)=>{
+const bs=s.querySelectorAll('button'),o=s.querySelector('output');
+bs.forEach((b,j)=>b.onclick=()=>{
+const ok=j===[1,2,0][i];bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+o.classList.toggle('ok',ok);o.textContent=feedback[i][j];
+if(ok)results.add(i);
+document.getElementById('score').textContent=results.size===3?'３問とも正解！　次は図の数字を変えてみよう。':'正解した問題　'+results.size+' / 3';
+if(typeof window.gtag==='function')window.gtag('event','shorts_quiz_answer',{topic:s.id,correct:ok?1:0});
+});});
+</script></body></html>
