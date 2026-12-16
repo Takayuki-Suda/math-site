@@ -53,6 +53,20 @@
       return;
     }
     var item;
+    // Only stable public product identifiers. No query strings, form data or quiz answers.
+    var placement=a.closest('.suda-picker')?'chooser':a.closest('.suda-route')?'lesson':a.closest('#sa-cta')?'tutor':'inline';
+    function trackOffer(name,product){
+      window.gtag('event',name,{product_id:product,placement:placement,page_path:location.pathname});
+    }
+    if(a.hostname==='www.udemy.com' && (item=a.pathname.match(/^\/course\/([a-z0-9-]+)\/?$/))){
+      trackOffer('suda_udemy_click',item[1]);return;
+    }
+    if(a.hostname==='www.amazon.co.jp' && (item=a.pathname.match(/^\/dp\/([A-Z0-9]{10})\/?$/))){
+      trackOffer('suda_kindle_click',item[1]);return;
+    }
+    if(a.hostname==='www.street-academy.com' && (item=a.pathname.match(/^\/(myclass|steachers)\/(\d+)\/?$/))){
+      if(!a.closest('#sa-cta'))trackOffer('storeaca_click',item[1]+'_'+item[2]);return;
+    }
     if(a.hostname==='coconala.com' && (item=a.pathname.match(/^\/(?:services|contents_market\/pictures)\/([a-zA-Z0-9_-]+)\/?$/))){
       window.gtag('event',item[1]==='4588401'?'math_feedback_click':'suda_coconala_click',{product_id:item[1]});
     }else if(a.hostname==='sudamathaizu.booth.pm' && (item=a.pathname.match(/^\/(?:ja\/)?items\/(\d+)\/?$/))){

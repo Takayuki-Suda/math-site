@@ -70,6 +70,7 @@
       else [get('up').value,get('down').value]=b.dataset.pair.split(',');
       render();event('learn_experiment');
     }
+    if (b.closest('.lab')) event('learn_experiment');
     if (!b.dataset.tip) return;
     const f=b.closest('fieldset'), ok=b.hasAttribute('data-good');
     f.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));

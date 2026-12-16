@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI濃度算の解き方｜食塩水を混ぜる・水を足す・蒸発させる｜すだ数学</title>
+<meta name="description" content="8％の食塩水200gと2％の食塩水100gを混ぜたら何％？ 食塩の重さを表で整理し、水を加える場合や蒸発させる場合も図で計算できます。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/learn/salt/">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="SPI濃度算の解き方｜食塩水を混ぜる・水を足す・蒸発させる"><meta property="og:description" content="8％の食塩水200gと2％の食塩水100gを混ぜたら何％？ 食塩の重さを表で整理し、水を加える場合や蒸発させる場合も図で計算できます。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/learn/salt/"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
+<link rel="stylesheet" href="/math-site/learn/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"すだ数学","item":"https://takayuki-suda.github.io/math-site/"},{"@type":"ListItem","position":2,"name":"数学の学び直し","item":"https://takayuki-suda.github.io/math-site/learn/"},{"@type":"ListItem","position":3,"name":"食塩水を混ぜたとき、濃度はなぜ平均にならない？","item":"https://takayuki-suda.github.io/math-site/learn/salt/"}]},{"@type":"Article","name":"SPI濃度算の解き方｜食塩水を混ぜる・水を足す・蒸発させる","headline":"食塩水を混ぜたとき、濃度はなぜ平均にならない？","url":"https://takayuki-suda.github.io/math-site/learn/salt/","description":"8％の食塩水200gと2％の食塩水100gを混ぜたら何％？ 食塩の重さを表で整理し、水を加える場合や蒸発させる場合も図で計算できます。","inLanguage":"ja","author":{"@type":"Person","name":"須田貴之","url":"https://takayuki-suda.github.io/math-site/"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}]}</script>
+<script src="/math-site/learn/guide.js" defer></script><script src="/math-site/ga.js" defer></script><link rel="stylesheet" href="/math-site/learn/studio.css"><script defer src="/math-site/learn/studio.js"></script></head>
+<body data-topic="salt"><header><nav aria-label="メイン"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/learn/">無料教材の目次 →</a></nav>
+<div class="crumb"><a href="/math-site/">すだ数学</a>　/　<a href="/math-site/learn/">数学の学び直し</a>　/　食塩水を混ぜたとき、濃度はなぜ平均にならない？</div></header>
+<main><article><span class="kicker">SPI非言語・濃度算　／　無料・登録不要</span><h1>食塩水を混ぜたとき、濃度はなぜ平均にならない？</h1>
+<div class="intro"><p>8％の食塩水200gと2％の食塩水100gを混ぜると<strong>6％</strong>です。まず食塩だけを数えると16gと2g。合計18gを食塩水全体の300gで割ります。</p></div>
+<section class="lab"><span class="kicker">食塩水の重さを変えてみよう</span><h2>2つの濃度を足して2で割れるのはいつ？</h2><label for="waterA">8％の食塩水（g）　<output id="waterAV">200</output></label><input id="waterA" type="range" min="50" max="300" value="200" step="50"><label for="waterB">2％の食塩水（g）　<output id="waterBV">100</output></label><input id="waterB" type="range" min="50" max="300" value="100" step="50">
+<div class="mixer" aria-hidden="true"><div>8％<i><span id="jar0"></span></i><b id="mass0"></b></div><div>2％<i><span id="jar1"></span></i><b id="mass1"></b></div><div>混ぜた後<i><span id="jar2"></span></i><b id="mass2"></b></div></div>
+<p id="saltResult" role="status">食塩 16g ＋ 2g ＝ 18g。18 ÷ 300 × 100 ＝ 6％</p>
+<button data-mix="100,100">同じ重さにする</button><button data-mix="100,200">重さを逆にする</button><button data-mix="200,100">元の例に戻す</button>
+<p class="hint">棒の高さは食塩水の重さです。上端は600g。割り切れない濃度は小数第2位まで表示します。</p></section>
+<section><h2>迷ったら「全体・濃度・食塩」の3列にする</h2><table><thead><tr><th>食塩水全体</th><th>濃度</th><th>食塩だけ</th></tr></thead><tbody><tr><td>200g</td><td>8％</td><td>200 × 0.08 ＝ 16g</td></tr><tr><td>100g</td><td>2％</td><td>100 × 0.02 ＝ 2g</td></tr><tr><td>300g</td><td>6％</td><td>16 ＋ 2 ＝ 18g</td></tr></tbody></table>
+<p>200gは100gの2つ分です。100gずつの3杯に分ければ、含む食塩は8g、8g、2g。平均すると1杯に6gです。8と2を1回ずつ数える計算では、濃い方の1杯を忘れています。</p></section>
+<section><h2>水を足す・蒸発させる問題はどう考える？</h2>
+<p>次の例はそれぞれ、6％の食塩水300gから始めます。食塩は18gです。水だけが出入りする間、食塩の量は変わりません。</p>
+<p><b>水を150g足す</b>と、全体が450gになります。18 ÷ 450 × 100 ＝ 4％。</p>
+<p><b>元の食塩水から水を100g蒸発させる</b>と、全体は200g。食塩がすべて溶けていれば、18 ÷ 200 × 100 ＝ 9％です。</p>
+<details><summary>「よく混ぜた食塩水を100g取り出す」ときは？</summary><p>取り出す100gの中にも食塩が6g含まれます。残りの200gに食塩は12gです。水だけを取り除く場合と違い、濃度は6％のままです。</p></details></section>
+<section class="quiz"><h2>自分で確かめる</h2><fieldset><legend>10％の食塩水100gに水を100g足すと？</legend><button type="button" data-tip="食塩10gは変わらず、全体が200gになります。" data-good aria-pressed="false">5％</button><button type="button" data-tip="食塩の量が同じでも、分母は2倍になります。" aria-pressed="false">10％</button><div class="answer" role="status"></div></fieldset>
+<fieldset><legend>8％の食塩水250gを5％にするには、水を何g足す？</legend><button type="button" data-tip="400gは完成後の重さです。最初から250gあります。" aria-pressed="false">400g</button><button type="button" data-tip="食塩は20g。20 ÷ 0.05 ＝ 400gだから、足す水は150gです。" data-good aria-pressed="false">150g</button><button type="button" data-tip="足す水の割合を、濃度の差だけからは決められません。" aria-pressed="false">75g</button><div class="answer" role="status"></div></fieldset></section>
+<div class="suda-route" data-route="book"><span>電子書籍　／　有料</span><strong>割合の「もとにする量」を復習したい方へ</strong><p>食塩水全体の重さ、商品の原価や定価。どの量を1と見るかを、須田貴之の『数学が苦手な文系のための 割合・比・損益算』で学び直せます。</p><a class="route-action" data-destination="book" href="https://www.amazon.co.jp/dp/B0H6LXWYVF">Kindle版の内容と価格を見る ↗</a></div><section><h2>次に解いてみる</h2><div class="grid"><a href="/math-site/learn/percent/">増減と割合の逆算 →<small>基準の金額が変わるとき。</small></a>
+<a href="/math-site/spi/profit/">SPIの損益算 →<small>原価と定価を見分ける。</small></a>
+<a href="/math-site/spi/">SPIの無料問題一覧 →<small>分野別に練習する。</small></a>
+<a href="/math-site/learn/mean-median/">平均値と中央値 →<small>数が偏るとどうなる？</small></a></div></section>
+<p class="hint">教材制作　須田貴之（元小学校教員・現役SE）　｜　公開 2026年12月16日</p></article></main>
+<footer><div><a href="/math-site/">会津若松の算数・数学教室</a><a href="/math-site/learn/">他の教材を探す</a></div><p>計算はこの画面で行います。アクセス解析で教材の利用状況を集計します。入力した数値や解答、正誤は送信しません。</p></footer></body></html>

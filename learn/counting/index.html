@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPIの場合の数｜順列と組み合わせの違いと見分け方｜すだ数学</title>
+<meta name="description" content="A・Bを入れ替えて別の結果になる？ 3〜6人から2人を選ぶ全候補を並べ、順列と組み合わせ、2で割る理由を図解します。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/learn/counting/">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="SPIの場合の数｜順列と組み合わせの違いと見分け方"><meta property="og:description" content="A・Bを入れ替えて別の結果になる？ 3〜6人から2人を選ぶ全候補を並べ、順列と組み合わせ、2で割る理由を図解します。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/learn/counting/"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
+<link rel="stylesheet" href="/math-site/learn/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"すだ数学","item":"https://takayuki-suda.github.io/math-site/"},{"@type":"ListItem","position":2,"name":"数学の学び直し","item":"https://takayuki-suda.github.io/math-site/learn/"},{"@type":"ListItem","position":3,"name":"順列と組み合わせ、どちらを使う？","item":"https://takayuki-suda.github.io/math-site/learn/counting/"}]},{"@type":"Article","name":"SPIの場合の数｜順列と組み合わせの違いと見分け方","headline":"順列と組み合わせ、どちらを使う？","url":"https://takayuki-suda.github.io/math-site/learn/counting/","description":"A・Bを入れ替えて別の結果になる？ 3〜6人から2人を選ぶ全候補を並べ、順列と組み合わせ、2で割る理由を図解します。","inLanguage":"ja","author":{"@type":"Person","name":"須田貴之","url":"https://takayuki-suda.github.io/math-site/"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}]}</script>
+<script src="/math-site/learn/guide.js" defer></script><script src="/math-site/ga.js" defer></script><link rel="stylesheet" href="/math-site/learn/studio.css"><script defer src="/math-site/learn/studio.js"></script></head>
+<body data-topic="counting"><header><nav aria-label="メイン"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/learn/">無料教材の目次 →</a></nav>
+<div class="crumb"><a href="/math-site/">すだ数学</a>　/　<a href="/math-site/learn/">数学の学び直し</a>　/　順列と組み合わせ、どちらを使う？</div></header>
+<main><article><span class="kicker">SPI非言語・場合の数　／　無料・登録不要</span><h1>順列と組み合わせ、どちらを使う？</h1>
+<div class="intro"><p><strong>AとBを入れ替えたときに、結果が変わるか</strong>を考えます。班長A・副班長Bと、班長B・副班長Aは別の結果。役割の区別がない掃除当番の2人なら、どちらも同じペアです。</p></div>
+<section class="lab"><span class="kicker">候補を全部書き出す</span><h2>同じメンバーで、役割だけ変えてみる</h2><label for="groupSize">候補になる人数　<output id="groupSizeV">4</output></label><input id="groupSize" type="range" min="3" max="6" value="4" step="1">
+<div class="tabs"><button data-choice="ordered" aria-pressed="true">班長・副班長</button><button data-choice="pair" aria-pressed="false">当番2人</button></div><div class="pool" id="pairs"></div><p id="pairCount" role="status">4 × 3 ＝ 12通り</p><small>同じ人は2回選びません。班長・副班長では、左の文字が班長です。</small></section>
+<section><h2>4人から2人を選ぶとき、なぜ2で割るの？</h2>
+<p>最初に1人選ぶ方法は4通り。その人を除くと次は3通り。順番を区別して数えた <b>順列は 4 × 3 ＝ 12通り</b>です。</p>
+<p>この12通りには、ABとBA、ACとCAのように同じ2人が逆向きで現れます。どのペアも必ず2回ずつ数えているので、当番の組は半分です。</p><p class="formula">組み合わせ　12 ÷ 2 ＝ 6通り<br>AB、AC、AD、BC、BD、CD</p>
+<details><summary>3人を選ぶときは3で割る？</summary><p>ABC、ACB、BAC、BCA、CAB、CBA。3人には 3 × 2 × 1 ＝ 6通りの並びがあるので、6で割ります。5人から3人なら 5 × 4 × 3 ÷ 6 ＝ 10通りです。</p></details></section>
+<section><h2>「選ぶ」という言葉だけで決めない</h2><p>「代表と補欠を1人ずつ選ぶ」なら、誰が代表になるかで結果が変わるので順列です。「代表2人を選ぶ」なら役割は同じなので組み合わせを使います。</p></section>
+<section class="quiz"><h2>自分で確かめる</h2><fieldset><legend>5人からリレーの第1走者と第2走者を決めると？</legend><button type="button" data-tip="走る順番に意味があるので、逆順も数えます。" aria-pressed="false">10通り</button><button type="button" data-tip="1人目5通り、2人目4通り。5 × 4 ＝ 20通りです。" data-good aria-pressed="false">20通り</button><div class="answer" role="status"></div></fieldset>
+<fieldset><legend>6人全員が、相手ごとに1回ずつ握手。全部で何回？</legend><button type="button" data-tip="AとBの握手をBの側からも数えています。" aria-pressed="false">30回</button><button type="button" data-tip="6 × 5 ÷ 2 ＝ 15。握手する相手の組だけで決まります。" data-good aria-pressed="false">15回</button><button type="button" data-tip="自分との握手は数えません。相手は1人につき5人です。" aria-pressed="false">36回</button><div class="answer" role="status"></div></fieldset></section>
+<div class="suda-route" data-route="spiBook"><span>電子書籍　／　有料</span><strong>推論や場合の数をまとめて練習</strong><p>速さ、文章題、推論、場合の数を1冊で復習したい方に。須田貴之の『数学が苦手な文系のための SPI非言語』です。</p><a class="route-action" data-destination="spiBook" href="https://www.amazon.co.jp/dp/B0H8KBF8DZ">Kindle版の内容と価格を見る ↗</a></div><section><h2>次に解いてみる</h2><div class="grid"><a href="/math-site/learn/ranking/">5人の順位推論 →<small>列を作って候補を減らす。</small></a>
+<a href="/math-site/spi/probability/">赤玉を2回引く確率 →<small>分母が変わる場面を見分ける。</small></a></div></section>
+<p class="hint">教材制作　須田貴之（元小学校教員・現役SE）　｜　公開 2026年12月16日</p></article></main>
+<footer><div><a href="/math-site/">会津若松の算数・数学教室</a><a href="/math-site/learn/">他の教材を探す</a></div><p>計算はこの画面で行います。アクセス解析で教材の利用状況を集計します。入力した数値や解答、正誤は送信しません。</p></footer></body></html>

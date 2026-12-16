@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPI推論・順位問題の解き方｜5人の並びを条件ごとに絞る｜すだ数学</title>
+<meta name="description" content="AはBより2つ上。間には何人？ 5人の順位推論を、候補表と絞り込み練習で解説。「必ず正しい」と「あり得る」を見分けます。"><link rel="canonical" href="https://takayuki-suda.github.io/math-site/learn/ranking/">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="SPI推論・順位問題の解き方｜5人の並びを条件ごとに絞る"><meta property="og:description" content="AはBより2つ上。間には何人？ 5人の順位推論を、候補表と絞り込み練習で解説。「必ず正しい」と「あり得る」を見分けます。"><meta property="og:url" content="https://takayuki-suda.github.io/math-site/learn/ranking/"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
+<link rel="stylesheet" href="/math-site/learn/guide.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"すだ数学","item":"https://takayuki-suda.github.io/math-site/"},{"@type":"ListItem","position":2,"name":"数学の学び直し","item":"https://takayuki-suda.github.io/math-site/learn/"},{"@type":"ListItem","position":3,"name":"SPIの順位推論は、どの条件から書く？","item":"https://takayuki-suda.github.io/math-site/learn/ranking/"}]},{"@type":"Article","name":"SPI推論・順位問題の解き方｜5人の並びを条件ごとに絞る","headline":"SPIの順位推論は、どの条件から書く？","url":"https://takayuki-suda.github.io/math-site/learn/ranking/","description":"AはBより2つ上。間には何人？ 5人の順位推論を、候補表と絞り込み練習で解説。「必ず正しい」と「あり得る」を見分けます。","inLanguage":"ja","author":{"@type":"Person","name":"須田貴之","url":"https://takayuki-suda.github.io/math-site/"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}]}</script>
+<script src="/math-site/learn/guide.js" defer></script><script src="/math-site/ga.js" defer></script><link rel="stylesheet" href="/math-site/learn/studio.css"><script defer src="/math-site/learn/studio.js"></script></head>
+<body data-topic="ranking"><header><nav aria-label="メイン"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/learn/">無料教材の目次 →</a></nav>
+<div class="crumb"><a href="/math-site/">すだ数学</a>　/　<a href="/math-site/learn/">数学の学び直し</a>　/　SPIの順位推論は、どの条件から書く？</div></header>
+<main><article><span class="kicker">SPI非言語・推論　／　無料・登録不要</span><h1>SPIの順位推論は、どの条件から書く？</h1>
+<div class="intro"><p>まず、順位が決まっている人を書きます。次に「2つ上」のように間隔が決まる条件を使います。<strong>候補を1つ見つけたら、他の並びも残っていないか</strong>確かめましょう。</p></div>
+<section><h2>例題　5人のうち、3位は誰？</h2><p>A〜Eの5人が走り、同着はありません。</p>
+<ol><li>D は1位。</li><li>A は B よりちょうど2つ上の順位。</li><li>C は E より先にゴール。</li><li>E は最下位ではない。</li></ol>
+<p>「2つ上」は順位の差が2という意味です。間に入る人は1人。Dが1位なので、AとBの位置は <b>2位と4位</b>、または <b>3位と5位</b>です。</p></section>
+<section class="lab"><span class="kicker">全120通りから絞る</span><h2>条件を1つずつ使ってみる</h2>
+<label for="rules">使う条件の数　<output id="rulesV">2</output></label><input id="rules" type="range" min="0" max="4" value="2" step="1">
+<p id="ruleName"></p><div id="rankResult" role="status"></div><div id="rankOptions"></div>
+<div class="tabs"><button data-step="-1">1つ戻す</button><button data-step="1">次の条件を使う</button></div><p class="hint">左から1位、2位、3位、4位、5位。色のついた中央が3位です。候補が多いときは最初の4通りを表示します。</p></section>
+<section><h2>紙には2行だけ書けば十分です</h2><p>条件3まで使うと、空いている2マスのうち前にC、後ろにEが入ります。</p>
+<table><thead><tr><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>5位</th></tr></thead><tbody><tr><td>D</td><td>A</td><td>C</td><td>B</td><td>E</td></tr><tr><td>D</td><td>C</td><td>A</td><td>E</td><td>B</td></tr></tbody></table>
+<p>1行目はEが最下位なので、条件4で消えます。残るのは2行目だけ。したがって<strong>3位はA</strong>です。</p>
+<p class="formula">「あり得る」なら1行でもよい。<br>「必ず正しい」なら残った全行で確認。</p></section>
+<section class="quiz"><h2>自分で確かめる</h2><fieldset><legend>条件1〜3だけなら、必ず正しいのは？</legend><button type="button" data-tip="1行目ではAは2位。3位はあり得ますが、必ずとはいえません。" aria-pressed="false">Aは3位</button><button type="button" data-tip="1行目は3位と4位、2行目は2位と5位。どちらもCが先です。" data-good aria-pressed="false">CはBより先</button><div class="answer" role="status"></div></fieldset>
+<fieldset><legend>条件4を「Bは最下位ではない」に置き換えると、3位は？</legend><button type="button" data-tip="Bが5位の2行目が消え、1行目が残ります。" data-good aria-pressed="false">C</button><button type="button" data-tip="2行目はBが最下位なので、今回の条件に合いません。" aria-pressed="false">A</button><div class="answer" role="status"></div></fieldset></section>
+<div class="suda-route" data-route="spi"><span>オンライン個別指導　／　有料</span><strong>自分の解き方で、どの条件を見落とした？</strong><p>SPIの問題を一人で解くと手が止まる方へ。ストアカの個別指導で、書いた表や途中式を手がかりに、次に何を確かめるかを一緒に整理します。</p><a class="route-action" data-destination="spi" href="https://www.street-academy.com/myclass/223345?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=d7771ff4891c9a851200ec3024e4326e">SPI個別指導の日程・料金を見る ↗</a></div><section><h2>次に解いてみる</h2><div class="grid"><a href="/math-site/learn/counting/">順列と組み合わせ →<small>候補の数え方を確認する。</small></a>
+<a href="/math-site/spi/sets/">集合算の重なり →<small>条件を図で整理する。</small></a>
+<a href="/math-site/spi/retry/">非言語10問を解く →<small>5分野を2問ずつ復習する。</small></a>
+<a href="/math-site/spi/">SPIの無料問題一覧 →<small>他の分野に進む。</small></a></div></section>
+<p class="hint">教材制作　須田貴之（元小学校教員・現役SE）　｜　公開 2026年12月16日</p></article></main>
+<footer><div><a href="/math-site/">会津若松の算数・数学教室</a><a href="/math-site/learn/">他の教材を探す</a></div><p>計算はこの画面で行います。アクセス解析で教材の利用状況を集計します。入力した数値や解答、正誤は送信しません。</p></footer></body></html>

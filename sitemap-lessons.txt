@@ -81,3 +81,8 @@ https://takayuki-suda.github.io/math-site/learn/mean-median/
 https://takayuki-suda.github.io/math-site/learn/percent/
 https://takayuki-suda.github.io/math-site/learn/odd-proof/
 https://takayuki-suda.github.io/math-site/learn/minutes/
+https://takayuki-suda.github.io/math-site/learn/make-ten/
+https://takayuki-suda.github.io/math-site/learn/division/
+https://takayuki-suda.github.io/math-site/learn/salt/
+https://takayuki-suda.github.io/math-site/learn/ranking/
+https://takayuki-suda.github.io/math-site/learn/counting/
