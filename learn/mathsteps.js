@@ -7,7 +7,7 @@ function square(){
  put('eq','y ＝ x²'+signed(b,'x')+signed(c));
  put('bVal',num(b));put('cVal',num(c));
  put('answerSq','y ＝ '+(h?'(x'+signed(-h)+')²':'x²')+signed(k)+'　頂点 ('+num(h)+', '+num(k)+')');
- put('explainSq','x の係数 '+num(b)+' の半分は '+num(-h)+'。その2乗は '+h*h+'。定数項は '+num(c)+' − '+h*h+' ＝ '+num(k)+' になります。');
+ put('explainSq','x の係数 '+num(b)+' の半分は '+num(-h)+'。その2乗は '+h*h+'。平方完成後、2乗の外に残る数は '+num(c)+' − '+h*h+' ＝ '+num(k)+' になります。');
  const a=X(h),d=Y(k);
  $('squarePath').setAttribute('d','M'+X(-7)+' '+Y(49-7*b+c)+' Q180 '+Y(c-49)+' '+X(7)+' '+Y(49+7*b+c));
  $('vertex').setAttribute('cx',a);$('vertex').setAttribute('cy',d);
