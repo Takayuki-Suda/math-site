@@ -16,7 +16,10 @@
   // 講座の前に、選ぶだけの10問で試せるもの
   var TRY={
     test:['/math-site/play/coupon-boundary/','まず10問で試す：「3,000円以上で割引」をどの金額で確かめる？ →'],
-    minutes:['/math-site/play/meeting-sort/','まず10問で試す：この発言は決定？提案？確認待ち？ →']
+    minutes:['/math-site/play/meeting-sort/','まず10問で試す：この発言は決定？提案？確認待ち？ →'],
+    order:['/math-site/play/order-total/','まず10問で試す：受注表の合計が2,000円多い。犯人の行は？ →'],
+    stock:['/math-site/play/reorder/','まず10問で試す：在庫10、発注点10。今日、発注する？ →'],
+    pq:['/math-site/play/csv-type/','まず10問で試す：CSVをExcelで開くと、形が変わる値は？ →']
   };
   var MAP={
     'price-check/':['py','order'],

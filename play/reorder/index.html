@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在庫表の発注10問｜今日発注する商品はどれ？｜すだ数学</title>
+<meta name="description" content="Excelの在庫表で、発注が必要な商品と数量を求める練習10問。「以下」と「より少ない」の差、空欄の扱い、発注数の計算まで。">
+<link rel="canonical" href="https://takayuki-suda.github.io/math-site/play/reorder/">
+<meta property="og:title" content="今日、発注する商品はどれ？｜在庫表と発注点の10問">
+<meta property="og:description" content="Excelの在庫表で、発注が必要な商品と数量を求める練習10問。「以下」と「より少ない」の差、空欄の扱い、発注数の計算まで。">
+<meta property="og:url" content="https://takayuki-suda.github.io/math-site/play/reorder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="すだ数学">
+<meta property="og:image" content="https://takayuki-suda.github.io/math-site/play/reorder/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/math-site/favicon.svg" type="image/svg+xml"><link rel="icon" href="/math-site/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/math-site/apple-touch-icon.png">
+<script defer src="/math-site/ga.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#132e43;background:#fbf8ef;font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif}
+a{color:#006358;text-underline-offset:4px}
+nav,main,footer{width:min(760px,92%);margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:.9rem}
+nav a:first-child{font-weight:800;font-size:1.05rem;text-decoration:none;color:#132e43}nav b{color:#00796c;margin-right:8px;font-size:1.25em}
+.hero{background:#132e43;color:#fff;border-radius:20px;padding:clamp(20px,4vw,36px);margin-bottom:22px}
+.hero .label{display:block;font-size:.82rem;font-weight:700;color:#ffcd72;letter-spacing:.06em}
+.hero h1{font-size:clamp(1.35rem,4.4vw,1.9rem);line-height:1.45;margin:8px 0 10px}
+.hero p{margin:0;color:#dbe6ee}
+.from-note{background:#fff3d6;border:1px solid #e5c77a;border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:.95rem}
+.qq{background:#fff;border:1px solid #d5e2dd;border-radius:16px;padding:18px clamp(16px,3vw,24px);margin:0 0 16px;scroll-margin-top:12px}
+.no{margin:0;font-weight:800;color:#00675c;font-size:.9rem}.no span{color:#6b7b85;font-weight:600}
+.qq h2{font-size:1.08rem;line-height:1.6;margin:4px 0 12px}.qq h2 b{color:#9a3d00}
+.qq h2 small{display:block;font-size:.82rem;font-weight:600;color:#5a6f7c}
+.qq blockquote{margin:0 0 12px;padding:10px 14px;background:#f3f7f6;border-left:4px solid #00675c;border-radius:0 10px 10px 0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{flex:1 1 140px;min-height:46px;padding:9px 10px;border:2px solid #b9cfc8;border-radius:12px;background:#fff;color:#132e43;font-weight:700;font-size:1rem;line-height:1.35;font-family:inherit;cursor:pointer}
+.opts.narrow button{flex:1 1 90px}
+.opts.wide button{flex:1 1 100%;text-align:left}
+.opts button:hover{border-color:#00675c}
+.opts button:focus-visible,.cta a:focus-visible{outline:3px solid #dc7217;outline-offset:2px}
+.opts button.on{background:#ffcd72;border-color:#c98a10}
+.opts button.ok{background:#d9f2e6;border-color:#00804f;color:#00552f}
+.opts button.ng{background:#fde4e1;border-color:#c0392b;color:#8e2418}
+.opts button:disabled{cursor:default}
+.fb{margin-top:12px;border-top:1px dashed #cdd9d4;padding-top:10px}
+.fb .v{margin:0;font-weight:800}.fb .ex{margin:4px 0 0;color:#284756}
+.fb .next{display:inline-block;margin-top:6px;font-weight:700}
+#score{background:#132e43;color:#fff;border-radius:20px;padding:clamp(20px,4vw,32px);margin:26px 0 18px}
+#score h2{margin:0 0 6px;font-size:1.3rem}#score p{margin:0 0 10px;color:#dbe6ee}
+#score .big{font-size:2rem;font-weight:900;color:#ffcd72}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.cta a{display:inline-flex;align-items:center;min-height:48px;padding:10px 16px;border-radius:12px;font-weight:800;text-decoration:none}
+.cta .main{background:#ffcd72;color:#132e43}.cta .sub{border:2px solid #9fc3bb;color:#fff}
+.coupon{font-size:.88rem;color:#ffe3a3;margin-top:10px}
+.more{background:#fff;border:1px solid #d5e2dd;border-radius:16px;padding:16px 20px;margin:0 0 30px}
+.more h2{font-size:1.05rem;margin:0 0 6px}.more ul{margin:0;padding-left:1.2em}
+footer{padding:10px 0 40px;font-size:.88rem;color:#405a6d}
+</style>
+</head><body>
+<nav aria-label="教材ナビゲーション"><a href="/math-site/"><b>∑</b>すだ数学</a><a href="/math-site/play/">ほかのゲーム</a></nav>
+<main id="main">
+<header class="hero"><span class="label">Excel関数｜在庫と発注</span>
+<h1>在庫10、発注点10。<br>今日、発注する？</h1>
+<p>在庫表から、発注が必要な商品と数量を求める練習を10問。境目（ちょうどの値）と空欄がポイントです。</p></header>
+<p class="from-note" id="fromNote" hidden>noteの第1問のつづきです。第2問からどうぞ（第1問もここで解き直せます）。</p>
+<section class="qq" id="q1" data-ans="1,2">
+<p class="no">第1問<span>／10</span></p>
+<h2>在庫が「発注点以下」なら発注。今日発注するのは？（2つ選ぶ）<small>（2つ選ぶと答え合わせ）</small></h2>
+<div class="opts wide"><button type="button" data-i="0">ノート 在庫12／発注点10</button><button type="button" data-i="1">ボールペン 在庫10／発注点10</button><button type="button" data-i="2">付箋 在庫4／発注点8</button><button type="button" data-i="3">クリップ 在庫15／発注点5</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>ボールペンと付箋。ボールペンは在庫がちょうど10で、「以下」に入ります。</p></div>
+</section>
+<section class="qq" id="q2" data-ans="0">
+<p class="no">第2問<span>／10</span></p>
+<h2>発注点10、在庫10の商品。式を「在庫＜発注点」と書くと？<small></small></h2>
+<div class="opts"><button type="button" data-i="0">発注されない（漏れる）</button><button type="button" data-i="1">発注される</button><button type="button" data-i="2">エラーになる</button><button type="button" data-i="3">2回発注される</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>10＜10は成り立たないので、発注されません。「以下」は「＜＝」と書きます。</p></div>
+</section>
+<section class="qq" id="q3" data-ans="0">
+<p class="no">第3問<span>／10</span></p>
+<h2>補充目標30、在庫4。発注数は？<small></small></h2>
+<div class="opts narrow"><button type="button" data-i="0">26</button><button type="button" data-i="1">30</button><button type="button" data-i="2">34</button><button type="button" data-i="3">4</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>26。発注数＝補充目標−在庫＝30−4。</p></div>
+</section>
+<section class="qq" id="q4" data-ans="0">
+<p class="no">第4問<span>／10</span></p>
+<h2>在庫のセルが空欄。IF(在庫<=発注点, …) はどう判定する？<small></small></h2>
+<div class="opts"><button type="button" data-i="0">空欄は0とみなされ「発注」になる</button><button type="button" data-i="1">エラーになる</button><button type="button" data-i="2">「発注しない」になる</button><button type="button" data-i="3">その行は飛ばされる</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>Excelは空欄を0として比べるので、0＜＝発注点となり「発注」になります。棚卸し前の空欄と、本当の0を区別する確認が必要です。</p></div>
+</section>
+<section class="qq" id="q5" data-ans="0">
+<p class="no">第5問<span>／10</span></p>
+<h2>在庫8、発注点8、補充目標20。IF(在庫<=発注点, 補充目標−在庫, 0) の答えは？<small></small></h2>
+<div class="opts narrow"><button type="button" data-i="0">12</button><button type="button" data-i="1">0</button><button type="button" data-i="2">8</button><button type="button" data-i="3">20</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>12。8＜＝8なので発注になり、20−8＝12。</p></div>
+</section>
+<section class="qq" id="q6" data-ans="0">
+<p class="no">第6問<span>／10</span></p>
+<h2>発注点10の判定をテストするとき、試す在庫の数は？<small></small></h2>
+<div class="opts narrow"><button type="button" data-i="0">9・10・11</button><button type="button" data-i="1">0・100</button><button type="button" data-i="2">10だけ</button><button type="button" data-i="3">5・15</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>9・10・11。境目のすぐ下・ちょうど・すぐ上を試すと、「以下」と「より少ない」の取り違えが見つかります。</p></div>
+</section>
+<section class="qq" id="q7" data-ans="0">
+<p class="no">第7問<span>／10</span></p>
+<h2>「発注点」の意味として正しいのは？<small></small></h2>
+<div class="opts"><button type="button" data-i="0">この数以下になったら発注する目安</button><button type="button" data-i="1">置いておける最大の数</button><button type="button" data-i="2">1日に売れる数</button><button type="button" data-i="3">商品の値段</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>在庫がこの数まで減ったら、次を注文する目安です。</p></div>
+</section>
+<section class="qq" id="q8" data-ans="0">
+<p class="no">第8問<span>／10</span></p>
+<h2>在庫が「−2」になっていた。まずすることは？<small></small></h2>
+<div class="opts"><button type="button" data-i="0">入力ミスや出荷の記録を確かめる</button><button type="button" data-i="1">そのまま発注数を計算する</button><button type="button" data-i="2">0に書きかえる</button><button type="button" data-i="3">無視する</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>在庫がマイナスになることは本来ありません。数字を直す前に、どこで記録がずれたかを確かめます。</p></div>
+</section>
+<section class="qq" id="q9" data-ans="0">
+<p class="no">第9問<span>／10</span></p>
+<h2>発注数の列から「発注する商品の数」を数える式は？<small></small></h2>
+<div class="opts"><button type="button" data-i="0">COUNTIF(発注数の範囲,&quot;&gt;0&quot;)</button><button type="button" data-i="1">SUM(発注数の範囲)</button><button type="button" data-i="2">AVERAGE(発注数の範囲)</button><button type="button" data-i="3">MAX(発注数の範囲)</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>COUNTIF で0より大きい行を数えます。SUMは発注する個数の合計です。</p></div>
+</section>
+<section class="qq" id="q10" data-ans="0">
+<p class="no">第10問<span>／10</span></p>
+<h2>3つの商品の発注数が 26・0・12。発注する個数の合計は？<small></small></h2>
+<div class="opts narrow"><button type="button" data-i="0">38</button><button type="button" data-i="1">26</button><button type="button" data-i="2">12</button><button type="button" data-i="3">40</button></div>
+<div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>38。26＋0＋12＝38。</p></div>
+</section>
+<section id="score" aria-live="polite">
+<h2>結果</h2>
+<p><span class="big" id="scoreNum">0</span> 問正解（<span id="doneNum">0</span>／10問 解答）</p>
+<p id="scoreMsg">全部解くと、ここにまとめが出ます。</p>
+<p>IF関数で発注が必要な商品と数量を求め、境目・空欄の確かめ方まで練習するUdemy講座です（約34分）。</p>
+<div class="cta"><a class="main" id="ud" href="https://www.udemy.com/course/excel-inventory-reorder-formulas/?referralCode=1038723136C95BF10467&amp;couponCode=ZAIKO1500" target="_blank" rel="noopener">Udemyの講座を見る ↗</a><a class="sub" href="/math-site/work-tools/guides/">Excelのガイドを読む →</a></div>
+<p class="coupon" id="coupon">このページから開くと、定価2,600円の講座が1,500円になります（2027年1月18日まで）。</p>
+</section>
+<section class="more"><h2>あわせて読む</h2><ul><li><a href="/math-site/work-tools/guides/duplicate-key.html">Excelの重複チェック｜同じ商品コードに価格が2つある場合</a></li><li><a href="/math-site/play/coupon-boundary/">境目の金額テスト10問（以上と超える）</a></li><li><a href="https://note.com/cute_fairy5194/n/nca26eaac88f7" target="_blank" rel="noopener">note：在庫が発注点と「同じ」商品、今日注文する？ ↗</a></li></ul></section>
+</main>
+<footer><a href="/math-site/">すだ数学のトップへ</a>　須田 貴之 ｜ 在庫と発注のルールはすべて架空の例です。</footer>
+<script>
+(function(){
+  if(/[?&]from=note/.test(location.search)) document.getElementById('fromNote').hidden=false;
+  if(new Date()>=new Date('2027-01-19T00:00:00+09:00')){
+    var ud=document.getElementById('ud'); ud.href=ud.href.replace(/&couponCode=[^&]*/,'');
+    document.getElementById('coupon').hidden=true;
+  }
+  var qs=[].slice.call(document.querySelectorAll('.qq')), done=0, right=0;
+  qs.forEach(function(q,qi){
+    var ans=q.dataset.ans.split(','), need=ans.length, picked=[], btns=[].slice.call(q.querySelectorAll('.opts button'));
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        var v=b.dataset.i, k=picked.indexOf(v);
+        if(k>=0){picked.splice(k,1);b.classList.remove('on');} else {picked.push(v);b.classList.add('on');}
+        if(picked.length===need) setTimeout(function(){judge(q,btns,ans,picked,qi);},need>1?250:0);
+      });
+    });
+  });
+  function judge(q,btns,ans,picked,qi){
+    var ok=picked.length===ans.length && picked.every(function(v){return ans.indexOf(v)>=0;});
+    btns.forEach(function(b){
+      b.disabled=true;
+      if(ans.indexOf(b.dataset.i)>=0) b.classList.add('ok'); else if(b.classList.contains('on')) b.classList.add('ng');
+      b.classList.remove('on');
+    });
+    var fb=q.querySelector('.fb'); fb.hidden=false;
+    fb.querySelector('.v').textContent= ok?'正解！':'ざんねん。';
+    var a=document.createElement('a'); a.className='next';
+    if(qi<qs.length-1){ a.href='#q'+(qi+2); a.textContent='次の問題へ ↓'; } else { a.href='#score'; a.textContent='結果を見る ↓'; }
+    fb.appendChild(a);
+    done++; if(ok) right++;
+    document.getElementById('scoreNum').textContent=right;
+    document.getElementById('doneNum').textContent=done;
+    if(done===qs.length){
+      document.getElementById('scoreMsg').textContent= right>=qs.length-1?'すばらしい！ しっかり身についています。':right>=Math.ceil(qs.length*0.6)?'あと少し。まちがえた問題の答えを読み直してみてください。':'答えの解説を読んで、もう一度ためしてみてください。';
+      if(window.gtag) window.gtag('event','play_finish',{game:'reorder',score_band:right>=qs.length-1?'high':right>=Math.ceil(qs.length*0.6)?'mid':'low'});
+    }
+  }
+})();
+</script>
+</body></html>
