@@ -20,6 +20,12 @@
         '.site-nav .site-nav__item.is-open .site-nav__arrow{transform:rotate(180deg);}'+
       '}'+
       /* 中くらいの画面幅：メニューが入りきらないときは2段に折り返す（横スクロールを出さない） */
+      '@media (max-width:700px){'+
+        '.site-nav::after{content:"";position:absolute;top:0;right:0;bottom:1px;width:30px;pointer-events:none;'+
+          'background:linear-gradient(90deg,rgba(10,14,26,0),#0a0e1a 85%);}'+
+        '.site-nav .site-nav__inner{padding-right:26px;scrollbar-width:none;}'+
+        '.site-nav .site-nav__inner::-webkit-scrollbar{display:none;}'+
+      '}'+
       '@media (min-width:701px) and (max-width:1000px){'+
         '.site-nav .site-nav__inner{flex-wrap:wrap;justify-content:center;}'+
         '.site-nav .site-nav__list{flex-wrap:wrap;justify-content:center;}'+
@@ -122,7 +128,8 @@
     /* 固定パネルの位置（ナビの高さ）をCSS変数に反映 */
     var root=document.documentElement;
     function setH(){
-      root.style.setProperty('--site-nav-h', nav.getBoundingClientRect().height+'px');
+      var r=nav.getBoundingClientRect();
+      root.style.setProperty('--site-nav-h', Math.max(r.height, Math.min(r.bottom, window.innerHeight*0.6))+'px');
     }
     setH();
     window.addEventListener('resize',setH);
@@ -151,6 +158,10 @@
     }
 
     /* メニュー外をタップしたら閉じる */
+    window.addEventListener('scroll',function(){
+      if(nav.querySelector('.site-nav__item.is-open')) setH();
+    },{passive:true});
+
     document.addEventListener('click',function(e){
       if(!nav.contains(e.target)) closeAll();
     });
