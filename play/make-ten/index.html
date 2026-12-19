@@ -137,7 +137,7 @@ footer{padding:10px 0 40px;font-size:.88rem;color:#405a6d}
   if(/[?&]from=note/.test(location.search)) document.getElementById('fromNote').hidden=false;
   if(new Date()>=new Date('2027-01-19T00:00:00+09:00')){
     var ud=document.getElementById('ud'); ud.href=ud.href.replace(/&couponCode=[^&]*/,'');
-    document.getElementById('coupon').hidden=true;
+    var cp=document.getElementById('coupon'); if(cp) cp.hidden=true;
   }
   var qs=[].slice.call(document.querySelectorAll('.qq')), done=0, right=0;
   qs.forEach(function(q,qi){
