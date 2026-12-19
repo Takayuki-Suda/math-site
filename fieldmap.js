@@ -1907,6 +1907,7 @@ function injectCSS(){
   '.fm-warn{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;font-weight:900;font-size:clamp(1.1rem,4.5vw,1.6rem);color:#fff;background:rgba(3,2,10,.94);border:2px solid #e8c96b;border-radius:999px;padding:13px 30px;box-shadow:0 0 26px rgba(200,168,75,.45);animation:fmWarn 1s ease forwards;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;}',
   '.fm-hint{position:fixed;bottom:7%;left:50%;transform:translateX(-50%);z-index:90;font-weight:700;font-size:.82rem;color:#fff;background:rgba(8,7,14,.74);border-radius:7px;padding:5px 13px;pointer-events:none;white-space:nowrap;max-width:92vw;opacity:0;letter-spacing:.04em;}',
   '.fm-hint.show{animation:fmHint 1.3s ease forwards;}',
+  '@media(max-width:700px){.fm-hint{white-space:normal;width:max-content;max-width:92vw;line-height:1.5;}}',
   '/* card */',
   '.fm-card{background:rgba(6,8,18,.9);}',
   '.fm-cardbox{max-width:400px;width:100%;background:linear-gradient(135deg,#1a1040,#241a52 55%,#0f1f4a);border:2px solid #c8a84b;border-radius:20px;padding:26px 22px;box-shadow:0 0 44px rgba(200,168,75,.4);animation:fmPop .5s cubic-bezier(.34,1.56,.64,1);}',
