@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Excel・CSV照合で行が増える原因と対処｜見積もり相談用の架空例｜数学の教室</title>
+<title>Excel・CSV照合で行が増える原因と対処｜見積もり相談用の架空例｜すだ数学</title>
 <meta property="og:title" content="CSV結合で行が増えたときの確認帳">
 <meta property="og:description" content="重複、先頭の0、文字化けなど300の症状から対処を検索。実際の顧客データを使わず、見積もり相談のメモを作れます。">
 <meta property="og:url" content="https://takayuki-suda.github.io/math-site/work-tools/check/">
@@ -14,7 +14,7 @@
 #rules fieldset{min-width:0;margin:14px 0;padding:14px;border:1px solid #a3c5bb;border-radius:12px;overflow-wrap:anywhere}legend{max-width:100%;font-weight:700}#rules label{padding:12px;background:#f3f6f7;margin:8px 0;border-radius:8px;cursor:pointer}#rules input{width:auto;margin-right:9px}#rules label:has(:checked){background:#e0f4ed;box-shadow:inset 4px 0 #04745e}#rules span{display:block;font-weight:400;font-size:.95rem}#tray{position:sticky;bottom:8px;display:block;background:#103947;color:white;padding:9px 14px;border-radius:8px;text-align:center}#tray[hidden]{display:none}#memo{min-height:15em}#rules button{font-size:.9em}#selected{overflow-wrap:anywhere}</style><link rel="icon" href="/math-site/favicon.svg" type="image/svg+xml"><link rel="icon" href="/math-site/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/math-site/apple-touch-icon.png"><meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body><nav><a href="../">← 仕事の体験へ</a><span>数学の教室 ／ 須田 貴之</span></nav>
+<body><nav><a href="../">← 仕事の体験へ</a><span>すだ数学 ／ 須田 貴之</span></nav>
 <main><header><b>Excel × CSV　無料の確認帳</b><h1>表を比べたら、行が増えた。<br>どこから確かめる？</h1>
 <p>症状を選ぶと、確認するポイントと、原因が分かった後の対処が読めます。作業は必ずコピーで。実データの貼り付けは不要です。</p><a href="#example">まず架空の4行で試す ↓</a>　<a href="#draft">3問で見積もり相談の下書きを作る ↓</a></header>
 <section><h2>症状から探す</h2><p>見積もり相談に使える架空のデータ例を各項目に用意しました。<a href="samples.tsv" download>相談見本の一覧（TSV）</a></p><p>項目を開き「相談メモに追加」を押すと、依頼時に決めることと納品時の確認例を選べます。最大5件まで。再読み込みや画面を閉じる前にメモをコピーしてください。</p><label for="q">キーワード（複数語で絞り込み）</label>
@@ -42,7 +42,7 @@
 <textarea id="memo" readonly aria-label="相談文"></textarea>
 <button id="copy">相談文をコピー</button> <span role="status" id="msg"></span>
 <p><a id="dest" href="#routes">対応範囲を比較する</a></p><p>自動送信されません。貼り付け後は実名・実データを入れず、仮の列名と列数を補ってください。対応可否・見積もりは個別に確認します。</p><a href="#routes">道具と依頼先を比較する ↑</a></section>
-<div data-suda-links="work-tools_check" style="box-sizing:border-box;max-width:none;margin:24px auto;padding:18px;border:1px solid #bbd6d2;border-radius:16px;background:#eff8f5;color:#153c42;text-align:left;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere"><b>次にできること</b><a data-next="24" href="/math-site/work-tools/choose/" style="display:block;color:#005e55;font-weight:650;padding:7px 0;text-decoration:underline;text-underline-offset:3px">仕事の道具を比較する →</a><a data-next="12" href="/math-site/work-tools/guides/csv-order.html" style="display:block;color:#005e55;font-weight:650;padding:7px 0;text-decoration:underline;text-underline-offset:3px">行順の違いを例で読む →</a><button type="button" data-copy="page" style="height:auto;min-height:42px;width:auto;color:#123d40;background:white;border:1px solid #608e87;border-radius:9px;font:inherit;padding:7px 12px;margin:6px 6px 6px 0">タイトルとURLをコピー</button><span role="status" style="display:block"></span></div></main><footer><a href="../business/">ほかの業務ツールも見る</a>　／　<a href="../../">数学の教室</a></footer>
+<div data-suda-links="work-tools_check" style="box-sizing:border-box;max-width:none;margin:24px auto;padding:18px;border:1px solid #bbd6d2;border-radius:16px;background:#eff8f5;color:#153c42;text-align:left;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere"><b>次にできること</b><a data-next="24" href="/math-site/work-tools/choose/" style="display:block;color:#005e55;font-weight:650;padding:7px 0;text-decoration:underline;text-underline-offset:3px">仕事の道具を比較する →</a><a data-next="12" href="/math-site/work-tools/guides/csv-order.html" style="display:block;color:#005e55;font-weight:650;padding:7px 0;text-decoration:underline;text-underline-offset:3px">行順の違いを例で読む →</a><button type="button" data-copy="page" style="height:auto;min-height:42px;width:auto;color:#123d40;background:white;border:1px solid #608e87;border-radius:9px;font:inherit;padding:7px 12px;margin:6px 6px 6px 0">タイトルとURLをコピー</button><span role="status" style="display:block"></span></div></main><footer><a href="../business/">ほかの業務ツールも見る</a>　／　<a href="../../">すだ数学</a></footer>
 <script>
 const $=id=>document.getElementById(id),groups=['すべて','CSVの読み込み','照合キー','比較する値','件数と集計','Excel出力','月次運用'],norm=s=>s.normalize('NFKC').toLowerCase().replaceAll('ゼロ','0'),el=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;return e};
 let data=[],group=0,shown=10;

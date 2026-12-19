@@ -1706,7 +1706,7 @@ window.FieldMap=function(zoneId){
     var ov=el('div','fm-ov fm-title');
     ov.innerHTML='<div class="fm-title-in">'+
       '<div class="fm-title-badge">MATH ADVENTURE</div>'+
-      '<h1 class="fm-title-main">数学の教室 ― 大冒険</h1>'+
+      '<h1 class="fm-title-main">すだ数学 ― 大冒険</h1>'+
       '<p class="fm-title-sub">知識カードを集めて、数学の世界を探検しよう！</p>'+
       '<button class="fm-go" id="fmStart">⚔️ 冒険をはじめる</button>'+
       '</div>';
