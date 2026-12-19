@@ -285,7 +285,7 @@
   /* ── SUBJECTS ── */
   .subjects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
     margin-top: 32px;
   }
@@ -724,12 +724,12 @@
 #front .office7 .go7{background:#084c41;color:white}
 #front .options7{justify-content:flex-start;gap:4px 22px;font-size:14px;margin-top:12px}
 #front .options7 a{padding:8px 0;text-decoration:underline;text-underline-offset:4px}
-#lessons,#online,#about7{scroll-margin-top:85px}
+#lessons,#online,#about7,#udemy{scroll-margin-top:85px}
 @media(max-width:760px){#front .paths7{grid-template-columns:1fr;gap:14px}#front .path7 svg{width:94px;top:3px}#front .path7{padding:19px}#front .tag7{margin-bottom:8px}#front .by7{margin:20px 0;gap:8px}#front .path7 p{margin:0 0 14px;font-size:14px}#front .mast7{gap:8px;padding:12px 0}#front .mast7 b{font-size:17px}#front .mast7 a{font-size:13px}#front .options7{gap:2px 15px;margin-top:4px}#front .go7{padding:11px 14px}#front h2{font-size:23px}#front .by7 p{font-size:13px}}
 @media(max-width:400px){#front .path7 svg{width:68px}#front .options7{font-size:13px}#front .go7{font-size:14px}}
 </style>
 <header id="front"><div class="inner7">
-<div class="mast7"><b><span>∑</span>須田 貴之</b><a href="#about7">プロフィール ↓</a></div>
+<div class="mast7"><b><span>∑</span>須田 貴之</b><span style="display:flex;gap:18px"><a data-gate="udemy_top" href="#udemy">動画講座</a><a href="#about7">プロフィール ↓</a></span></div>
 <div class="by7"><h1>算数・数学の教室<span>と、仕事の道具。</span></h1><p>会津若松 ｜ 元小学校教員・現役SE</p></div>
 <div class="paths7">
 <div class="path7"><svg aria-hidden="true" viewBox="0 0 180 120" fill="none" stroke="#ffda83" stroke-width="2"><circle cx="103" cy="57" r="48" opacity=".56"/><path d="M25 93H138V24Z" fill="#ffda83" fill-opacity=".12"/><path d="M126 93V81H138M55 93A30 30 0 0 0 51 77"/><circle cx="138" cy="24" r="4" fill="#ffda83"/></svg>
@@ -739,14 +739,14 @@
 <div class="path7 office7"><svg aria-hidden="true" viewBox="0 0 180 120" fill="none" stroke="#146956" stroke-width="2"><g transform="rotate(-12 86 58)"><rect x="40" y="15" width="94" height="65" rx="7"/><path d="M40 35H134M40 54H134M70 15V80"/></g><g transform="rotate(7 105 68)"><rect x="64" y="36" width="92" height="66" rx="7" fill="#eafff6"/><path d="M64 56H156M64 78H156M96 36V102"/><path stroke-width="4" d="M115 66l6 6 14-13"/></g></svg>
 <div class="tag7">02　仕事で使う方へ</div><h2>表の照合を自動化</h2><p>先月と今月の価格表、どこが変わった？　商品コードで照合し、値上げや重複を見つける仕組みを試せます。</p>
 <a class="go7" data-gate="demo" href="/math-site/work-tools/business/">価格表の比較を無料で試す <span>→</span></a>
-<div class="options7"><a data-gate="shop" href="/math-site/work-tools/business/#shop">販売ツール</a><a data-gate="offers" href="/math-site/work-tools/business/#offers">制作料金</a><a data-gate="ai_numbers" href="/math-site/work-tools/ai-numbers/">AI要約の検算</a><a data-gate="work" href="/math-site/work-tools/">無料ツール一覧</a></div></div>
+<div class="options7"><a data-gate="shop" href="/math-site/work-tools/business/#shop">販売ツール</a><a data-gate="offers" href="/math-site/work-tools/business/#offers">制作料金</a><a data-gate="ai_numbers" href="/math-site/work-tools/ai-numbers/">AI要約の検算</a><a data-gate="work" href="/math-site/work-tools/">無料ツール一覧</a><a data-gate="udemy_work" href="#udemy">Excel・AIの動画講座</a></div></div>
 </div>
 <div class="options7" style="margin:14px 0 0;gap:2px 20px"><b>図でわかる数学</b>
 <a data-gate="percent" href="/math-site/learn/percent/">20％増のあと20％引き</a>
 <a data-gate="median" href="/math-site/learn/mean-median/">平均値と中央値の違い</a>
 <a data-gate="proof" href="/math-site/learn/odd-proof/">奇数の和の証明</a>
 <a data-gate="ten" href="/math-site/learn/make-ten/">さくらんぼ計算</a><a data-gate="division" href="/math-site/learn/division/">わり算の2つの意味</a><a data-gate="minutes" href="/math-site/learn/minutes/">分と時間の換算</a></div>
-<style>#front .suda-picker>a{color:#163c40}#front .suda-picker>a:hover{border-color:#006d60}#front .suda-picker span{color:#006458}#front .suda-picker small{color:#3b5b63}</style><div class="suda-picker"><a href="https://www.udemy.com/course/nihonshiki-sansu-naze-1/?referralCode=46577EAA6BF6A23DDF32"><span>Udemy・冒頭2本無料　↗</span>算数の教え方を動画で見る<small>さくらんぼ計算を図と声で解説</small></a>
+<style>#front .suda-picker>a{color:#163c40}#front .suda-picker>a:hover{border-color:#006d60}#front .suda-picker span{color:#006458}#front .suda-picker small{color:#3b5b63}</style><div class="suda-picker"><a data-gate="udemy_picker" href="#udemy"><span>Udemy・動画講座11本　↓</span>算数からExcel・AIまで動画で学ぶ<small>このページのリンクから開くと1,500円</small></a>
 <a href="https://www.amazon.co.jp/dp/B0H6LXWYVF"><span>Kindle・電子書籍　↗</span>割合と比を本で学び直す<small>SPIの損益算と身近なお金の計算</small></a>
 <a href="https://www.street-academy.com/myclass/223345?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=d7771ff4891c9a851200ec3024e4326e"><span>ストアカ・オンライン個別指導　↗</span>SPIの解き方を一緒に整理<small>講座の内容・日程・料金を確認</small></a></div>
 </div></header><script>document.addEventListener('click',function(e){const a=e.target.closest('[data-gate]');if(a&&typeof window.gtag==='function')window.gtag('event','suda_entry',{destination_id:a.dataset.gate})});</script>
@@ -947,7 +947,7 @@
       <a class="sa-spi-free" href="/math-site/learn/feedback/">無料で添削例と解き直しを試す（割合・不等式・平方完成）</a>
       <a class="sa-spi-class" href="https://www.street-academy.com/subscription/services/5196?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=70d750cef4de4043ba4829c530433632" target="_blank" rel="noopener">ストアカで月額サービスの内容・受付状況を見る</a>
     </div>
-    <div class="sa-card sa-spi">
+    <div class="sa-card sa-spi" style="grid-column:1 / -1">
       <div class="sa-tag">就職・転職　／　個別指導 3,000円</div>
       <div class="sa-name">SPI非言語、どこから勉強する？</div>
       <p class="sa-text">旅人算・推論・濃度算など10分野を1問ずつ。迷った分野だけ別の問題で練習できます。登録不要です。</p>
@@ -1009,7 +1009,8 @@
   }
   .route-icon{font-size:2.9rem;line-height:1;margin-bottom:16px;}
   .route-name{font-size:1.12rem;font-weight:700;color:var(--white);margin-bottom:10px;}
-  .route-text{font-size:.9rem;color:#c8d4e0;line-height:1.9;margin-bottom:24px;flex:1;}
+  .route-text{font-size:.9rem;color:#c8d4e0;line-height:1.9;margin-bottom:24px;}
+  .route-card{justify-content:center;}
   .route-btn{
     display:inline-block;
     text-decoration:none;
@@ -1248,21 +1249,50 @@
 
 <hr class="divider">
 
-<!-- ══ Udemyの動画講座（サブ）══ -->
-<section class="section reveal">
+<!-- ══ Udemyの動画講座（11本）══ -->
+<style>
+  .ud-wrap{max-width:900px;margin:0 auto}
+  .ud-lead{font-size:.92rem;color:#c8d4e0;line-height:1.9;margin:0 0 8px}
+  .ud-coupon{display:inline-block;font-size:.82rem;color:#1a1040;background:linear-gradient(135deg,var(--gold),var(--gold-lt));border-radius:10px;padding:6px 14px;font-weight:700;margin:4px 0 18px;line-height:1.6}
+  .ud-group{font-size:.95rem;font-weight:700;color:var(--gold-lt);margin:22px 0 12px;letter-spacing:.04em}
+  .ud-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .ud-grid.ud-3{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .ud-card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+  .ud-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .ud-card:focus-visible{outline:3px solid var(--gold-lt);outline-offset:3px}
+  .ud-tag{font-size:.74rem;color:var(--gold);font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+  .ud-name{font-size:.98rem;font-weight:700;color:var(--white);line-height:1.55;margin-bottom:6px}
+  .ud-text{font-size:.84rem;color:#b8c6d6;line-height:1.75;flex:1;margin-bottom:10px}
+  .ud-meta{font-size:.8rem;color:var(--gold-lt);font-weight:700}
+  .ud-note{font-size:.78rem;color:#9fb0c0;line-height:1.8;margin-top:16px}
+  .ud-note a{color:var(--gold-lt)}
+  @media(max-width:600px){.ud-grid,.ud-grid.ud-3{grid-template-columns:1fr}.ud-card{padding:14px}}
+</style>
+<section class="section reveal" id="udemy">
   <div class="section-label">動画で学ぶ</div>
-  <div class="club-notice">
-    <h2 class="club-title">🎬 Udemyの動画講座</h2>
-    <p class="club-body">
-      「8 + 5 は、どうして 13 になるの？」――今の小学校で教えている算数の考え方を、図とアニメーションで紹介する動画講座です。さくらんぼ計算、くり下がりのひき算、かけ算の意味、九九のきまり、わり算の2つの意味まで、全6回・約38分。大人の学び直しにも、お子さんに算数を教えたい方にも。
-    </p>
-    <div class="club-sep-note">
-      ※ 最初の2本（約11分）は、Udemyのページでそのまま見られます。英語版「Math the Japanese Way」もあります。
+  <h2 class="section-title">Udemyの動画講座（11本）</h2>
+  <div class="ud-wrap">
+    <p class="ud-lead">算数の教え方から、Excel・AI・テストの実務まで。1本30〜90分ほどの動画で、自分のペースで練習できます。</p>
+    <span class="ud-coupon">このページのリンクから開くと、日本語の講座は1,500円になります（定価2,600円・2027年1月18日まで）</span>
+    <div class="ud-group">算数の「なぜ？」　大人の学び直し・お子さんに教える方へ</div>
+    <div class="ud-grid ud-3">
+    <a class="ud-card" href="https://www.udemy.com/course/nihonshiki-sansu-naze-1/?referralCode=46577EAA6BF6A23DDF32&amp;couponCode=SANSU1500" target="_blank" rel="noopener" data-udemy="nihonshiki-sansu-naze-1"><span class="ud-tag">算数・第1弾</span><span class="ud-name">日本式算数の「なぜ？」10のまとまりからわり算まで</span><span class="ud-text">さくらんぼ計算、くり下がり、九九、わり算の2つの意味。最初の2本はUdemyのページで見られます。</span><span class="ud-meta">約39分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/japanese-math-fractions-part-2/?referralCode=D10D7AF27DDEBEBC7A13&amp;couponCode=BUNSU1500" target="_blank" rel="noopener" data-udemy="japanese-math-fractions-part-2"><span class="ud-tag">算数・第2弾</span><span class="ud-name">図でわかる分数</span><span class="ud-text">1/2＋1/3はなぜ2/5ではないのか。通分・約分・分数のかけ算わり算を図で。各回に確認問題つき。</span><span class="ud-meta">約39分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/math-the-japanese-way-1/?referralCode=A692464DD56E41857725&amp;couponCode=MAKETEN" target="_blank" rel="noopener" lang="en" data-udemy="math-the-japanese-way-1"><span class="ud-tag">English</span><span class="ud-name">Math the Japanese Way, Part 1</span><span class="ud-text">From making 10 to division — the English version of the first course.</span><span class="ud-meta">33 min　▶ Udemyで見る</span></a>
     </div>
-    <div class="udemy-links">
-      <a class="apply-link" href="https://www.udemy.com/course/nihonshiki-sansu-naze-1/?referralCode=46577EAA6BF6A23DDF32" target="_blank" rel="noopener">▶ 日本語版を見る（Udemy）</a>
-      <a class="apply-link apply-link-ghost" href="https://www.udemy.com/course/math-the-japanese-way-1/?referralCode=A692464DD56E41857725" target="_blank" rel="noopener" lang="en">▶ English version</a>
+    <div class="ud-group">仕事で使う　Excel・AI・テスト（社会人向け）</div>
+    <div class="ud-grid">
+    <a class="ud-card" href="https://www.udemy.com/course/chatgpt-excel-order-check-jp/?referralCode=C78069C3F3B457A127C6&amp;couponCode=JUCHU1500" target="_blank" rel="noopener" data-udemy="chatgpt-excel-order-check-jp"><span class="ud-tag">Excel × ChatGPT</span><span class="ud-name">受注表で学ぶ関数の作り方と集計ミスの見抜き方</span><span class="ud-text">取消が混ざった受注表で、AIへの頼み方から検算・引き継ぎまで。</span><span class="ud-meta">約38分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/excel-inventory-reorder-formulas/?referralCode=1038723136C95BF10467&amp;couponCode=ZAIKO1500" target="_blank" rel="noopener" data-udemy="excel-inventory-reorder-formulas"><span class="ud-tag">Excel関数</span><span class="ud-name">在庫表から発注が必要な商品と数量を求める</span><span class="ud-text">IF関数で発注の判定。発注点ちょうどの行や空欄も例題で確かめます。</span><span class="ud-meta">約34分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/excel-power-query-csv-sales/?referralCode=22372374C4EBD81BF829&amp;couponCode=PQ1500" target="_blank" rel="noopener" data-udemy="excel-power-query-csv-sales"><span class="ud-tag">Excel・Power Query</span><span class="ud-name">毎月のCSVをまとめて更新する売上集計</span><span class="ud-text">フォルダーに置いて「更新」。型・空白・更新後の検算まで。</span><span class="ud-meta">約33分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/chatgptexcel-vbapdf/?referralCode=5C4FCEF84E7679B65F65&amp;couponCode=VBAPDF1500" target="_blank" rel="noopener" data-udemy="chatgptexcel-vbapdf"><span class="ud-tag">Excel VBA × ChatGPT</span><span class="ud-name">請求書を一括作成し、PDFの出力ミスを防ぐ</span><span class="ud-text">ChatGPTに書かせたVBAで請求書PDFを作り、送る前に検品します。</span><span class="ud-meta">約1.5時間　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/python-csv-reconciliation/?referralCode=6C9D080A51CD2AB412F0&amp;couponCode=PYCSV1500" target="_blank" rel="noopener" data-udemy="python-csv-reconciliation"><span class="ud-tag">Python</span><span class="ud-name">2つのCSVを照合して差額と入力漏れを見つける</span><span class="ud-text">行の順番ではなく番号で照合。標準ライブラリだけで書きます。</span><span class="ud-meta">約33分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/chatgpt-claude-meeting-minutes/?referralCode=6ADD5E176C8626705956&amp;couponCode=GIJIROKU1500" target="_blank" rel="noopener" data-udemy="chatgpt-claude-meeting-minutes"><span class="ud-tag">生成AI</span><span class="ud-name">会議メモから正確な議事録とタスク表を作る</span><span class="ud-text">ChatGPTとClaudeで、決定・提案・未確認を取り違えない議事録に。</span><span class="ud-meta">約34分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/software-testing-coupon-boundary-values/?referralCode=5C1AEBABCEADFBF0F9E6&amp;couponCode=TESTCASE1500" target="_blank" rel="noopener" data-udemy="software-testing-coupon-boundary-values"><span class="ud-tag">ソフトウェアテスト</span><span class="ud-name">割引クーポンで学ぶ境界値分析とテストケース作成</span><span class="ud-text">「3,000円以上」の境目を試し、再現できる不具合報告まで。</span><span class="ud-meta">約34分　▶ Udemyで見る</span></a>
+    <a class="ud-card" href="https://www.udemy.com/course/generative-ai-test-design-booking/?referralCode=5F7072D88D2F117C244C&amp;couponCode=AITEST1500" target="_blank" rel="noopener" data-udemy="generative-ai-test-design-booking"><span class="ud-tag">テスト設計 × 生成AI</span><span class="ud-name">予約システムの仕様漏れと例外を見つける</span><span class="ud-text">AIのテスト候補を仕様の原文で確かめ、質問と優先順位に直します。</span><span class="ud-meta">約34分　▶ Udemyで見る</span></a>
     </div>
+    <script>(function(){if(new Date()>=new Date('2027-01-19T00:00:00+09:00')){var c=document.querySelector('.ud-coupon');if(c)c.remove();document.querySelectorAll('.ud-card').forEach(function(a){a.href=a.href.replace(/&couponCode=[A-Z0-9]+/,'');});}})();</script>
+    <p class="ud-note">各講座の考え方は、noteの無料記事（練習3問つき）でも読めます。<a href="https://note.com/cute_fairy5194" target="_blank" rel="noopener">noteを見る ↗</a>　／　Excel・CSVの無料ツールは<a href="/math-site/work-tools/">仕事の道具のページ</a>へ。</p>
   </div>
 </section>
 
@@ -1275,7 +1305,7 @@
   <div class="section-body">
     <p><strong style="color:var(--gold-lt)">内容：</strong>わからない単元の整理から、大学レベルの議論まで対応します。</p>
     <p><strong style="color:var(--gold-lt)">スタイル：</strong>一緒に考える対話型。答えを教えるより、考えることを大切にします。急かしません。</p>
-    <p><strong style="color:var(--gold-lt)">受け方：</strong>オンライン個別指導を、<a href="https://www.street-academy.com/steachers/963434?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=21caa792b17694b3e742001a63bbc0bf" target="_blank" rel="noopener" style="color:var(--blue)">ストアカ</a>で受け付けています。動画で学びたい方は<a href="https://www.udemy.com/course/nihonshiki-sansu-naze-1/?referralCode=46577EAA6BF6A23DDF32" target="_blank" rel="noopener" style="color:var(--blue)">Udemy</a>の講座もあります。対面での指導は、メールでご相談ください。</p>
+    <p><strong style="color:var(--gold-lt)">受け方：</strong>オンライン個別指導を、<a href="https://www.street-academy.com/steachers/963434?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=21caa792b17694b3e742001a63bbc0bf" target="_blank" rel="noopener" style="color:var(--blue)">ストアカ</a>で受け付けています。動画で学びたい方は<a href="#udemy" style="color:var(--blue)">Udemyの動画講座（11本）</a>もあります。対面での指導は、メールでご相談ください。</p>
   </div>
 </section>
 
