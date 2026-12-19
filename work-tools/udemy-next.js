@@ -39,7 +39,7 @@
     var box=document.createElement('aside');
     box.id='udemy-next';
     box.setAttribute('aria-label','関連する動画講座');
-    box.style.cssText='box-sizing:border-box;max-width:880px;margin:26px auto;padding:18px 20px;background:#fff;border:1px solid #c9dddf;border-radius:16px;color:#132e43;text-align:left;font:16px/1.75 system-ui,"Yu Gothic",sans-serif';
+    box.style.cssText='box-sizing:border-box;margin:26px auto;padding:18px 20px;background:#fff;border:1px solid #c9dddf;border-radius:16px;color:#132e43;text-align:left;font:16px/1.75 system-ui,"Yu Gothic",sans-serif';
     var h='<strong style="display:block;font-size:13px;color:#00675c;letter-spacing:.06em">動画で、最初から最後まで練習する（Udemy）</strong>';
     keys.forEach(function(k){
       var c=C[k]; if(!c) return;
@@ -50,7 +50,7 @@
     if(coupon) h+='<span style="display:block;margin-top:10px;font-size:13px;color:#405a6d">上のリンクから開くと、定価2,600円の講座が1,500円になります（2027年1月18日まで）。</span>';
     box.innerHTML=h;
     var main=document.querySelector('main');
-    if(main) main.appendChild(box); else document.body.appendChild(box);
+    if(main) main.appendChild(box); else { box.style.maxWidth='880px'; document.body.appendChild(box); }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
 })();

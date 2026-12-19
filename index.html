@@ -474,6 +474,8 @@
     color: var(--gray);
     border-top: 1px solid var(--line);
   }
+  /* 右下の音楽ボタンが最後の行に重ならないよう、下に余白をとる */
+  @media (max-width: 700px) { .footer { padding-bottom: 96px; } }
 
   @media (max-width: 520px) {
     .profile-card { flex-direction: column; gap: 16px; }
