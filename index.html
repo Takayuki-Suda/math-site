@@ -1585,10 +1585,10 @@
       ctx.font='italic 10px Georgia,serif';
       ctx.fillStyle='rgba(232,201,107,'+Math.min(1,0.35+fa*0.6)+')';
       ctx.textAlign='center';
-      ctx.fillText(FERMAT.label,fermatX,lineY-16);
+      ctx.fillText(FERMAT.label,fermatX,lineY-(w<480?28:16)); /* せまい画面では上下にずらし、となりの文字と重ねない */
       ctx.font='8px "Noto Sans JP",sans-serif';
       ctx.fillStyle='rgba(136,153,170,'+Math.min(1,0.3+fa*0.5)+')';
-      ctx.fillText(FERMAT.sub,fermatX,lineY+20);
+      ctx.fillText(FERMAT.sub,fermatX,lineY+(w<480?31:20));
     }
 
     // ── さらに先の星々 ──
