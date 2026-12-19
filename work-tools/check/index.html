@@ -115,4 +115,4 @@ let a=t.trim().split(/\r?\n/).slice(1).map(l=>l.split('\t'));
 if(a.length!==300||a.some((r,i)=>r.length!==6||r[0]!=='C'+String(i+1).padStart(3,'0')||r.some(x=>!x.trim())))throw Error();
 a.forEach(r=>spec.set(r[0],r));let link=el('a','全300件の方針と合格条件を保存（TSV）');link.href='rules.tsv';link.download='rules.tsv';$('ruleStatus').replaceChildren();$('ruleStatus').append(link);renderRules()
 }).catch(()=>{$('ruleStatus').textContent='方針の一覧を取得できません。症状だけでメモを作れます。'});
-</script></body></html>
+</script><script src="/math-site/work-tools/udemy-next.js" defer></script></body></html>
