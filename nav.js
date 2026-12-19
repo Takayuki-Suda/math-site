@@ -197,6 +197,11 @@
       t=t.replace(/\s+/g,' ').replace(/[\s:：=＝→]+$/,'').replace(/^\s+/,'').slice(0,40);
       e.setAttribute('aria-label',t||'スライダー');
     }
+    /* 横にスクロールする式・表は、キーボードでも動かせるようにする */
+    var sc=document.querySelectorAll('.formula,.table-wrap,pre');
+    for(var k=0;k<sc.length;k++){
+      if(sc[k].scrollWidth>sc[k].clientWidth+1&&!sc[k].hasAttribute('tabindex')) sc[k].tabIndex=0;
+    }
   }
   if(document.readyState==='complete') nameControls(); else window.addEventListener('load',nameControls);
 

@@ -33,7 +33,7 @@ button:hover,button[aria-pressed=true],.button{color:white;background:var(--sea)
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(305px,100%),1fr));gap:12px}
 .grid a{display:block;background:white;border:1px solid var(--line);border-radius:13px;text-decoration:none;padding:14px 18px}.grid a:hover{border-color:var(--sea);box-shadow:0 2px var(--sea)}
 .grid a small{display:block;font-weight:450;line-height:1.6;margin-top:4px}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--sea)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--sea)}.lab th{color:#bce9dd}
 summary{font-weight:bold;cursor:pointer;color:var(--sea);padding:8px 0}details{margin-top:8px}
 .dots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dots span{padding:1px 8px;color:#ffcd7e;background:#375462;border-radius:8px;letter-spacing:.08em}.dots b{color:#7aead2}
 footer{border-top:1px solid var(--line);padding:23px 0 36px}
