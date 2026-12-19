@@ -61,64 +61,64 @@ footer{padding:10px 0 40px;font-size:.88rem;color:#405a6d}
 <h1>「00418」が「418」に。<br>CSVで何が起きた？</h1>
 <p>CSVをExcelで開くと起きる変化を見分ける練習を10問。Power Queryでの防ぎ方もいっしょに確かめます。</p></header>
 <p class="from-note" id="fromNote" hidden>noteの第1問のつづきです。第2問からどうぞ（第1問もここで解き直せます）。</p>
-<section class="qq" id="q1" data-ans="0,2">
+<section class="qq" id="q1" data-ans="0,3">
 <p class="no">第1問<span>／10</span></p>
 <h2>CSVをExcelでそのまま開くと、形が変わってしまう値は？（2つ選ぶ）<small>（2つ選ぶと答え合わせ）</small></h2>
-<div class="opts narrow"><button type="button" data-i="0">00418</button><button type="button" data-i="1">ABC-12</button><button type="button" data-i="2">1-2</button><button type="button" data-i="3">田中</button></div>
+<div class="opts narrow"><button type="button" data-i="0">1-2</button><button type="button" data-i="1">田中</button><button type="button" data-i="2">ABC-12</button><button type="button" data-i="3">00418</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>「00418」は先頭の0が消えて418に、「1-2」は日付（1月2日）に変わります。</p></div>
 </section>
-<section class="qq" id="q2" data-ans="0">
+<section class="qq" id="q2" data-ans="2">
 <p class="no">第2問<span>／10</span></p>
 <h2>品番「00418」がExcelで「418」になった。相手の表（00418のまま）と照合すると？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">一致しない</button><button type="button" data-i="1">一致する</button><button type="button" data-i="2">エラーになる</button><button type="button" data-i="3">自動で直る</button></div>
+<div class="opts narrow"><button type="button" data-i="0">一致する</button><button type="button" data-i="1">自動で直る</button><button type="button" data-i="2">一致しない</button><button type="button" data-i="3">エラーになる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>「418」と「00418」は別の値なので一致しません。照合の前に、品番を文字として扱います。</p></div>
 </section>
-<section class="qq" id="q3" data-ans="0">
+<section class="qq" id="q3" data-ans="3">
 <p class="no">第3問<span>／10</span></p>
 <h2>Power QueryでCSVを読むとき、品番の列の型は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">テキスト</button><button type="button" data-i="1">整数</button><button type="button" data-i="2">日付</button><button type="button" data-i="3">10進数</button></div>
+<div class="opts narrow"><button type="button" data-i="0">日付</button><button type="button" data-i="1">10進数</button><button type="button" data-i="2">整数</button><button type="button" data-i="3">テキスト</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>テキスト。数字に見えても計算しない列は、テキストにしておくと0が消えません。</p></div>
 </section>
-<section class="qq" id="q4" data-ans="0">
+<section class="qq" id="q4" data-ans="3">
 <p class="no">第4問<span>／10</span></p>
 <h2>「東京 」（後ろに空白）と「東京」。集計で別々に数えられる理由は？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">見えない空白も1文字として扱われるから</button><button type="button" data-i="1">漢字がちがうから</button><button type="button" data-i="2">列幅がちがうから</button><button type="button" data-i="3">色がちがうから</button></div>
+<div class="opts"><button type="button" data-i="0">列幅がちがうから</button><button type="button" data-i="1">色がちがうから</button><button type="button" data-i="2">漢字がちがうから</button><button type="button" data-i="3">見えない空白も1文字として扱われるから</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>見えない空白も文字の一つです。並べると同じに見えても、別の値になります。</p></div>
 </section>
-<section class="qq" id="q5" data-ans="0">
+<section class="qq" id="q5" data-ans="3">
 <p class="no">第5問<span>／10</span></p>
 <h2>Power Queryで、前後の空白を取り除く操作は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">トリミング</button><button type="button" data-i="1">並べ替え</button><button type="button" data-i="2">列の削除</button><button type="button" data-i="3">型を日付にする</button></div>
+<div class="opts narrow"><button type="button" data-i="0">型を日付にする</button><button type="button" data-i="1">列の削除</button><button type="button" data-i="2">並べ替え</button><button type="button" data-i="3">トリミング</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>「変換」の「書式」にあるトリミングで、前後の空白を取り除けます。</p></div>
 </section>
-<section class="qq" id="q6" data-ans="0">
+<section class="qq" id="q6" data-ans="1">
 <p class="no">第6問<span>／10</span></p>
 <h2>毎月のCSVを同じフォルダーに入れておくと、Power Queryでは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">「更新」でまとめ直せる</button><button type="button" data-i="1">毎月作り直しになる</button><button type="button" data-i="2">前の月が消える</button><button type="button" data-i="3">手でコピーが必要</button></div>
+<div class="opts"><button type="button" data-i="0">手でコピーが必要</button><button type="button" data-i="1">「更新」でまとめ直せる</button><button type="button" data-i="2">毎月作り直しになる</button><button type="button" data-i="3">前の月が消える</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>フォルダーから読みこむ設定にしておくと、新しいCSVを入れて「すべて更新」するだけで集計がそろいます。</p></div>
 </section>
-<section class="qq" id="q7" data-ans="0">
+<section class="qq" id="q7" data-ans="2">
 <p class="no">第7問<span>／10</span></p>
 <h2>「更新」のあとの検算として、よいのは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">件数と合計を、元のCSVと比べる</button><button type="button" data-i="1">見た目を確かめる</button><button type="button" data-i="2">列幅をそろえる</button><button type="button" data-i="3">何もしない</button></div>
+<div class="opts"><button type="button" data-i="0">列幅をそろえる</button><button type="button" data-i="1">何もしない</button><button type="button" data-i="2">件数と合計を、元のCSVと比べる</button><button type="button" data-i="3">見た目を確かめる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>行の件数と金額の合計を、元のCSVと比べます。増えていれば重複、減っていれば読み落としを疑います。</p></div>
 </section>
-<section class="qq" id="q8" data-ans="0">
+<section class="qq" id="q8" data-ans="1">
 <p class="no">第8問<span>／10</span></p>
 <h2>「1-2」がExcelで「1月2日」になった。防ぐには？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">テキストとして読みこむ</button><button type="button" data-i="1">列幅を広げる</button><button type="button" data-i="2">太字にする</button><button type="button" data-i="3">印刷する</button></div>
+<div class="opts narrow"><button type="button" data-i="0">印刷する</button><button type="button" data-i="1">テキストとして読みこむ</button><button type="button" data-i="2">太字にする</button><button type="button" data-i="3">列幅を広げる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>テキストとして読みこめば、日付に変わりません。</p></div>
 </section>
-<section class="qq" id="q9" data-ans="0">
+<section class="qq" id="q9" data-ans="1">
 <p class="no">第9問<span>／10</span></p>
 <h2>売上の列に「1,200円」と、円の文字まで入っている。合計できるようにするには？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">「円」とカンマを取り除いて数値に変える</button><button type="button" data-i="1">そのまま合計する</button><button type="button" data-i="2">色をつける</button><button type="button" data-i="3">列を消す</button></div>
+<div class="opts"><button type="button" data-i="0">色をつける</button><button type="button" data-i="1">「円」とカンマを取り除いて数値に変える</button><button type="button" data-i="2">そのまま合計する</button><button type="button" data-i="3">列を消す</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>「円」やカンマを取り除いてから、型を数値（整数）にします。</p></div>
 </section>
-<section class="qq" id="q10" data-ans="0">
+<section class="qq" id="q10" data-ans="3">
 <p class="no">第10問<span>／10</span></p>
 <h2>CSVを開いたら日本語が文字化けした。原因として多いのは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">文字コードのちがい（Shift_JISとUTF-8）</button><button type="button" data-i="1">列幅</button><button type="button" data-i="2">関数のまちがい</button><button type="button" data-i="3">印刷の設定</button></div>
+<div class="opts"><button type="button" data-i="0">列幅</button><button type="button" data-i="1">関数のまちがい</button><button type="button" data-i="2">印刷の設定</button><button type="button" data-i="3">文字コードのちがい（Shift_JISとUTF-8）</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>文字コードのちがいです。Power Queryでは、読みこみのときに文字コードを選べます。</p></div>
 </section>
 <section id="score" aria-live="polite">

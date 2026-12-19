@@ -61,64 +61,64 @@ footer{padding:10px 0 40px;font-size:.88rem;color:#405a6d}
 <h1>受注表の合計が<br>2,000円多い。<br>犯人の行は？</h1>
 <p>Excelの受注表で、合計が合わない原因を見つける練習を10問。選ぶとすぐに答えが出ます。</p></header>
 <p class="from-note" id="fromNote" hidden>noteの第1問のつづきです。第2問からどうぞ（第1問もここで解き直せます）。</p>
-<section class="qq" id="q1" data-ans="2">
+<section class="qq" id="q1" data-ans="3">
 <p class="no">第1問<span>／10</span></p>
 <h2>受注表の合計が2,000円多い。原因の行は？<small></small></h2>
-<div class="opts wide"><button type="button" data-i="0">1001 ノート 1,200円</button><button type="button" data-i="1">1002 ペン 800円</button><button type="button" data-i="2">1003 ファイル 2,000円（キャンセル）</button><button type="button" data-i="3">1004 付箋 600円</button></div>
+<div class="opts wide"><button type="button" data-i="0">1004 付箋 600円</button><button type="button" data-i="1">1001 ノート 1,200円</button><button type="button" data-i="2">1002 ペン 800円</button><button type="button" data-i="3">1003 ファイル 2,000円（キャンセル）</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>1003のキャンセル行です。SUMで全部の行を足すと、キャンセルした注文まで合計に入ります。</p></div>
 </section>
 <section class="qq" id="q2" data-ans="1">
 <p class="no">第2問<span>／10</span></p>
 <h2>キャンセルを除いて、状態が「受注」の行だけ合計したい。使う関数は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">SUM</button><button type="button" data-i="1">SUMIFS</button><button type="button" data-i="2">COUNT</button><button type="button" data-i="3">AVERAGE</button></div>
+<div class="opts narrow"><button type="button" data-i="0">AVERAGE</button><button type="button" data-i="1">SUMIFS</button><button type="button" data-i="2">SUM</button><button type="button" data-i="3">COUNT</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>SUMIFS。条件（状態が「受注」）に合う行だけを合計できます。</p></div>
 </section>
 <section class="qq" id="q3" data-ans="0">
 <p class="no">第3問<span>／10</span></p>
 <h2>同じ注文番号1005が、2行入っていた。SUMの合計はどうなる？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">2回足されて多くなる</button><button type="button" data-i="1">1回だけ足される</button><button type="button" data-i="2">エラーになる</button><button type="button" data-i="3">0になる</button></div>
+<div class="opts"><button type="button" data-i="0">2回足されて多くなる</button><button type="button" data-i="1">エラーになる</button><button type="button" data-i="2">1回だけ足される</button><button type="button" data-i="3">0になる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>2回足されて多くなります。合計が多いときは、キャンセル行と重複行をまず疑います。</p></div>
 </section>
-<section class="qq" id="q4" data-ans="0">
+<section class="qq" id="q4" data-ans="2">
 <p class="no">第4問<span>／10</span></p>
 <h2>合計を手早く検算する方法として、よいのは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">状態ごとの小計を足して、全体の合計と一致するか見る</button><button type="button" data-i="1">画面を目で見て確かめる</button><button type="button" data-i="2">別の人に任せる</button><button type="button" data-i="3">何もしない</button></div>
+<div class="opts"><button type="button" data-i="0">画面を目で見て確かめる</button><button type="button" data-i="1">別の人に任せる</button><button type="button" data-i="2">状態ごとの小計を足して、全体の合計と一致するか見る</button><button type="button" data-i="3">何もしない</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>状態ごとの小計（受注・キャンセルなど）を足すと、全体の合計と一致するはずです。合わなければ、どこかで行が抜けたり重なったりしています。</p></div>
 </section>
-<section class="qq" id="q5" data-ans="0">
+<section class="qq" id="q5" data-ans="1">
 <p class="no">第5問<span>／10</span></p>
 <h2>「1,200」がセルの左に寄っていて、SUMに入っていない。原因として多いのは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">数字が文字として入っている</button><button type="button" data-i="1">数式が壊れている</button><button type="button" data-i="2">列の幅がせまい</button><button type="button" data-i="3">文字の色がちがう</button></div>
+<div class="opts"><button type="button" data-i="0">数式が壊れている</button><button type="button" data-i="1">数字が文字として入っている</button><button type="button" data-i="2">文字の色がちがう</button><button type="button" data-i="3">列の幅がせまい</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>文字（テキスト）として入った数字は、SUMでは足されません。左寄せは、その目印になります。</p></div>
 </section>
-<section class="qq" id="q6" data-ans="0">
+<section class="qq" id="q6" data-ans="2">
 <p class="no">第6問<span>／10</span></p>
 <h2>XLOOKUPで「A-12」が見つからない。表には「A-12 」（後ろに空白）とある。原因は？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">後ろの見えない空白</button><button type="button" data-i="1">大文字と小文字</button><button type="button" data-i="2">列がちがう</button><button type="button" data-i="3">関数が古い</button></div>
+<div class="opts"><button type="button" data-i="0">大文字と小文字</button><button type="button" data-i="1">列がちがう</button><button type="button" data-i="2">後ろの見えない空白</button><button type="button" data-i="3">関数が古い</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>見えない空白も1文字なので、「A-12」と「A-12 」は別の値です。TRIMで空白を取り除いてから照合します。</p></div>
 </section>
-<section class="qq" id="q7" data-ans="0">
+<section class="qq" id="q7" data-ans="3">
 <p class="no">第7問<span>／10</span></p>
 <h2>ChatGPTにExcelの関数を頼むとき、最初に渡すとよいものは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">列の名前と数行の例、ほしい結果</button><button type="button" data-i="1">会社名と部署名</button><button type="button" data-i="2">ファイルの容量</button><button type="button" data-i="3">ログインのパスワード</button></div>
+<div class="opts"><button type="button" data-i="0">会社名と部署名</button><button type="button" data-i="1">ログインのパスワード</button><button type="button" data-i="2">ファイルの容量</button><button type="button" data-i="3">列の名前と数行の例、ほしい結果</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>列の名前・数行の例（架空のデータでよい）・ほしい結果の3つ。パスワードや本物の個人情報は渡しません。</p></div>
 </section>
-<section class="qq" id="q8" data-ans="0">
+<section class="qq" id="q8" data-ans="1">
 <p class="no">第8問<span>／10</span></p>
 <h2>「今月の受注の件数」を数えるのに合う関数は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">COUNTIFS</button><button type="button" data-i="1">SUM</button><button type="button" data-i="2">ROUND</button><button type="button" data-i="3">LEFT</button></div>
+<div class="opts narrow"><button type="button" data-i="0">LEFT</button><button type="button" data-i="1">COUNTIFS</button><button type="button" data-i="2">ROUND</button><button type="button" data-i="3">SUM</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>COUNTIFS。「今月」「受注」のように、条件が2つ以上あっても数えられます。</p></div>
 </section>
-<section class="qq" id="q9" data-ans="0">
+<section class="qq" id="q9" data-ans="1">
 <p class="no">第9問<span>／10</span></p>
 <h2>金額の列で、1行だけ数式ではなく数字が手で打ちこまれていた。見つけ方は？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">数式を表示して、数式でないセルを探す</button><button type="button" data-i="1">文字を太字にする</button><button type="button" data-i="2">列を削除する</button><button type="button" data-i="3">印刷する</button></div>
+<div class="opts"><button type="button" data-i="0">印刷する</button><button type="button" data-i="1">数式を表示して、数式でないセルを探す</button><button type="button" data-i="2">文字を太字にする</button><button type="button" data-i="3">列を削除する</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>数式の表示（または FORMULATEXT 関数）で、数式が入っていないセルを探します。手入力の数字は、単価や数量を変えても変わりません。</p></div>
 </section>
 <section class="qq" id="q10" data-ans="0">
 <p class="no">第10問<span>／10</span></p>
 <h2>AIが作った関数を、全部の行に使う前にすることは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">答えがわかっている小さな例で試す</button><button type="button" data-i="1">そのまま全部の行にコピーする</button><button type="button" data-i="2">関数を短くする</button><button type="button" data-i="3">セルに色をつける</button></div>
+<div class="opts"><button type="button" data-i="0">答えがわかっている小さな例で試す</button><button type="button" data-i="1">関数を短くする</button><button type="button" data-i="2">セルに色をつける</button><button type="button" data-i="3">そのまま全部の行にコピーする</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>2〜3行の、答えがわかっている例で試します。境目（ちょうどの値）や空欄の行も入れておくと安心です。</p></div>
 </section>
 <section id="score" aria-live="polite">

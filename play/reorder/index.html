@@ -61,22 +61,22 @@ footer{padding:10px 0 40px;font-size:.88rem;color:#405a6d}
 <h1>在庫10、発注点10。<br>今日、発注する？</h1>
 <p>在庫表から、発注が必要な商品と数量を求める練習を10問。境目（ちょうどの値）と空欄がポイントです。</p></header>
 <p class="from-note" id="fromNote" hidden>noteの第1問のつづきです。第2問からどうぞ（第1問もここで解き直せます）。</p>
-<section class="qq" id="q1" data-ans="1,2">
+<section class="qq" id="q1" data-ans="0,3">
 <p class="no">第1問<span>／10</span></p>
 <h2>在庫が「発注点以下」なら発注。今日発注するのは？（2つ選ぶ）<small>（2つ選ぶと答え合わせ）</small></h2>
-<div class="opts wide"><button type="button" data-i="0">ノート 在庫12／発注点10</button><button type="button" data-i="1">ボールペン 在庫10／発注点10</button><button type="button" data-i="2">付箋 在庫4／発注点8</button><button type="button" data-i="3">クリップ 在庫15／発注点5</button></div>
+<div class="opts wide"><button type="button" data-i="0">付箋 在庫4／発注点8</button><button type="button" data-i="1">クリップ 在庫15／発注点5</button><button type="button" data-i="2">ノート 在庫12／発注点10</button><button type="button" data-i="3">ボールペン 在庫10／発注点10</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>ボールペンと付箋。ボールペンは在庫がちょうど10で、「以下」に入ります。</p></div>
 </section>
-<section class="qq" id="q2" data-ans="0">
+<section class="qq" id="q2" data-ans="2">
 <p class="no">第2問<span>／10</span></p>
 <h2>発注点10、在庫10の商品。式を「在庫＜発注点」と書くと？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">発注されない（漏れる）</button><button type="button" data-i="1">発注される</button><button type="button" data-i="2">エラーになる</button><button type="button" data-i="3">2回発注される</button></div>
+<div class="opts"><button type="button" data-i="0">発注される</button><button type="button" data-i="1">2回発注される</button><button type="button" data-i="2">発注されない（漏れる）</button><button type="button" data-i="3">エラーになる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>10＜10は成り立たないので、発注されません。「以下」は「＜＝」と書きます。</p></div>
 </section>
-<section class="qq" id="q3" data-ans="0">
+<section class="qq" id="q3" data-ans="2">
 <p class="no">第3問<span>／10</span></p>
 <h2>補充目標30、在庫4。発注数は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">26</button><button type="button" data-i="1">30</button><button type="button" data-i="2">34</button><button type="button" data-i="3">4</button></div>
+<div class="opts narrow"><button type="button" data-i="0">30</button><button type="button" data-i="1">34</button><button type="button" data-i="2">26</button><button type="button" data-i="3">4</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>26。発注数＝補充目標−在庫＝30−4。</p></div>
 </section>
 <section class="qq" id="q4" data-ans="0">
@@ -85,40 +85,40 @@ footer{padding:10px 0 40px;font-size:.88rem;color:#405a6d}
 <div class="opts"><button type="button" data-i="0">空欄は0とみなされ「発注」になる</button><button type="button" data-i="1">エラーになる</button><button type="button" data-i="2">「発注しない」になる</button><button type="button" data-i="3">その行は飛ばされる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>Excelは空欄を0として比べるので、0＜＝発注点となり「発注」になります。棚卸し前の空欄と、本当の0を区別する確認が必要です。</p></div>
 </section>
-<section class="qq" id="q5" data-ans="0">
+<section class="qq" id="q5" data-ans="1">
 <p class="no">第5問<span>／10</span></p>
 <h2>在庫8、発注点8、補充目標20。IF(在庫<=発注点, 補充目標−在庫, 0) の答えは？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">12</button><button type="button" data-i="1">0</button><button type="button" data-i="2">8</button><button type="button" data-i="3">20</button></div>
+<div class="opts narrow"><button type="button" data-i="0">8</button><button type="button" data-i="1">12</button><button type="button" data-i="2">0</button><button type="button" data-i="3">20</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>12。8＜＝8なので発注になり、20−8＝12。</p></div>
 </section>
-<section class="qq" id="q6" data-ans="0">
+<section class="qq" id="q6" data-ans="3">
 <p class="no">第6問<span>／10</span></p>
 <h2>発注点10の判定をテストするとき、試す在庫の数は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">9・10・11</button><button type="button" data-i="1">0・100</button><button type="button" data-i="2">10だけ</button><button type="button" data-i="3">5・15</button></div>
+<div class="opts narrow"><button type="button" data-i="0">10だけ</button><button type="button" data-i="1">0・100</button><button type="button" data-i="2">5・15</button><button type="button" data-i="3">9・10・11</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>9・10・11。境目のすぐ下・ちょうど・すぐ上を試すと、「以下」と「より少ない」の取り違えが見つかります。</p></div>
 </section>
-<section class="qq" id="q7" data-ans="0">
+<section class="qq" id="q7" data-ans="1">
 <p class="no">第7問<span>／10</span></p>
 <h2>「発注点」の意味として正しいのは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">この数以下になったら発注する目安</button><button type="button" data-i="1">置いておける最大の数</button><button type="button" data-i="2">1日に売れる数</button><button type="button" data-i="3">商品の値段</button></div>
+<div class="opts"><button type="button" data-i="0">商品の値段</button><button type="button" data-i="1">この数以下になったら発注する目安</button><button type="button" data-i="2">1日に売れる数</button><button type="button" data-i="3">置いておける最大の数</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>在庫がこの数まで減ったら、次を注文する目安です。</p></div>
 </section>
-<section class="qq" id="q8" data-ans="0">
+<section class="qq" id="q8" data-ans="3">
 <p class="no">第8問<span>／10</span></p>
 <h2>在庫が「−2」になっていた。まずすることは？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">入力ミスや出荷の記録を確かめる</button><button type="button" data-i="1">そのまま発注数を計算する</button><button type="button" data-i="2">0に書きかえる</button><button type="button" data-i="3">無視する</button></div>
+<div class="opts"><button type="button" data-i="0">無視する</button><button type="button" data-i="1">そのまま発注数を計算する</button><button type="button" data-i="2">0に書きかえる</button><button type="button" data-i="3">入力ミスや出荷の記録を確かめる</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>在庫がマイナスになることは本来ありません。数字を直す前に、どこで記録がずれたかを確かめます。</p></div>
 </section>
-<section class="qq" id="q9" data-ans="0">
+<section class="qq" id="q9" data-ans="2">
 <p class="no">第9問<span>／10</span></p>
 <h2>発注数の列から「発注する商品の数」を数える式は？<small></small></h2>
-<div class="opts"><button type="button" data-i="0">COUNTIF(発注数の範囲,&quot;&gt;0&quot;)</button><button type="button" data-i="1">SUM(発注数の範囲)</button><button type="button" data-i="2">AVERAGE(発注数の範囲)</button><button type="button" data-i="3">MAX(発注数の範囲)</button></div>
+<div class="opts"><button type="button" data-i="0">AVERAGE(発注数の範囲)</button><button type="button" data-i="1">SUM(発注数の範囲)</button><button type="button" data-i="2">COUNTIF(発注数の範囲,&quot;&gt;0&quot;)</button><button type="button" data-i="3">MAX(発注数の範囲)</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>COUNTIF で0より大きい行を数えます。SUMは発注する個数の合計です。</p></div>
 </section>
-<section class="qq" id="q10" data-ans="0">
+<section class="qq" id="q10" data-ans="1">
 <p class="no">第10問<span>／10</span></p>
 <h2>3つの商品の発注数が 26・0・12。発注する個数の合計は？<small></small></h2>
-<div class="opts narrow"><button type="button" data-i="0">38</button><button type="button" data-i="1">26</button><button type="button" data-i="2">12</button><button type="button" data-i="3">40</button></div>
+<div class="opts narrow"><button type="button" data-i="0">26</button><button type="button" data-i="1">38</button><button type="button" data-i="2">40</button><button type="button" data-i="3">12</button></div>
 <div class="fb" hidden><p class="v"></p><p class="ex"><b>答え：</b>38。26＋0＋12＝38。</p></div>
 </section>
 <section id="score" aria-live="polite">
