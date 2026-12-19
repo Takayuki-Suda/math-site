@@ -1026,7 +1026,7 @@
     This is where I'm heading now.
   </p>
   <div style="position:relative;max-width:520px;margin:0 auto;">
-    <img src="/math-site/images/research-notebook.jpg" width="4032" height="2096" loading="lazy" decoding="async" alt="Research notes" style="width:100%;height:auto;border-radius:12px;opacity:0.88;display:block;">
+    <img src="/math-site/images/research-notebook-1040.jpg" width="1040" height="541" loading="lazy" decoding="async" alt="Research notes" style="width:100%;height:auto;border-radius:12px;opacity:0.88;display:block;">
     <p style="margin-top:12px;font-size:0.75rem;color:#556677;text-align:right;font-style:italic;">
       Research notes on elliptic curves (in progress)
     </p>
@@ -2282,6 +2282,7 @@ const BGM = (() => {
   wrap.style.cssText=`
     position:fixed;bottom:20px;right:20px;z-index:9999;
     display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+    pointer-events:none;
   `;
 
   // ── パネル本体（最初は非表示）──
@@ -2321,7 +2322,7 @@ const BGM = (() => {
   icon.style.cssText='font-size:0.82rem;color:#8899aa;';
   icon.textContent='🔊';
   const sl=document.createElement('input');
-  sl.type='range';sl.min=0;sl.max=100;sl.value=42;
+  sl.type='range';sl.min=0;sl.max=100;sl.value=42;sl.setAttribute('aria-label','Volume');
   sl.style.cssText='flex:1;accent-color:#c8a84b;height:4px;';
   row.appendChild(icon); row.appendChild(sl);
 
@@ -2337,7 +2338,7 @@ const BGM = (() => {
     box-shadow:0 4px 16px rgba(200,168,75,0.45);
     transition:transform .2s, box-shadow .2s;
     display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
+    flex-shrink:0;pointer-events:auto;
   `;
   toggle.textContent='🎵';
   toggle.title='Open the music panel';
