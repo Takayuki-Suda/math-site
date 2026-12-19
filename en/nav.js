@@ -167,6 +167,21 @@
     });
   }
 
+  /* ラベルのないスライダー・選択欄に、すぐ前の文字から名前をつける（読み上げソフト用） */
+  function nameControls(){
+    var els=document.querySelectorAll('input[type=range],select');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title||(e.labels&&e.labels.length)) continue;
+      var t='',p=e.previousElementSibling;
+      if(p) t=p.textContent;
+      if(!t.replace(/\s/g,'')&&e.parentElement&&e.parentElement.previousElementSibling) t=e.parentElement.previousElementSibling.textContent;
+      t=t.replace(/\s+/g,' ').replace(/[\s:：=＝→]+$/,'').replace(/^\s+/,'').slice(0,40);
+      e.setAttribute('aria-label',t||'Slider');
+    }
+  }
+  if(document.readyState==='complete') nameControls(); else window.addEventListener('load',nameControls);
+
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',init);
   }else{
