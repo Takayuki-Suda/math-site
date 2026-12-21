@@ -886,6 +886,36 @@
 
 <hr class="divider">
 
+<!-- ══ 数学すごろく（ゲームへの入口）══ -->
+<style>
+  .sugo-band{max-width:760px;margin:0 auto 8px;padding:0 16px;}
+  .sugo-card{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:2px solid var(--gold);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(200,168,75,0.14),var(--bg2) 60%);box-shadow:0 10px 30px rgba(0,0,0,.45);}
+  .sugo-img{display:block;line-height:0;}
+  .sugo-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .sugo-body{padding:20px 20px 18px;display:flex;flex-direction:column;}
+  .sugo-tag{font-size:.74rem;color:var(--gold);letter-spacing:.08em;margin-bottom:6px;}
+  .sugo-title{font-size:clamp(1.15rem,3.6vw,1.4rem);font-weight:700;color:var(--gold-lt);line-height:1.5;margin:0 0 10px;}
+  .sugo-text{font-size:.88rem;color:#c8d4e0;line-height:1.85;margin:0 0 14px;flex:1;}
+  .sugo-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border-radius:10px;background:var(--gold-lt);color:#101827;font-weight:700;font-size:.98rem;text-decoration:none;}
+  .sugo-btn:hover,.sugo-btn:focus-visible{filter:brightness(1.08);outline:3px solid #fff;outline-offset:2px;}
+  .sugo-sub{display:block;text-align:center;margin-top:10px;font-size:.84rem;color:var(--gold-lt);text-decoration:underline;text-underline-offset:4px;}
+  .sugo-note{font-size:.76rem;color:#8fa2b4;line-height:1.7;margin:8px 0 0;}
+  @media(max-width:640px){ .sugo-card{grid-template-columns:1fr;} }
+</style>
+<section class="sugo-band" id="sugoroku" aria-labelledby="sugoTitle">
+  <div class="sugo-card">
+    <a class="sugo-img" href="/math-site/sugoroku/"><img src="/math-site/images/sugoroku-title.jpg" width="960" height="540" alt="数学すごろく「こがね町を救え！」のタイトル画面。動物たちが舞台で演奏している" loading="lazy"></a>
+    <div class="sugo-body">
+      <div class="sugo-tag">遊んで学ぶ　／　小学生から大人まで</div>
+      <h2 class="sugo-title" id="sugoTitle">🎲 数学すごろく<br>「こがね町を救え！」</h2>
+      <p class="sugo-text">問題に正解して町の予算を集め、みんなで町の困りごとを解決する協力型のすごろくです。それぞれのレベルの問題で、いっしょに遊べます。</p>
+      <a class="sugo-btn" href="/math-site/sugoroku/">▶ すごろくを見てみる</a>
+      <a class="sugo-sub" data-until="2026-12-26" href="https://www.street-academy.com/myclass/224741?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=ceef00c40b028c38c4a0c02c6642f2e5" target="_blank" rel="noopener">Zoomでみんなと遊ぶクリスマス会（12/25まで）</a>
+      <p class="sugo-note">パソコンでの表示がおすすめです。音が出ます。ひとりで試すときは、名前を入れる画面で「🤖 テスト用」を押すと、コンピューターといっしょに遊べます。</p>
+    </div>
+  </div>
+</section>
+
 <!-- ══ お知らせ：Udemyの動画講座══ -->
 <style>
   .club-notice{
