@@ -10711,7 +10711,7 @@ function finishGame(){
 }
 function showResults(){
   if (isCoop() && H.coop){
-    $('#resList').innerHTML = coopResultsHTML() + `<div class="resbtns"><button class="btn big gold" onclick="photoSession()">📸 みんなで記念写真</button><button class="btn big" onclick="makeCards()">🎴 思い出カードを作る</button>${H.coopEnd ? `<button class="btn big red" onclick="curtainCall()">🎭 幕をおろす（エンディング）</button>` : ''}</div><p class="resnote">できた画像はダウンロードして、Zoomのチャットに送れます</p>`;
+    $('#resList').innerHTML = coopResultsHTML() + `<div class="resbtns"><button class="btn big gold" onclick="photoSession()">📸 みんなで記念写真</button><button class="btn big" onclick="makeCards()">🎴 思い出カードを作る</button>${H.coopEnd ? `<button class="btn big red" onclick="curtainCall()">🎭 幕をおろす（エンディング）</button>` : ''}</div><p class="resnote">できた画像はダウンロードできます</p><p class="resnote">おうちの方へ：<a href="https://note.com/cute_fairy5194/n/n37722ae615fa" target="_blank" rel="noopener" style="color:var(--gold)">「どう教えればいい？」と思ったら（算数の本と動画の案内）</a></p>`;
     openModal('m-res'); if (H.coopEnd === 'win'){ confetti(); sfx.fanfare(); }
     if (H.coopEnd) VO.cue('outro');   // さいごのお礼と先生の紹介は、ゲームが終わったあとの結果の画面が出た瞬間に（1ゲームに1回）。とちゅうで結果を見たときは流さない
     return;
@@ -10721,7 +10721,7 @@ function showResults(){
   const pod = [[arr[1],2],[arr[0],1],[arr[2],3]].filter(x => x[0]);
   $('#resList').innerHTML = `<div class="podium">${pod.map(([pl, r]) => `<div class="pod p${r}"><div class="av">${ico(pl, 'pimg')}</div><div class="pn">${pl.cpu ? '🤖' : ''}${esc(pl.name)}</div>${plCourse(pl)}${titleOf(pl) ? `<div class="ptitle" style="color:${RAR[titleRar(pl)].col}">《${titleOf(pl)}》</div>` : ''}${pl.gear && pl.gear.length ? `<div class="pgear">${pl.gear.map(id => `<span style="color:${RAR[ITEM[id].r].col}">${'★'.repeat(RAR[ITEM[id].r].stars)}</span>`).join(' ')}</div>` : ''}<div class="ps dela">⭐ ${pl.stars}</div><div class="blk dela">${r}</div></div>`).join('')}</div>` +
     arr.slice(3).map((pl, i) => `<div class="rest">${i + 4}位　${ico(pl)} <b>${esc(pl.name)}</b>　⭐ ${pl.stars}</div>`).join('');
-  $('#resList').innerHTML += `<div class="resbtns"><button class="btn big gold" onclick="photoSession()">📸 みんなで記念写真</button><button class="btn big" onclick="makeCards()">🎴 思い出カードを作る</button></div><p class="resnote">できた画像はダウンロードして、Zoomのチャットに送れます</p>`;
+  $('#resList').innerHTML += `<div class="resbtns"><button class="btn big gold" onclick="photoSession()">📸 みんなで記念写真</button><button class="btn big" onclick="makeCards()">🎴 思い出カードを作る</button></div><p class="resnote">できた画像はダウンロードできます</p><p class="resnote">おうちの方へ：<a href="https://note.com/cute_fairy5194/n/n37722ae615fa" target="_blank" rel="noopener" style="color:var(--gold)">「どう教えればいい？」と思ったら（算数の本と動画の案内）</a></p>`;
   openModal('m-res'); confetti(); sfx.fanfare();
 }
 
