@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://takayuki-suda.github.io/math-site/shorts/">
 <script defer src="../ga.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#102c3e;background:#f3f6f5;font:16px/1.75 system-ui,sans-serif}main,header>div{max-width:660px;margin:auto;padding:20px 16px}header{background:#0d2031;color:#fff9ec}header a{color:#62f3c8;text-decoration:none;font-weight:800}h1{font-size:clamp(24px,6vw,34px);margin:6px 0}p{margin:.6em 0}nav,.answers{display:flex;gap:7px}nav a,button{flex:1;text-align:center;font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 2px}nav a{background:#ffce60;color:#102c3e}nav a:nth-child(2){background:#62f3c8}nav a:last-child{background:#a7c8ff}section{background:white;box-shadow:0 4px 18px #17384f0c;border-radius:18px;padding:20px;margin:0 0 18px;scroll-margin-top:10px}section:target{outline:3px solid #138577}h2{font-size:20px;margin:0 0 8px;line-height:1.55}b{color:#087366;font-variant-numeric:tabular-nums}button{cursor:pointer;color:#103544;border:2px solid #ccdcd9;background:white}button:hover,button:focus-visible{border-color:#087366}button[aria-pressed=true]{color:white;background:#0d3644;border-color:#0d3644}a{color:#075e80;text-underline-offset:4px}output{display:block}output:not(:empty){padding:12px;background:#fff2d6;border-radius:12px;margin:14px 0}output.ok{background:#dff8ec}section a{display:inline-block;padding:10px 0 0;font-weight:700}summary{cursor:pointer;padding-top:12px}footer{padding:4px 2px 28px}footer a{display:inline-block;padding:6px 0}#score{font-weight:700;margin:0 0 14px;color:#096c5b}@media(max-width:370px){section{padding:14px}button{font-size:14px}}
+*{box-sizing:border-box}body{margin:0;color:#102c3e;background:#f3f6f5;font:16px/1.75 system-ui,sans-serif}main,header>div{max-width:660px;margin:auto;padding:20px 16px}header{background:#0d2031;color:#fff9ec}header a{color:#62f3c8;text-decoration:none;font-weight:800}h1{font-size:clamp(24px,6vw,34px);margin:6px 0}p{margin:.6em 0}nav,.answers{display:flex;gap:7px}nav a,button{flex:1;text-align:center;font:inherit;font-weight:700;text-decoration:none;border-radius:12px;padding:10px 2px}nav a{background:#ffce60;color:#102c3e}nav a:nth-child(2){background:#62f3c8}nav a:last-child{background:#a7c8ff}section{background:white;box-shadow:0 4px 18px #17384f0c;border-radius:18px;padding:20px;margin:0 0 18px;scroll-margin-top:10px}section:target{outline:3px solid #138577}h2{font-size:20px;margin:0 0 8px;line-height:1.55}b{color:#087366;font-variant-numeric:tabular-nums}button{cursor:pointer;color:#103544;border:2px solid #ccdcd9;background:white}button:hover,button:focus-visible{border-color:#087366}button[aria-pressed=true]{color:white;background:#0d3644;border-color:#0d3644}a{color:#075e80;text-underline-offset:4px}output{display:block}output:not(:empty){padding:12px;background:#fff2d6;border-radius:12px;margin:14px 0}output.ok{background:#dff8ec}section a{display:inline-block;padding:10px 0 0;font-weight:700}summary{cursor:pointer;padding-top:12px}footer{padding:4px 2px 28px}footer a{display:inline-block;padding:6px 0}#score{font-weight:700;margin:0 0 14px;color:#096c5b}.uni{background:#fff;border:2px solid #1f3a63;border-radius:18px;padding:18px;margin:0 0 22px}.uni h2{font-size:21px}.uni-book{display:flex;gap:16px;align-items:center;margin:12px 0 6px}.uni-book img{width:96px;height:auto;flex:none;border-radius:4px;box-shadow:0 3px 10px #0004}.uni-book p{margin:0 0 6px}.uni .buy{display:inline-block;white-space:nowrap;padding:11px 18px;border-radius:999px;background:#1f3a63;color:#fff;font-weight:700;text-decoration:none}.uni .buy:hover,.uni .buy:focus-visible{background:#2d5490}.uni ul{margin:6px 0 0;padding-left:1.2em}.uni li{padding:4px 0}@media(max-width:370px){section{padding:14px}button{font-size:14px}}
 </style><link rel="icon" href="/math-site/favicon.svg" type="image/svg+xml"><link rel="icon" href="/math-site/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/math-site/apple-touch-icon.png"><meta property="og:title" content="ショートの続き｜割引・確率・平方完成の練習3問｜すだ数学">
 <meta property="og:description" content="動画と数字を変えた3問。割引の基準、玉を戻さない確率、二次関数の頂点を選択式で復習。選んだ答えに合わせて途中式とヒントが出ます。登録不要・無料。">
 <meta property="og:url" content="https://takayuki-suda.github.io/math-site/shorts/">
@@ -16,8 +16,18 @@
 </head><body>
 <header><div><a href="../">すだ数学　/　須田貴之</a><h1>ショートの続き、練習３問</h1>
 <p>数字を変えて、もう一度。見たテーマを選んでください。無料・登録不要です。</p>
+<p><a href="#daigaku">大学数学のクイズから来た方はこちら ↓</a></p>
 <nav aria-label="問題を選ぶ"><a href="#sale">連続割引</a><a href="#balls">赤玉の確率</a><a href="#graph">平方完成</a></nav></div></header>
-<main><div id="score" aria-live="polite">正解した問題　0 / 3</div>
+<main><div class="uni" id="daigaku"><h2>大学数学のショートから来た方へ</h2>
+<p>極限・微分・行列。クイズの続きを、図と小さな数で読めます。</p>
+<div class="uni-book"><a href="https://www.amazon.co.jp/dp/B0HTSRQWSQ" target="_blank" rel="noopener" data-nb="cover" aria-label="『大学数学 線形代数と微分積分』をAmazonで見る"><img src="../images/books/daigaku1.jpg" width="96" height="153" alt=""></a>
+<div><p><strong>Kindle本『大学数学 線形代数と微分積分』</strong><br>行列・固有値・微分・積分からε-δまで、50のテーマ。</p>
+<a class="buy" href="https://www.amazon.co.jp/dp/B0HTSRQWSQ" target="_blank" rel="noopener" data-nb="button">試し読みする ↗</a></div></div>
+<p><strong>まず無料で見る・読む</strong></p>
+<ul><li><a href="https://www.youtube.com/watch?v=HUcGFW8HZYc">0.999…はなぜ1と同じ？（動画・1分半）</a></li>
+<li><a href="https://note.com/cute_fairy5194/n/nd6e7fb2512c9">ε-δ論法は「注文にこたえるゲーム」（note）</a></li>
+<li><a href="https://note.com/cute_fairy5194/n/ndff75d52aa01">固有値とは何か、2つの町の引っこしで（note）</a></li></ul></div>
+<div id="score" aria-live="polite">正解した問題　0 / 3</div>
 <section id="sale"><h2><b>01</b>　２回目は何円から引く？</h2>
 <p>2,000円の服を２割引にし、そこからさらに１割引にしました。いくらで買えますか？</p>
 <div class="answers"><button>1,400円</button><button>1,440円</button><button>1,600円</button></div><output></output>
@@ -51,4 +61,5 @@ if(ok)results.add(i);
 document.getElementById('score').textContent=results.size===3?'３問とも正解！　次は図の数字を変えてみよう。':'正解した問題　'+results.size+' / 3';
 if(typeof window.gtag==='function')window.gtag('event','shorts_quiz_answer',{topic:s.id,correct:ok?1:0});
 });});
+document.querySelector('.uni').addEventListener('click',e=>{const a=e.target.closest('a[data-nb]');if(a&&typeof window.gtag==='function')window.gtag('event','book_click',{page_path:location.pathname,book:'daigaku1',link_kind:a.getAttribute('data-nb')});});
 </script></body></html>
