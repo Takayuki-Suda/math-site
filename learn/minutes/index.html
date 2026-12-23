@@ -54,4 +54,4 @@ function up(){var a=Number(h.value),b=Number(m.value);
 if(h.value===''||m.value===''||!Number.isInteger(a)||!Number.isInteger(b)||a<0||a>1000||b<0||b>59){o.textContent='時間は0〜1,000、分は0〜59の整数で入力してください。';return;}
 var t=a*60+b;o.textContent=f(a)+' × 60 ＋ '+b+' ＝ '+f(t)+'分（'+(t%3===0?'':'約')+f(t/60)+'時間）';}
 h.addEventListener('input',up);m.addEventListener('input',up);up();})();
-</script></body></html>
+</script><script src="/math-site/books-next.js" defer></script></body></html>

@@ -216,4 +216,10 @@
   sa.src='/math-site/storeaca.js';
   sa.defer=true;
   document.head.appendChild(sa);
+
+  /* 教材ページの最後に、内容の近いKindle本を1冊案内する（books-next.js） */
+  var nb=document.createElement('script');
+  nb.src='/math-site/books-next.js';
+  nb.defer=true;
+  document.head.appendChild(nb);
 })();

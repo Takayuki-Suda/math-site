@@ -55,4 +55,4 @@ output{display:block;background:#ebf6f4;border-radius:9px;padding:12px;margin-bo
 function track(step){if(typeof window.gtag==='function')window.gtag('event','suda_inequality',{step_id:step})}
 for(const id of ['pos','zero']) el(id).onclick=()=>{const inc=id==='zero';el('pos').setAttribute('aria-pressed',String(!inc));el('zero').setAttribute('aria-pressed',String(inc));el('n0').classList.toggle('yes',inc);document.querySelector('output').textContent=inc?'0を含めると、0、1、2、3 の4個です。':'正の整数は1から。1、2、3 の3個です。';track(id)};
 document.querySelector('video').addEventListener('play',()=>track('play'),{once:true});document.querySelector('video').onended=()=>track('finish');el('try').onclick=()=>track('quiz');el('pdf').onclick=()=>track('note');
-</script></body></html>
+</script><script src="/math-site/books-next.js" defer></script></body></html>
