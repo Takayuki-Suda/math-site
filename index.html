@@ -310,7 +310,7 @@ h1{font-family:var(--min);font-weight:800;font-size:clamp(40px,6.2vw,84px);line-
 <ol class="ladder">
 <li><div class="n"><small>01 ／ ためす</small><b>3問診断と教材</b><em>0円</em></div><p>まず、自分がどこでつまずいているかを知りたい方に。</p><p class="safe">登録はいりません</p><a class="go" href="/math-site/learn/" data-cta="ladder_free">診断をはじめる</a></li>
 <li><div class="n"><small>02 ／ 読む</small><b>本（Kindle・紙）</b><em>Kindle本は500円から</em></div><p>自分のペースで、図を見ながら読み進めたい方に。</p><p class="safe">Amazonで試し読みができます</p><a class="go" href="/math-site/books/" data-cta="ladder_books">本を選ぶ</a></li>
-<li><div class="n"><small>03 ／ 見る</small><b>動画講座（Udemy）</b><em><span class="coupon-note">クーポンで1,500円・あと<span class="days"></span>日</span><span class="coupon-after" hidden>価格はUdemyで</span></em></div><p>説明を聞きながら、確認問題で確かめたい方に。</p><p class="safe">30日以内なら、Udemyの決まりにそって返金を申請できます</p><a class="go" href="#udemy" data-cta="ladder_video">講座を見る</a></li>
+<li><div class="n"><small>03 ／ 見る</small><b>動画講座（Udemy）</b><em><span class="coupon-note">クーポンで1,500円<span class="days-w" hidden>・あと<span class="days"></span>日</span></span><span class="coupon-after" hidden>価格はUdemyで</span></em></div><p>説明を聞きながら、確認問題で確かめたい方に。</p><p class="safe">30日以内なら、Udemyの決まりにそって返金を申請できます</p><a class="go" href="#udemy" data-cta="ladder_video">講座を見る</a></li>
 <li class="top"><div class="n"><small>04 ／ 聞く</small><b>1対1の個別指導</b><em>1回60分・2,000円〜5,000円</em></div><p>止まっているところを、その場で質問したい方に。</p><p class="safe">1回だけでも受けられます</p><a class="go" href="https://www.street-academy.com/steachers/963434?conversion_name=direct_message&amp;openExternalBrowser=1&amp;tracking_code=21caa792b17694b3e742001a63bbc0bf" rel="noopener" data-cta="ladder_lesson">日程を見る</a></li>
 <li><div class="n"><small>05 ／ 続ける</small><b>月額添削</b><em>月9,000円</em></div><p>通話なしで、解いたものを文章で見てほしい方に。</p><p class="safe">月4回まで、3日以内に返信します</p><a class="go" href="https://www.street-academy.com/subscription/services/5196" rel="noopener" data-cta="ladder_monthly">内容を見る</a></li>
 </ol>
@@ -438,7 +438,7 @@ h1{font-family:var(--min);font-weight:800;font-size:clamp(40px,6.2vw,84px);line-
 <li><a href="https://www.udemy.com/course/japanese-math-fractions-part-2/?referralCode=D10D7AF27DDEBEBC7A13&amp;couponCode=BUNSU1500" rel="noopener"><small>算数・第2弾</small><b>図でわかる分数</b><span>1/2＋1/3はなぜ2/5ではないのか。通分・約分・分数のかけ算わり算を図で。</span><em>Udemyで見る →</em></a></li>
 <li><a href="https://www.udemy.com/course/math-the-japanese-way-1/?referralCode=A692464DD56E41857725&amp;couponCode=MAKETEN" rel="noopener" lang="en"><small>English</small><b>Math the Japanese Way, Part 1</b><span>From making 10 to division, taught the way Japanese classrooms do.</span><em>View on Udemy →</em></a></li>
 </ul>
-<p class="fine" style="margin-top:20px">買ってから30日以内なら、Udemyの決まりにそって返金を申請できます。<span class="coupon-note">クーポンは1月18日まで（あと<span class="days"></span>日）。</span><br>仕事で使うExcel・AI・テストの講座は、<a href="/math-site/work-tools/" style="color:var(--gold2);text-decoration:underline">仕事の道具のページ</a>にまとめています。</p>
+<p class="fine" style="margin-top:20px">買ってから30日以内なら、Udemyの決まりにそって返金を申請できます。<span class="coupon-note">クーポンは1月18日まで<span class="days-w" hidden>（あと<span class="days"></span>日）</span>。</span><br>仕事で使うExcel・AI・テストの講座は、<a href="/math-site/work-tools/" style="color:var(--gold2);text-decoration:underline">仕事の道具のページ</a>にまとめています。</p>
 </div>
 </section>
 
@@ -595,7 +595,7 @@ function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 /* お知らせ帯とクーポン：期限（2027-01-19 00:00 日本時間）をすぎたら消す */
 var END=Date.UTC(2027,0,18,15,0,0), notice=$('#notice');
-var left=Math.max(1,Math.ceil((END-Date.now())/864e5));$$('.days').forEach(function(e){e.textContent=left});
+var left=Math.max(1,Math.ceil((END-Date.now())/864e5));$$('.days').forEach(function(e){e.textContent=left});$$('.days-w').forEach(function(e){e.hidden=false});
 if(Date.now()>=END){
   $$('.coupon-after').forEach(function(e){e.hidden=false});
   notice.remove();
