@@ -1,0 +1,17 @@
+{
+ "name": "すだ数学",
+ "short_name": "すだ数学",
+ "start_url": "/math-site/",
+ "scope": "/math-site/",
+ "display": "standalone",
+ "background_color": "#0B1229",
+ "theme_color": "#0B1229",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "/math-site/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
