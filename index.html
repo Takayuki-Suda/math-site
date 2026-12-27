@@ -62,14 +62,14 @@ h1,h2,h3,p{margin:0}
 <div id="progress" aria-hidden="true"></div>
 <style>#progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--gold);transform-origin:left;z-index:60;transform:scaleX(0)}@supports (animation-timeline:scroll()){#progress{transform:none}}</style>
 
-<!-- お知らせ帯：2027年1月19日（日本時間）になると自動で消えます -->
+<!-- お知らせ帯：1月3日まで＝数学すごろく。1月4日（日本時間）から自動でUdemyの案内にもどり、1月19日に自動で消えます（切りかえは下のほうの JavaScript） -->
 <style>
 #notice{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#0B1229;font-size:14px;padding:4px 8px 4px 16px}
 #notice a{color:#0B1229;padding:8px 4px;font-weight:500}#notice b{margin-right:10px}
 #notice button{background:transparent;border:0;width:44px;height:44px;font-size:20px;line-height:1;color:#0B1229;flex:none}
 </style>
 <div id="notice" role="region" aria-label="お知らせ">
-<a href="#udemy"><b>お知らせ</b>Udemyの算数講座が、1月18日まで1,500円です →</a>
+<a href="/math-site/sugoroku/" id="notice-a"><b>お知らせ</b>家族で遊べる「数学すごろく」 →</a>
 <button type="button" id="notice-x" aria-label="お知らせを閉じる">×</button>
 </div>
 
@@ -603,8 +603,16 @@ if(Date.now()>=END){
   notice.remove();
   $$('.coupon-note').forEach(function(e){e.remove()});
   $$('a[href*="couponCode="]').forEach(function(a){a.href=a.href.replace(/[?&]couponCode=[^&#]*/,'')});
-}else if(get('suda_notice_udemy0118')==='x'){notice.remove()}
-else{$('#notice-x').addEventListener('click',function(){notice.remove();set('suda_notice_udemy0118','x')})}
+}else{
+  /* 1月3日まではすごろく、4日からUdemy。閉じた記録は、それぞれ別に持つ */
+  var noticeKey='suda_notice_sugoroku', noticeA=$('#notice-a');
+  if(Date.now()>=Date.UTC(2027,0,3,15,0,0)){
+    noticeKey='suda_notice_udemy0118'; noticeA.href='#udemy';
+    noticeA.innerHTML='<b>お知らせ</b>Udemyの算数講座が、1月18日まで1,500円です →';
+  }
+  if(get(noticeKey)==='x'){notice.remove()}
+  else{$('#notice-x').addEventListener('click',function(){notice.remove();set(noticeKey,'x')})}
+}
 
 /* 大きなメニュー：押して開く。Escか外側を押すと閉じる */
 var mb=$('#menu-btn'), mega=$('#mega');
