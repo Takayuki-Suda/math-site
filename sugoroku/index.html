@@ -53,7 +53,7 @@ body.homemode .snow{display:none}
 .home > *{pointer-events:auto}
 .home.leaving{opacity:0;transform:scale(1.12)}
 .ttl{margin:0;line-height:1.14;font-size:clamp(38px,min(13.2vw,12.5vh),136px);letter-spacing:.02em;user-select:none}
-.ttl .ln{display:block;white-space:nowrap}
+.ttl .ln{display:block;white-space:nowrap}.ttl .l2{font-size:.76em;margin-top:.12em}
 .ttl .ch{display:inline-block;color:#ffd84d;text-shadow:0 .05em 0 #c9820f,0 .1em 0 #7a4705,0 .16em .22em rgba(0,0,0,.6),0 0 .5em rgba(255,200,80,.35);animation:ttlIn .75s cubic-bezier(.2,1.55,.4,1) both,ttlWave 3.4s ease-in-out infinite;animation-delay:calc(var(--i) * 75ms + .15s),calc(var(--i) * 130ms + 1.9s)}
 .ttl .l2 .ch{color:#fff;text-shadow:0 .05em 0 #f08a90,0 .1em 0 #b02c35,0 .16em .22em rgba(0,0,0,.6),0 0 .5em rgba(255,120,130,.35)}
 @keyframes ttlIn{0%{opacity:0;transform:translateY(-1.3em) scale(.3) rotate(-24deg)}100%{opacity:1;transform:none}}
@@ -1411,7 +1411,7 @@ body.coopmode .rp-vs,body:not(.coopmode) .rp-coop{display:none}
 <section class="view" id="v-home">
   <canvas id="titleFx" aria-hidden="true"></canvas>
   <div class="home">
-    <h1 class="ttl dela" aria-label="数学すごろく クリスマス会"><span class="ln l1" aria-hidden="true">数学すごろく</span><span class="ln l2" aria-hidden="true">クリスマス会</span></h1>
+    <h1 class="ttl dela" aria-label="数学すごろく こがね町を救え！"><span class="ln l1" aria-hidden="true">数学すごろく</span><span class="ln l2" aria-hidden="true">こがね町を救え！</span></h1>
     <p class="sub"><span>みんなの力で、</span><span>こがね町に明かりを取りもどそう！</span></p>
     <button class="startBtn dela" onclick="homeStart()">▶ スタート</button>
   </div>
@@ -1458,7 +1458,7 @@ body.coopmode .rp-vs,body:not(.coopmode) .rp-coop{display:none}
   <div class="story" id="story"><div class="st-line dela" id="stLine"></div></div>
   <div class="panel right" id="scorePanel"></div>
   <div class="strip" id="strip"></div>
-  <div class="opening" id="opening"><canvas id="songFx" aria-hidden="true"></canvas><div class="op-logo"><div class="sparks">✨🎄✨</div><div class="t1 dela">WELCOME TO</div><div class="t2 dela">数学すごろく<br>クリスマス会</div><div class="t3">― 冒険のはじまり ―</div></div>
+  <div class="opening" id="opening"><canvas id="songFx" aria-hidden="true"></canvas><div class="op-logo"><div class="sparks">✨🎄✨</div><div class="t1 dela">WELCOME TO</div><div class="t2 dela">数学すごろく</div><div class="t3">― 冒険のはじまり ―</div></div>
     <div class="op-lyric dela" id="opLyric" aria-hidden="true"></div>
     <button class="btn op-skip" onclick="window.skipShow&&window.skipShow()">スキップ ⏭</button><div class="introCard" id="introCard"></div></div>
   <div class="gachaUI" id="gachaUI"><div class="gTop" id="gTop"></div><div class="gBig" id="gBig"></div><div class="gSel" id="gSel"></div><div class="gRes" id="gRes"></div><button class="gNext" id="gNext"></button><div class="gFlash" id="gFlash"></div><button class="btn gSkip" id="gSkip" onclick="window.gachaFast&&window.gachaFast()">⏩ はやおくり</button></div>
@@ -12109,7 +12109,7 @@ async function storyShow(strike, pc, lc){
 function setLogo(co){
   const L = $('#opening .op-logo');
   L.querySelector('.t1').textContent = co ? `クリスマスまで あと${H.maxRound}週間` : 'WELCOME TO';
-  L.querySelector('.t2').innerHTML = co ? 'こがね町を<br>救え！' : '数学すごろく<br>クリスマス会';
+  L.querySelector('.t2').innerHTML = co ? 'こがね町を<br>救え！' : '数学すごろく';
   L.querySelector('.t3').textContent = co ? '― 数学の力で、町に明かりを ―' : '― 冒険のはじまり ―';
 }
 async function openingShow(){
@@ -12840,7 +12840,7 @@ function photoBanner(){
   if (GS.banner) return GS.banner;
   const t = canvasTex((g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7a1230'); gr.addColorStop(1, '#3a0a22'); g.fillStyle = gr; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 40); g.fill();
     g.lineWidth = 8; g.strokeStyle = '#ffd36b'; g.stroke();
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffe9a8'; g.font = `900 ${h * .42}px ${TITLE_FONT}`; g.fillText('数学すごろく クリスマス会', w / 2, h * .46);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffe9a8'; g.font = `900 ${h * .42}px ${TITLE_FONT}`; g.fillText('数学すごろく', w / 2, h * .46);
     g.font = `${h * .36}px ${EMOJI_FONT}`; g.fillText('🎄', h * .5, h * .5); g.fillText('🎄', w - h * .5, h * .5); }, 1024, 160);
   const b = new THREE.Mesh(new THREE.PlaneGeometry(8.4, 1.31), new THREE.MeshStandardMaterial({map:t, roughness:.5, emissive:'#ffffff', emissiveMap:t, emissiveIntensity:.25, transparent:true}));
   b.position.set(0, 5.6, -1.5); GS.scene.add(b); GS.banner = b; return b;
@@ -12985,7 +12985,7 @@ async function composeCard({pl, rk, src}){
   g.lineWidth = 14; g.strokeStyle = '#ffffff'; roundRect(g, 12, 12, W - 24, Hh - 24, 36); g.stroke();
   g.lineWidth = 4; g.strokeStyle = st[1]; roundRect(g, 30, 30, W - 60, Hh - 60, 28); g.stroke();
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = st[2]; g.font = `900 34px ${TITLE_FONT}`; g.fillText(hero ? 'こがね町を救え！ クリスマス会' : '数学すごろく クリスマス会', W / 2, 82);
+  g.fillStyle = st[2]; g.font = `900 34px ${TITLE_FONT}`; g.fillText(hero ? '数学すごろく こがね町を救え！' : '数学すごろく', W / 2, 82);
   g.font = `700 20px ${JP_FONT}`; g.fillText(`${fmtDate()}　思い出カード`, W / 2, 120);
   // 写真
   const px = 60, py = 146, pw = W - 120, ph = 510;
@@ -13062,7 +13062,7 @@ window.gachaFast = () => { GS.fast = true; };
 function endRollHTML(){
   const S = H.coop, hero = coopHeroes(), h = Math.max(0, Math.min(100, Math.round(S.happy))), did = PROJECTS.filter(p => S.lv[p.id] > 0);
   const face = (k, n) => `<img alt="" src="${CharArt.has(k) || CharArt.villagers.includes(k) ? CharArt.thumb(k, n) : THUMB[k] || ''}">`;
-  return `<section><p class="er-k">数学すごろく クリスマス会</p><h2 class="dela">こがね町を救え！</h2></section>
+  return `<section><p class="er-k">数学すごろく</p><h2 class="dela">こがね町を救え！</h2></section>
 <section><h3>出演</h3>${H.players.map(pl => `<div class="er-who">${face(pl.char, 192)}<div><b>${pl.cpu ? '🤖 ' : ''}${esc(pl.name)}${pl.cpu ? '' : ' さん'}</b><span>${jobIc(pl)} ${jobName(pl)}</span><i>${hero[pl.id].t}</i>${hero[pl.id].pro ? `<br><i class="er-pro">${hero[pl.id].pro}</i>` : ''}</div></div>`).join('')}</section>
 <section><h3>こがね町のみなさん</h3><p class="er-line"><small>司会</small>妖精の ノエル</p><p class="er-line">雪だるまの ゆきまる</p><p class="er-line">トナカイの プラス</p><p class="er-line">町長さん</p><div class="er-faces">${CharArt.villagers.map(k => face(k, 144)).join('')}</div><p class="er-line">村のみなさん</p></section>
 <section><h3>みんなでやったこと</h3><p class="er-happy">😊 幸せ度 ${COOP_CFG.startHappy} → ${h}</p>${did.length ? `<div class="er-chips">${did.map(p => `<span>${p.ic} ${p.lv[S.lv[p.id] - 1]}</span>`).join('')}</div>` : ''}</section>
