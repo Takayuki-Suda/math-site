@@ -358,8 +358,10 @@ h1{font-family:var(--min);font-weight:800;font-size:clamp(40px,6.2vw,84px);line-
 
 <style>
 #about7 .wrap{display:flex;flex-wrap:wrap;gap:44px 72px;align-items:center}
-#about7 figure{flex:1 1 340px;margin:0;min-width:0}
+#about7 .figs{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:26px}
+#about7 figure{margin:0;min-width:0}
 #about7 figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--gold)}
+#about7 .nb img{aspect-ratio:1040/384}
 #about7 figcaption{font-size:13px;color:var(--mut);margin-top:10px}
 #about7 .t{flex:1 1 420px;display:flex;flex-direction:column;gap:26px}
 #about7 h2{font-family:var(--min);font-size:clamp(21px,3vw,38px);line-height:1.6}
@@ -370,7 +372,10 @@ h1{font-family:var(--min);font-weight:800;font-size:clamp(40px,6.2vw,84px);line-
 </style>
 <section class="sec alt" id="about7">
 <div class="wrap rv">
-<figure><img src="/math-site/images/research-notebook-top.jpg" width="1040" height="384" alt="楕円曲線の計算が書かれた研究ノート" loading="lazy" decoding="async"><figcaption>いまも書き続けている、楕円曲線のノート。</figcaption></figure>
+<div class="figs">
+<figure><img src="/math-site/images/fmaizu-radio-20261228.jpg" width="880" height="660" alt="エフエム会津のスタジオで、数学カードバトルのカードを持つ須田貴之" loading="lazy" decoding="async"><figcaption>2026年12月28日、エフエム会津「わいわいJAM TIME」に出演しました。<br>写真：エフエム会津<br><a class="link" href="https://note.com/cute_fairy5194/n/n0a3d1cf85797" target="_blank" rel="noopener">出演の記事を読む →</a></figcaption></figure>
+<figure class="nb"><img src="/math-site/images/research-notebook-top.jpg" width="1040" height="384" alt="楕円曲線の計算が書かれた研究ノート" loading="lazy" decoding="async"><figcaption>いまも書き続けている、楕円曲線のノート。</figcaption></figure>
+</div>
 <div class="t">
 <p class="eyebrow">AUTHOR</p>
 <h2><span class="nw">遠回りをしたから、</span><br><span class="nw">置いていかれる気持ちがわかる。</span></h2>
