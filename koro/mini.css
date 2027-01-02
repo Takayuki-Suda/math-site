@@ -1,0 +1,29 @@
+/* カードバトル・グラフ・トレジャー：ころべこの色と文字にそろえる（ゲームの形はそのまま） */
+html.kg{--bg:#0d43c4;--bg2:#0c1f68;--bg3:#1a3186;--line:#fff;--gold:#ffdf3d;--gold-lt:#ffdf3d;--white:#fff;--gray:#d3ddf8;--you:#7cc4ff;--cpu:#ff9d90;--krf:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;background:#0d43c4}
+html.kg body{background:transparent!important;font-family:var(--krf);position:relative}
+html.kg body::before{content:"";position:fixed;z-index:-2;inset:0;background:radial-gradient(circle at 50% 180px,#7fc4ff 0,rgba(63,140,255,.5) 150px,rgba(20,80,220,0) 420px),repeating-conic-gradient(from 0deg at 50% 180px,#1a5cec 0 9deg,#0d43c4 9deg 18deg)}
+html.kg .site-nav{background:#0A1338;border-bottom:0;font-family:var(--krf)}html.kg .site-nav__logo{color:#ffdf3d}
+html.kg :is(.cb-hero,.gt-hero){background:none;position:relative}
+html.kg :is(.cb-badge,.gt-badge){background:#d8231f;color:#fff;border:0;letter-spacing:0;font-weight:900;font-size:14px;padding:3px 16px}
+html.kg :is(.cb-hero,.gt-hero) h1{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--krf);font-weight:900;color:#fff;font-size:clamp(23px,7vw,42px);line-height:1.3;letter-spacing:0}
+html.kg h1 img{width:clamp(54px,15vw,86px);height:auto;flex:none}
+html.kg h1 .kt{position:relative;z-index:0;display:inline-block;white-space:nowrap;color:#ffdf3d}
+html.kg h1 .kt::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;color:#071a5e;-webkit-text-stroke:.24em #071a5e;text-shadow:0 .09em 0 #071a5e;stroke-linejoin:round}
+html.kg :is(.cb-hero,.gt-hero) p{color:#fff;font-weight:700}html.kg .cb-hero .cb-level{color:#fff;font-weight:900}html.kg .cb-en a{color:#fff}
+html.kg :is(.cb-box,.cb-field,.gt-boardbox,.gt-box,.gt-rules,.gt-map){border:4px solid #fff;border-radius:22px;box-shadow:0 6px 0 rgba(4,16,80,.45)}
+html.kg :is(.cb-bar,.gt-score,.gt-lines,.gt-log){border-color:rgba(255,255,255,.35);border-radius:16px}
+html.kg .cb-quick{background:#0c1f68;border-color:#ffdf3d}html.kg .cb-field{background:#0c1f68}
+html.kg :is(.cb-btn,.gt-btn,.cb-lv,.cb-key,.cb-in,.cb-tg,.gt-card,.gt-opt,.gt-in){font-family:var(--krf);font-weight:800}
+html.kg :is(.cb-main,.gt-main),html.kg :is(.cb-main,.gt-main):hover{background:#ffdf3d;color:#16205a;font-weight:900;box-shadow:0 5px 0 #a87400;border:0;filter:none}
+html.kg .cb-field .cb-main{box-shadow:0 0 0 6px #0c1f68,0 5px 0 6px #a87400}html.kg .gt-sticky{box-shadow:0 0 0 8px #0c1f68,0 5px 0 0 #a87400}
+html.kg .cb-lv{background:#fff;color:#16205a;border:0;box-shadow:0 4px 0 #93a8dd;border-radius:14px}html.kg .cb-lv small{color:#3c4876;font-size:12px;font-weight:700}html.kg .cb-lv[aria-pressed="true"]{background:#ffdf3d;color:#16205a;box-shadow:0 4px 0 #a87400}
+html.kg .cb-charcard{background:#1a3186;border-color:transparent;border-radius:18px}html.kg .cb-charcard:hover{border-color:#7cc4ff}html.kg .cb-ch-sym{text-shadow:none}html.kg .cb-ch-story{color:#d3ddf8}
+html.kg :is(.cb-in,.cb-key,.cb-cpuch select,.gt-in){background:#fff;color:#16205a;border:0;box-shadow:0 3px 0 #93a8dd}
+html.kg .cb-card{background:linear-gradient(165deg,#21409f,#0b1a5a 72%);font-family:var(--krf)}html.kg .cb-back{background:#d8231f;border-color:#ffdf3d}html.kg .cb-slotbig{border-color:#7e97df;color:#7e97df}html.kg .cb-heart.is-lost{background:#3a4f9a}html.kg .cb-off{color:#5a70bb}
+html.kg .cb-log ol{background:#0b1a5a}html.kg .cb-rules,html.kg .cb-quick-how,html.kg .gt-rules :is(p,li),html.kg .gt-turninfo,html.kg .gt-note{color:#fff}html.kg .cb-proto,html.kg .cb-more,html.kg .gt-cta{color:#fff;font-weight:700}
+html.kg .gt-plate{fill:#081650;stroke:#7e97df}html.kg .gt-grid line{stroke:#3c56ad}html.kg .gt-dots circle{fill:#9db2ee}html.kg #gt-board{font-family:var(--krf)}
+html.kg .gt-more a{background:#fff;color:#1b3fa8;border:0;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgba(4,16,80,.5)}html.kg .gt-rules th,html.kg .gt-rules td{border-color:rgba(255,255,255,.3)}html.kg .gt-guide{background:#0f3a5e}
+html.kg .kback{display:block;text-align:center;margin:26px 14px 34px;color:#fff;font-weight:800;font-size:16px;text-underline-offset:4px}
+html.kg #sa-cta .sa-box{background:#fff;border:0;border-radius:22px;color:#16205a;box-shadow:0 7px 0 rgba(4,16,80,.45)}html.kg #sa-cta :is(.sa-lead,.sa-text){color:#16205a}html.kg #sa-cta .sa-label{color:#1b3fa8}html.kg #sa-cta .sa-btn{background:#eaf2ff;color:#16205a;box-shadow:0 4px 0 #a9c0ee}html.kg #sa-cta .sa-sub{color:#0c4fc0}html.kg #sa-cta .sa-note{color:#3c4876}
+html.kg .cb-lname{white-space:nowrap}
+html.kg .gt-hero a,html.kg .gt-cta a{color:#fff;font-weight:800;text-underline-offset:3px}

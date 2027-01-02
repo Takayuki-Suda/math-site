@@ -19,6 +19,17 @@
 function BossBattle(cfg){
   'use strict';
   var HP=cfg.hp||5, HEARTS=cfg.hearts||3;
+  var KORO=window.KORO||null; /* 小学・中学・高校のボスだけ、ころべこの見た目にする */
+  var HF='a', HIMG='/math-site/images/top/koro-s-', HSV='', hero=null;
+  if(KORO){
+    var hc=''; try{ hc=localStorage.getItem('rpg_char')||''; }catch(e){}
+    if(hc==='siro') HF='w';
+    if(!document.getElementById('kfont')){ var kf=document.createElement('link'); kf.id='kfont'; kf.rel='stylesheet'; kf.href='https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap'; document.head.appendChild(kf); }
+  }
+  var PF=HF==='w'?'a':'w';                       /* もう1人（説明する役） */
+  function hface(k){ if(hero) hero.querySelector('img').src=HIMG+HF+(HF==='w'&&k==='x'?'o':k)+'.webp'; }
+  function hmove(c){ if(!hero) return; hero.classList.remove('jump','fall'); void hero.offsetWidth; hero.classList.add(c); }
+  function kboom(t,ng){ var b=document.getElementById('bbBoom'); if(!b) return; b.className='kboom'+(ng?' ng':''); b.textContent=t; void b.offsetWidth; b.classList.add('go'); }
   var kids=!!cfg.kids;
   var th=cfg.theme||{main:'#e8884b',glow:'rgba(232,136,75,.5)',dark:'#7a3b12'};
 
@@ -265,7 +276,7 @@ function BossBattle(cfg){
   var stage=document.createElement('div');
   stage.className='bb-stage';
   stage.innerHTML=
-    '<a class="bb-flee" href="'+cfg.fleeHref+'">← '+(kids?'にげる（マップにもどる）':'退却する（マップに戻る）')+'</a>'+
+    '<a class="bb-flee" href="'+cfg.fleeHref+'">← '+(KORO?(kids?'にげる':'逃げる'):kids?'にげる（マップにもどる）':'退却する（マップに戻る）')+'</a>'+
     '<div class="bb-arena" id="bbArena">'+
       '<div class="bb-bar-row">'+
         '<span class="bb-boss-name">'+cfg.theme.icon+' '+cfg.name+'</span>'+
@@ -277,6 +288,7 @@ function BossBattle(cfg){
         '<span class="bb-dots" id="bbDots"></span>'+
       '</div>'+
       '<div class="bb-redflash" id="bbRed"></div>'+
+      (KORO?'<div class="bb-hero" id="bbHero"><img src="'+HIMG+HF+'n.webp" alt=""'+(HF==='w'?' style="transform:scaleX(-1)"':'')+' width="300" height="300"></div><div class="kboom" id="bbBoom" aria-hidden="true"></div>':'')+
     '</div>'+
     '<div class="bb-panel" id="bbPanel"></div>';
   document.body.appendChild(stage);
@@ -284,6 +296,7 @@ function BossBattle(cfg){
   var cv=document.getElementById('bbCv');
   var arena=document.getElementById('bbArena');
   var panel=document.getElementById('bbPanel');
+  hero=document.getElementById('bbHero');
   var W=720,H=330,DPR=Math.min(2,window.devicePixelRatio||1);
   cv.width=W*DPR; cv.height=H*DPR;
   var ctx2=cv.getContext('2d');
@@ -315,7 +328,7 @@ function BossBattle(cfg){
     /* 背景 */
     var g=ctx2.createRadialGradient(W/2,H*0.42,30,W/2,H*0.42,W*0.62);
     g.addColorStop(0,th.dark); g.addColorStop(1,'#060410');
-    ctx2.fillStyle=g; ctx2.fillRect(0,0,W,H);
+    ctx2.fillStyle=g; if(!KORO) ctx2.fillRect(0,0,W,H); /* ころべこの見た目では、青い放射を後ろ（CSS）に置く。形態で色が変わるのはボスだけ */
     /* ただよう光の粒 */
     ctx2.save();
     for(var i=0;i<14;i++){
@@ -353,6 +366,7 @@ function BossBattle(cfg){
 
     /* ボス本体 */
     ctx2.save();
+    if(KORO) ctx2.translate(60,0);
     if(S.hurtT>0){
       ctx2.translate((Math.random()-0.5)*10*S.hurtT,(Math.random()-0.5)*10*S.hurtT);
     }
@@ -409,15 +423,16 @@ function BossBattle(cfg){
     lastSig=current.q;
     var choices=current.c.map(function(c,i){ return {c:c,i:i}; });
     shuffle(choices);
-    var h='<div class="bb-qno">'+(kids?'もんだい ':'QUESTION ')+(HPcur-S.hp+1)+' / '+HPcur+
-      (form>1?'<span style="color:'+FORM_DEFS[form-1].auraC+';margin-left:10px;">'+FORM_DEFS[form-1].label+'</span>':'')+'</div>'+
+    var h='<div class="bb-qno">'+(kids?'もんだい ':(KORO?'問題 ':'QUESTION '))+(HPcur-S.hp+1)+' / '+HPcur+
+      (form>1?'<span style="color:'+(KORO?'#fff':FORM_DEFS[form-1].auraC)+';margin-left:10px;">'+FORM_DEFS[form-1].label+'</span>':'')+'</div>'+
       '<div class="bb-qtext">'+current.q+'</div>'+
-      '<div class="bb-choices">';
+      '<div class="bb-choices'+(KORO&&KORO.short(current.c,9)?' short':'')+'">';
     choices.forEach(function(ch){
-      h+='<button class="bb-choice" data-i="'+ch.i+'">'+ch.c+'</button>';
+      h+='<button class="bb-choice" data-i="'+ch.i+'">'+(KORO?'<span>'+ch.c+'</span>':ch.c)+'</button>';
     });
     h+='</div><div class="bb-fb" id="bbFb"></div>';
-    panel.innerHTML=h;
+    panel.innerHTML=h; hface('n');
+    if(KORO){ var pt=arena.getBoundingClientRect().top; if(pt<0) window.scrollTo({top:0,behavior:KORO.calm?'auto':'smooth'}); }
     Array.prototype.forEach.call(panel.querySelectorAll('.bb-choice'),function(btn){
       btn.addEventListener('click',function(){ answer(parseInt(btn.dataset.i,10),btn); });
     });
@@ -435,12 +450,13 @@ function BossBattle(cfg){
       arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake');
       renderHud();
       if(window.RPG) RPG.quizCorrect();
+      if(KORO){ hface('s'); hmove('jump'); kboom('せいかい！'); KORO.burstAt(arena,20); }
       if(S.hp<=0){
         /* 1形態だけ戦う：この形態を倒したら勝利（連戦しない） */
-        fb.innerHTML='<span style="color:#2ecc71;">'+(kids?'⚔️ かいしんのいちげき！！':'⚔️ 会心の一撃！！')+'</span>';
+        fb.innerHTML=KORO?KORO.say([[PF,kids?'これで さいご！':'これで最後！',PF==='w'?'ws':'as']]):'<span style="color:#2ecc71;">'+(kids?'⚔️ かいしんのいちげき！！':'⚔️ 会心の一撃！！')+'</span>';
         setTimeout(win,900);
       }else{
-        fb.innerHTML='<span style="color:#2ecc71;">'+(kids?'⚔️ こうげきがヒット！ボスがひるんでいる！':'⚔️ 攻撃がヒット！ボスがひるんでいる！')+'</span>';
+        fb.innerHTML=KORO?KORO.say([[PF,(kids?'あと ':'あと')+S.hp+(kids?'もん！':'問！'),PF==='w'?'ws':'as']]):'<span style="color:#2ecc71;">'+(kids?'⚔️ こうげきがヒット！ボスがひるんでいる！':'⚔️ 攻撃がヒット！ボスがひるんでいる！')+'</span>';
         qIdx++;
         setTimeout(showQuestion,1100);
       }
@@ -452,6 +468,7 @@ function BossBattle(cfg){
       S.hearts--;
       SfxRoar();
       if(window.RPG) RPG.quizWrong();
+      if(KORO){ hface('x'); hmove('fall'); kboom('ざんねん！',true); if(S.hearts>0) setTimeout(function(){ hface('n'); },1150); }
       document.getElementById('bbRed').classList.remove('on');
       void document.getElementById('bbRed').offsetWidth;
       document.getElementById('bbRed').classList.add('on');
@@ -459,13 +476,15 @@ function BossBattle(cfg){
       renderHud();
       var expl='<span style="color:#ff8a80;">'+(kids?'💥 ボスのはんげき！':'💥 ボスの反撃を受けた！')+'</span>'+
         '<div class="bb-exp">'+(kids?'こたえ：':'正解：')+'<strong>'+current.c[current.a]+'</strong><br>'+current.exp+'</div>';
+      if(KORO) expl=KORO.say([[HF,KORO.pick(KORO.NG),HF==='a'?'aw':'wn'],[PF,(kids?'こたえは ':'答えは ')+'<b>'+current.c[current.a]+'</b>。<br>'+current.exp,PF==='w'?'wn':'aw']]);
       if(S.hearts<=0){
         fb.innerHTML=expl;
-        setTimeout(lose,1400);
+        setTimeout(lose,KORO?3600:1400); /* 最後の1問も、説明を読めるように待つ */
       }else{
         /* 同じスロットに別の問題を補充（なければ同じ問題に再挑戦） */
         if(pool.length>0) queue[qIdx]=pool.shift();
-        fb.innerHTML=expl+'<button class="bb-next" id="bbNext">'+(kids?'たちあがって つぎへ →':'立ち上がって次へ →')+'</button>';
+        fb.innerHTML=expl+'<button class="bb-next" id="bbNext">'+(KORO?(kids?'おきて つぎへ':'起きて、次へ'):kids?'たちあがって つぎへ →':'立ち上がって次へ →')+'</button>';
+        if(KORO) setTimeout(function(){ var g=document.getElementById('bbNext'); if(g) g.scrollIntoView({block:'nearest',behavior:KORO.calm?'auto':'smooth'}); },700);
         document.getElementById('bbNext').addEventListener('click',showQuestion);
       }
     }
@@ -499,8 +518,9 @@ function BossBattle(cfg){
     var ov=document.createElement('div');
     ov.className='bb-ov';
     var h='<div class="bb-ov-inner">'+
-      '<div style="font-size:3.4rem;margin-bottom:6px;">'+cfg.theme.icon+'💥</div>'+
-      '<div class="bb-win-title">'+(kids?'ボスをたおした！！':'ボス撃破！！')+'</div>'+
+      (KORO?'<div class="bb-win-title"><span class="kt y" data-t="'+(kids?'ボスに かった！':'ボスに勝った！')+'">'+(kids?'ボスに かった！':'ボスに勝った！')+'</span></div>'+duo('s','s',kids?'かったぞー！':'勝ったぞー！',kids?'うん、つよかった。':'うん、強かった。')
+      :'<div style="font-size:3.4rem;margin-bottom:6px;">'+cfg.theme.icon+'💥</div>'+
+      '<div class="bb-win-title">'+(kids?'ボスをたおした！！':'ボス撃破！！')+'</div>')+
       '<div class="bb-win-msg">'+v.msg+'</div>';
     if(v.cta){
       var ctaTarget=/^mailto:/i.test(v.cta.href)?'':' target="_blank" rel="noopener"';
@@ -519,24 +539,26 @@ function BossBattle(cfg){
           '<div class="bb-door-l"></div><div class="bb-door-r"></div>'+
           '<div class="bb-door-frame"></div>'+
         '</div>'+
-        '<a class="bb-door-go" href="'+cfg.fleeHref+'?from=boss">⛩ '+(kids?'フィールドに もどる':'フィールドに戻る')+'</a>'+
+        '<a class="bb-door-go" href="'+cfg.fleeHref+'?from=boss">'+(KORO?'':'⛩ ')+(KORO?(kids?'ちずに もどる':'地図に戻る'):kids?'フィールドに もどる':'フィールドに戻る')+'</a>'+
       '</div></div>';
     ov.innerHTML=h;
     document.body.appendChild(ov); lockBg(true);
   }
 
+  function duo(a,w,ta,tw){ return '<div class="kduo"><div class="kb ra">'+ta+'</div><div class="kb wa">'+tw+'</div><img class="a" src="'+HIMG+'a'+a+'.webp" alt="ころべこ" width="560" height="560"><img class="w" src="'+HIMG+'w'+w+'.webp" alt="しろべこ" width="460" height="460"></div>'; }
   /* ── 敗北 ── */
   function lose(){
     var ov=document.createElement('div');
     ov.className='bb-ov';
     ov.innerHTML='<div class="bb-ov-inner">'+
-      '<div style="font-size:3.2rem;margin-bottom:10px;">💫</div>'+
+      (KORO?'<div class="bb-win-title"><span class="kt" data-t="'+(kids?'ころんじゃった…':'転んでしまった…')+'">'+(kids?'ころんじゃった…':'転んでしまった…')+'</span></div>'+duo('x','n',kids?'いてて……。':'いてて……。',kids?'7かい ころんでも、8かい おきる。':'七転び八起き。')
+      :'<div style="font-size:3.2rem;margin-bottom:10px;">💫</div>'+
       '<div style="font-size:1.5rem;font-weight:900;color:#ff8a80;margin-bottom:16px;letter-spacing:.1em;">'+
-        (kids?'たおれてしまった…':'倒れてしまった…')+'</div>'+
+        (kids?'たおれてしまった…':'倒れてしまった…')+'</div>')+
       '<div class="bb-win-msg">'+(kids
         ?'まけは はずかしいことじゃない。<br>たちあがらないことだけが、まけなんだ。<br>きみなら ぜったいに倒せる。— 須田先生'
         :'負けは恥ではない。<br>立ち上がらないことだけが、敗北だ。<br>もう一度、挑んでみよう。— 須田先生')+'</div>'+
-      '<button class="bb-fight" id="bbRetry">🔥 '+(kids?'もういちど いどむ':'もう一度挑む')+'</button>'+
+      '<button class="bb-fight" id="bbRetry">'+(KORO?'':'🔥 ')+(KORO?(kids?'おきて もういちど！':'起きて、もう一度！'):kids?'もういちど いどむ':'もう一度挑む')+'</button>'+
       '<a class="bb-sub-link" href="'+cfg.fleeHref+'">'+(kids?'しゅぎょうしてから またくる':'修行してから出直す')+'</a>'+
       '</div>';
     document.body.appendChild(ov); lockBg(true);
@@ -558,23 +580,24 @@ function BossBattle(cfg){
     ov.className='bb-ov';
     var h='<div class="bb-ov-inner">'+
       '<div class="bb-intro-no">BOSS '+cfg.no+'</div>'+
-      '<div class="bb-intro-name">'+cfg.name+'</div>'+
-      '<div class="bb-intro-sub">─ '+cfg.sub+' ─</div>';
+      '<div class="bb-intro-name">'+(KORO?'<span class="kt" data-t="'+cfg.name+'">'+cfg.name+'</span>':cfg.name)+'</div>'+
+      '<div class="bb-intro-sub">'+(KORO?cfg.sub:'─ '+cfg.sub+' ─')+'</div>'+(KORO?duo('o','n',kids?'つよそう……！':'強そう……！',kids?'おちついて いこう。':'落ち着いて、いこう。')+'<div class="bb-introbox">':'');
     cfg.intro.forEach(function(line,i){
       h+='<div class="bb-intro-line" style="animation-delay:'+(0.5+i*0.8)+'s;">'+line+'</div>';
     });
+    if(KORO) h+='</div>';
     if(again){
       var flabel=(cf===3)?(kids?'さいしゅうけいたい':'最終形態'):fd.label;
-      h+='<div style="margin-top:22px;color:#e8c96b;font-weight:900;">👑 '+(kids?'このボスは すでにたおした！':'このボスは撃破済みだ。')+'</div>'+
-        '<div style="margin-top:8px;color:'+fd.auraC+';font-weight:900;font-size:1.05rem;letter-spacing:.08em;">'+
+      h+=(KORO?'<div class="bb-again" style="margin-top:20px;">':'<div style="margin-top:22px;color:#e8c96b;font-weight:900;">👑 ')+(kids?'このボスは すでにたおした！':'このボスは撃破済みだ。')+'</div>'+
+        '<div'+(KORO?' class="bb-again"':'')+' style="margin-top:8px;color:'+fd.auraC+';font-weight:900;font-size:1.05rem;letter-spacing:.08em;">'+
           (kids?'こんかいは ':'今回は ')+flabel+(kids?' との しょうぶ だ！':' との勝負だ。')+'</div>'+
-        '<div style="margin-top:8px;color:#ff9d8a;font-weight:700;font-size:.92rem;line-height:1.9;">「'+(kids
+        '<div'+(KORO?' class="bb-again"':'')+' style="margin-top:8px;color:#ff9d8a;font-weight:700;font-size:.92rem;line-height:1.9;">「'+(kids
           ?'まえより つよくなって いるぞ……'
           :'前より強くなっている。受けてみよ。')+'」</div>'+
         '<div><button class="bb-fight" id="bbStart" type="button" style="background:linear-gradient(135deg,#2a0a30,'+fd.auraC+');border-color:'+fd.auraC+';">⚔️ '+
           (kids?'たたかう':'挑む')+'</button></div>'+
         '<div class="bb-cta-note">'+(kids?'もんだいは まいかい かわるよ（かてば +30XP）':'問題は毎回ランダムに変わる・勝てば +30XP')+'</div>'+
-        '<a class="bb-door-go" style="margin-top:16px;" href="'+cfg.fleeHref+'?from=boss">⛩ '+(kids?'フィールドに もどる':'フィールドに戻る')+'</a>';
+        '<a class="bb-door-go" style="margin-top:16px;" href="'+cfg.fleeHref+'?from=boss">'+(KORO?'':'⛩ ')+(KORO?(kids?'ちずに もどる':'地図に戻る'):kids?'フィールドに もどる':'フィールドに戻る')+'</a>';
     }else{
       h+='<button class="bb-fight" id="bbStart" type="button">⚔️ '+(kids?'たたかう':'立ち向かう')+'</button>'+
         '<a class="bb-sub-link" href="'+cfg.fleeHref+'">'+(kids?'まだ こころのじゅんびが…（もどる）':'まだ心の準備が…（戻る）')+'</a>';

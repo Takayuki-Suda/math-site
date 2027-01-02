@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="koro kp kpd">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -410,7 +410,7 @@
     font-size: 0.9rem;
   }
 </style>
-<!--hreflang--><link rel="canonical" href="https://takayuki-suda.github.io/math-site/ko/kyokugen.html"><link rel="alternate" hreflang="ja" href="https://takayuki-suda.github.io/math-site/ko/kyokugen.html"><link rel="alternate" hreflang="en" href="https://takayuki-suda.github.io/math-site/en/ko/kyokugen.html"><link rel="alternate" hreflang="x-default" href="https://takayuki-suda.github.io/math-site/ko/kyokugen.html"><script src="/math-site/ga.js" defer></script><!--/hreflang-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap"><link rel="stylesheet" href="/math-site/koro/page.css"><script src="/math-site/koro/koro.js" defer></script><script src="/math-site/koro/page.js" defer></script><!--hreflang--><link rel="canonical" href="https://takayuki-suda.github.io/math-site/ko/kyokugen.html"><link rel="alternate" hreflang="ja" href="https://takayuki-suda.github.io/math-site/ko/kyokugen.html"><link rel="alternate" hreflang="en" href="https://takayuki-suda.github.io/math-site/en/ko/kyokugen.html"><link rel="alternate" hreflang="x-default" href="https://takayuki-suda.github.io/math-site/ko/kyokugen.html"><script src="/math-site/ga.js" defer></script><!--/hreflang-->
 <link rel="icon" href="/math-site/favicon.svg" type="image/svg+xml"><link rel="icon" href="/math-site/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/math-site/apple-touch-icon.png"></head>
 <body>
 
@@ -493,19 +493,18 @@
 <script src="/math-site/nav.js" defer></script>
 <main id="main" style="display:contents">
 
-<nav class="nav-dots" id="navDots"></nav>
+<nav class="nav-dots" id="navDots" hidden></nav>
 
+<!-- ころべこの見出し -->
+<header class="khd">
+  <div class="tag">高校数学Ⅲ</div>
+  <h1><span class="l" data-t="sin x / x の極限は">sin x / x の極限は</span><br><span class="l l2" data-t="なぜ 1 になる？">なぜ 1 になる？</span></h1>
+  <p class="ld">高校で習った、はさみうちの証明。よく見ると、まだ確かめていないところが1つある。</p>
+  <div class="kduo"><div class="kb ra">0÷0だから、0！</div><div class="kb wa">……ほんと？</div><img class="a" src="/math-site/images/top/koro-s-ao.webp" alt="ころべこ" width="560" height="560"><img class="w" src="/math-site/images/top/koro-s-wn.webp" alt="しろべこ" width="460" height="460"></div>
+</header>
+<div class="ktalk"><div class="say"><div class="p w"><i class="fc wn"></i><div class="t">x はラジアンです。0 ＜ x ＜ π/2 で sin x ＜ x ＜ tan x から cos x ＜ sin x / x ＜ 1。負の側でも比は同じです。では cos x が1に近づくことは、何を使って示せるでしょうか。<div style="display:flex;flex-wrap:wrap;gap:3px 22px;margin-top:6px"><a href="/math-site/ko/sankakuhi.html" style="color:#006256;font-weight:700;text-decoration:underline">三角比から復習 →</a><a href="/math-site/learn/" style="color:#245569;text-decoration:underline">学び直しの目次</a></div></div></div></div></div>
 <div class="container">
 
-  <!-- ヒーロー -->
-  <div class="hero section" id="s0">
-    <div class="hero-label">高校数学の「亀裂」を辿る</div>
-    <h1>sin x / x の極限は<br>なぜ 1 になる？</h1>
-    <div class="hero-formula">lim<sub style="font-size:0.6em">x→0</sub> (sin x / x) = 1</div>
-    <p>高校で習ったあの証明。図を使って、はさみうちで、「ほら1になった」。<br>
-    でも待ってほしい。その証明の中に、静かな矛盾が潜んでいる。</p>
-  </div>
-<div style="box-sizing:border-box;margin:18px auto;padding:16px 19px;width:calc(100% - 34px);max-width:760px;background:#f0f8f4;color:#153e43;border-left:4px solid #188274;border-radius:8px;text-align:left;font:16px/1.85 system-ui,sans-serif;letter-spacing:normal">x はラジアンです。0 ＜ x ＜ π/2 で sin x ＜ x ＜ tan x から cos x ＜ sin x / x ＜ 1。負の側でも比は同じです。では cos x が1に近づくことは、何を使って示せるでしょうか。<div style="display:flex;flex-wrap:wrap;gap:3px 22px;margin-top:6px"><a href="/math-site/ko/sankakuhi.html" style="color:#006256;font-weight:700;text-decoration:underline">三角比から復習 →</a><a href="/math-site/learn/" style="color:#245569;text-decoration:underline">学び直しの目次</a></div></div>
 
   <!-- セクション1：高校の証明 -->
   <div class="section" id="s1">
@@ -716,6 +715,7 @@
 
 </div>
 
+<div class="kgame"><div class="row"><img src="/math-site/images/top/koro-s-as.webp" alt="" width="560" height="560" loading="lazy"><div><div class="tt">問題に挑戦！</div><p>おもちに乗った敵にさわると、問題が出る冒険ゲーム。</p></div></div><a class="kcta" href="/math-site/ko/map.html">高校生の地図へ</a><a class="bk" href="/math-site/ko/">高校生の数学の一覧にもどる</a></div>
 <script>
 // ===== ユーティリティ =====
 function px(canvas){ return window.devicePixelRatio || 1; }
@@ -782,7 +782,7 @@ function drawC1(angle){
   // 円弧
   ctx.beginPath();
   ctx.arc(cx, cy, r, -x, 0, true);
-  ctx.strokeStyle = 'rgba(192,57,43,0.9)';
+  ctx.strokeStyle = 'rgba(255,120,104,0.95)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -808,25 +808,26 @@ function drawC1(angle){
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // 凡例
+  // 凡例（せまい画面では左に寄せる）
+  const lx = w < 460 ? 8 : w*0.62;
   const leg = [
-    ['rgba(46,204,113,0.6)', `△OAB 面積 = sin(x)cos(x)/2 ≈ ${(0.5*Math.sin(x)*Math.cos(x)).toFixed(4)}`],
+    ['rgba(46,204,113,0.6)', `△OAB 面積 = sin(x)/2 ≈ ${(0.5*Math.sin(x)).toFixed(4)}`],
     ['rgba(192,57,43,0.8)',  `扇形OAB 面積 = x/2 = ${(x/2).toFixed(4)}`],
     ['rgba(201,169,110,0.8)',`△OAT 面積 = tan(x)/2 ≈ ${(0.5*Math.tan(x)).toFixed(4)}`],
   ];
   leg.forEach(([col, txt], i)=>{
     ctx.fillStyle = col;
-    ctx.fillRect(w*0.62, 20 + i*28, 12, 12);
+    ctx.fillRect(lx, 20 + i*28, 12, 12);
     ctx.fillStyle = 'rgba(212,212,224,0.75)';
     ctx.font = '11px JetBrains Mono, monospace';
-    ctx.fillText(txt, w*0.62+18, 31 + i*28);
+    ctx.fillText(txt, lx+18, 31 + i*28);
   });
 
   // sin x / x
   ctx.fillStyle = 'var(--gold2)';
   ctx.font = 'bold 13px JetBrains Mono, monospace';
   ctx.fillStyle = '#f0d080';
-  ctx.fillText(`sin(x)/x = ${(Math.sin(x)/x).toFixed(6)}`, w*0.62, h - 16);
+  ctx.fillText(`sin(x)/x = ${(Math.sin(x)/x).toFixed(6)}`, w < 460 ? w - 172 : w*0.62, h - 10);
 }
 
 const angleSlider = document.getElementById('angleSlider');
@@ -909,14 +910,14 @@ function drawC2(){
   ctx.setLineDash([]);
 
   // 軸ラベル
-  ctx.fillStyle = 'rgba(106,106,128,0.9)';
+  ctx.fillStyle = 'rgba(195,210,247,0.95)';
   ctx.font = '10px JetBrains Mono, monospace';
   ctx.fillText('x', w - 14, my - 6);
   ctx.fillText('f(x)', mx + 6, 14);
   ctx.fillText('1', mx + 5, my - 4);
 
   // ε, δ ラベル
-  ctx.fillStyle = 'rgba(192,57,43,0.9)';
+  ctx.fillStyle = 'rgba(255,120,104,0.95)';
   ctx.font = '11px JetBrains Mono, monospace';
   ctx.fillText(`ε = ${eps.toFixed(2)}`, 8, eyTop - 4);
   ctx.fillStyle = 'rgba(74,158,255,0.9)';
@@ -993,9 +994,9 @@ function drawC3(){
     ctx.font = `bold 12px 'Noto Serif JP', serif`;
     ctx.textAlign = 'center';
     ctx.fillText(s.label, sx, cy - 22);
-    ctx.fillStyle = 'rgba(106,106,128,0.9)';
+    ctx.fillStyle = 'rgba(195,210,247,0.95)';
     ctx.font = `10px 'JetBrains Mono', monospace`;
-    ctx.fillText(s.sub, sx, cy + 26);
+    if (w < 460) { const k = Math.ceil(s.sub.length/2); const tx = Math.max(36, sx); ctx.fillText(s.sub.slice(0,k), tx, cy + 28); ctx.fillText(s.sub.slice(k), tx, cy + 42); } else ctx.fillText(s.sub, sx, cy + 26);
   });
   ctx.textAlign = 'left';
 }
@@ -1006,7 +1007,7 @@ const navDots = document.getElementById('navDots');
 sections.forEach((_, i)=>{
   const d = document.createElement('div');
   d.className = 'nav-dot';
-  d.onclick = ()=> document.getElementById('s'+i).scrollIntoView({behavior:'smooth'});
+  d.onclick = ()=> sections[i].scrollIntoView({behavior:'smooth'});
   navDots.appendChild(d);
 });
 

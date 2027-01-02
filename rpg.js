@@ -156,6 +156,16 @@
       'animation:rpgRay 24s linear infinite;pointer-events:none;';
     ov.appendChild(rays);
 
+    if(window.KORO){
+      /* 小学・中学・高校：ころべこ・しろべこの見た目 */
+      ov.className='fm-ov rpg-lv'; ov.style.background='#0d43c4'; rays.remove(); flash.remove(); ov.style.zIndex='100080';
+      ov.innerHTML='<div class="fm-title-in"><h1 class="fm-title-main"><span class="kt y" data-t="レベルアップ！">レベルアップ！</span></h1>'+
+        '<div class="kduo"><div class="kb ra">やったー！</div><div class="kb wa">Lv'+lv.lv+'だね。</div><img class="a" src="'+KORO.base+'koro-s-as.webp" alt="ころべこ"><img class="w" src="'+KORO.base+'koro-s-ws.webp" alt="しろべこ"></div>'+
+        '<div class="rpg-lvbox"><b>Lv'+lv.lv+' '+lv.title+' '+lv.emoji+'</b>'+(lv.msg?'<p>'+lv.msg+'</p>':'')+'</div><button class="fm-go" type="button">とじる</button></div>';
+      document.body.appendChild(ov); KORO.burstAt(ov,46);
+      var shut=function(){ ov.style.transition='opacity .4s'; ov.style.opacity='0'; setTimeout(function(){ ov.remove(); },420); };
+      ov.addEventListener('click',shut); setTimeout(shut,9000); return;
+    }
     var box=document.createElement('div');
     box.style.cssText='position:relative;z-index:1;text-align:center;animation:rpgLvPop .6s cubic-bezier(.34,1.56,.64,1);max-width:560px;width:100%;';
     box.innerHTML=

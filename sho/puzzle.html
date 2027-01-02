@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="koro kp kpl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -142,7 +142,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
   .maze-door{font-size:1.1rem;}
 }
 </style>
-<!--hreflang--><link rel="canonical" href="https://takayuki-suda.github.io/math-site/sho/puzzle.html"><link rel="alternate" hreflang="ja" href="https://takayuki-suda.github.io/math-site/sho/puzzle.html"><link rel="alternate" hreflang="en" href="https://takayuki-suda.github.io/math-site/en/sho/puzzle.html"><link rel="alternate" hreflang="x-default" href="https://takayuki-suda.github.io/math-site/sho/puzzle.html"><script src="/math-site/ga.js" defer></script><!--/hreflang-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap"><link rel="stylesheet" href="/math-site/koro/page.css"><script src="/math-site/koro/koro.js" defer></script><script src="/math-site/koro/page.js" defer></script><!--hreflang--><link rel="canonical" href="https://takayuki-suda.github.io/math-site/sho/puzzle.html"><link rel="alternate" hreflang="ja" href="https://takayuki-suda.github.io/math-site/sho/puzzle.html"><link rel="alternate" hreflang="en" href="https://takayuki-suda.github.io/math-site/en/sho/puzzle.html"><link rel="alternate" hreflang="x-default" href="https://takayuki-suda.github.io/math-site/sho/puzzle.html"><script src="/math-site/ga.js" defer></script><!--/hreflang-->
 <link rel="icon" href="/math-site/favicon.svg" type="image/svg+xml"><link rel="icon" href="/math-site/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/math-site/apple-touch-icon.png"></head>
 <body>
 <style>
@@ -223,19 +223,22 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
 <script src="/math-site/nav.js" defer></script>
 <main id="main" style="display:contents">
 
-<div class="page-header">
-  <div class="page-label">パズルに ちょうせん</div>
-  <h1 class="page-title">🧩 パズルの塔</h1>
-  <p class="page-desc">3つのパズルに ちょうせんしよう。たし算・ひき算や 数のならびのきまりを つかって、頭を やわらかく つかう れんしゅうだよ。</p>
-</div>
+<!-- ころべこの見出し -->
+<header class="khd">
+  <div class="tag">パズルに ちょうせん</div>
+  <h1><span class="l" data-t="パズルの塔">パズルの塔</span></h1>
+  <p class="ld">3つのパズルに ちょうせんしよう。たし算・ひき算や 数のならびのきまりを つかうよ。</p>
+  <div class="kduo"><div class="kb ra">ぜんぶ、<br>いっぺんに とく！</div><div class="kb wa">ひとつずつね。</div><img class="a" src="/math-site/images/top/koro-s-ao.webp" alt="ころべこ" width="560" height="560"><img class="w" src="/math-site/images/top/koro-s-wn.webp" alt="しろべこ" width="460" height="460"></div>
+</header>
+
 
 <div class="container">
 
-  <div class="sensei-note">パズルは「考える力」のトレーニング。とけなくても だいじょうぶ。何度でも挑戦してみよう。わからないときは、いつでも須田先生にきいてね（会津若松・むりょうで教えています）。</div>
+  <div class="sensei-note">パズルは「考える力」のトレーニング。とけなくても だいじょうぶ。何度でも挑戦してみよう。わからないときは、いつでも須田先生にきいてね。</div>
 
   <!-- ── クエスト1：数字の迷路 ── -->
   <div class="quest">
-    <span class="quest-tag">Quest 1</span>
+    <span class="quest-tag">パズル 1</span>
     <div class="quest-title">🗺️ 数字の迷路</div>
     <div class="quest-desc">スタートの数からドアをえらんで、たしたり ひいたりしながら、ぴったりゴールの数にしよう！各階でドアを1つえらんでね。</div>
     <div class="maze-status">
@@ -249,7 +252,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
 
   <!-- ── クエスト2：穴埋めパズル ── -->
   <div class="quest">
-    <span class="quest-tag">Quest 2</span>
+    <span class="quest-tag">パズル 2</span>
     <div class="quest-title">🔍 穴埋めパズル</div>
     <div class="quest-desc">□に入る数はなに？ 5問せいかいで クエストクリア！</div>
     <div class="pz-progress" id="anaProg"></div>
@@ -261,7 +264,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
 
   <!-- ── クエスト3：数列パズル ── -->
   <div class="quest">
-    <span class="quest-tag">Quest 3</span>
+    <span class="quest-tag">パズル 3</span>
     <div class="quest-title">🔢 数列パズル</div>
     <div class="quest-desc">数のならびには ひみつのきまりがある！□に入る数をみつけよう。5問せいかいで クエストクリア！</div>
     <div class="pz-progress" id="seqProg"></div>
@@ -273,6 +276,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
 
 </div>
 
+<div class="kgame"><div class="row"><img src="/math-site/images/top/koro-s-as.webp" alt="" width="560" height="560" loading="lazy"><div><div class="tt">もんだいに ちょうせん！</div><p>おもちに のった てきに さわると、もんだいが 出るよ。</p></div></div><a class="kcta" href="/math-site/sho/map_6.html">まとめの地図へ</a><a class="bk" href="/math-site/sho/">小学生の算数の一覧にもどる</a></div>
 <div class="footer-note">須田 貴之 ・ 算数・数学 指導 ／ 会津若松</div>
 
 <script>

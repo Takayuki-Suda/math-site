@@ -1,0 +1,181 @@
+/* 単元のページ（小学・中学・高校）：ころべこ・しろべこの見た目 */
+html.kp{--ky:#ffdf3d;--kr:#d8231f;--kn:#16205a;--kb:#1a5cec;--kb2:#0d43c4;--krf:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;background:#0d43c4}
+html.kp body{background:transparent!important;color:#16205a;font-family:var(--krf);font-weight:500;margin:0;padding:0 0 48px;overflow-x:clip;position:relative;min-height:100vh}
+html.kp *,html.kp *::before,html.kp *::after{box-sizing:border-box}
+html.kp body::before{content:"";position:fixed;z-index:-2;inset:0;background:radial-gradient(circle at 50% 320px,#7fc4ff 0,rgba(63,140,255,.5) 190px,rgba(20,80,220,0) 480px),repeating-conic-gradient(from 0deg at 50% 320px,#1a5cec 0 9deg,#0d43c4 9deg 18deg)}
+.kmo{position:fixed;z-index:10050;left:0;top:0;width:34px;height:20px;border-radius:50%;pointer-events:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.10)}
+html.kp .site-nav{background:#0A1338;border-bottom:0;font-family:var(--krf)}html.kp .site-nav__logo,html.kp .site-nav__link:hover{color:var(--ky)}
+html.kp :is(button,a,input):focus-visible{outline:4px solid var(--ky);outline-offset:2px}
+
+/* 見出し：太いふち文字と、2人 */
+html.kp .khd{max-width:760px;margin:0 auto;padding:26px 16px 0;text-align:center;color:#fff}
+html.kp .khd .tag{display:inline-block;background:var(--kr);color:#fff;font-weight:900;font-size:15px;line-height:1.5;border-radius:999px;padding:4px 18px;margin:0 0 10px;letter-spacing:0}
+html.kp .khd h1{position:relative;z-index:0;font-family:var(--krf);font-weight:900;color:#fff;font-size:clamp(29px,9.4vw,54px);line-height:1.24;letter-spacing:0;margin:0;padding:0;border:0;text-shadow:none}
+html.kp .khd h1 .l{position:relative;display:inline-block;white-space:nowrap}
+html.kp .khd h1 .l::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;color:#071a5e;-webkit-text-stroke:.24em #071a5e;text-shadow:0 .09em 0 #071a5e;stroke-linejoin:round}
+html.kp .khd h1 .l2{color:var(--ky)}
+html.kp .khd .fx{display:inline-block;background:#fff;color:#1b3fa8;font-weight:900;font-size:clamp(20px,5.6vw,28px);line-height:1.3;border-radius:14px;padding:5px 18px;margin:10px 0 0;box-shadow:0 4px 0 rgba(4,16,80,.45)}
+html.kp .khd .ld{color:#fff;font-weight:700;font-size:17px;line-height:1.75;margin:12px auto 0;max-width:34em;text-wrap:balance}
+html.kp .kduo{position:relative;height:clamp(168px,47vw,250px);width:min(100%,460px);margin:42px auto 0}
+html.kp .kduo img{position:absolute;bottom:0;width:auto;max-width:none}
+html.kp .kduo .a{left:3%;height:88%;transform-origin:50% 84%;cursor:pointer;animation:kbob 1.5s ease-in-out infinite alternate}
+html.kp .kduo .w{right:4%;height:74%;animation:kbob 1.9s ease-in-out .3s infinite alternate}
+@keyframes kbob{to{transform:translateY(-3%) rotate(-2deg)}}
+html.kp .kduo .a.fall{animation:kfall 1.25s cubic-bezier(.5,0,.4,1)}
+@keyframes kfall{0%{rotate:0deg}28%{rotate:-82deg;translate:0 2%}62%{rotate:-82deg;translate:0 2%}84%{rotate:12deg;translate:0 0}93%{rotate:-5deg}100%{rotate:0deg}}
+html.kp .kb{position:absolute;z-index:3;background:#fff;color:#1b3fa8;font-weight:900;font-size:clamp(15px,4.2vw,18px);line-height:1.4;padding:8px 14px;border-radius:16px;box-shadow:0 4px 0 rgba(4,16,80,.45);text-align:left;max-width:60%;word-break:auto-phrase;text-wrap:balance}
+html.kp .kb.ra{color:var(--kr);left:0;bottom:84%}html.kp .kb.wa{right:0;bottom:76%;max-width:44%}
+html.kp .kb::after{content:"";position:absolute;bottom:-10px;left:44%;border:8px solid transparent;border-bottom:0;border-top:12px solid #fff}
+
+/* 会話 */
+html.kp .fc{display:block;flex:none;width:52px;height:52px;border-radius:50%;background-size:cover;border:3px solid #fff;box-shadow:0 3px 0 rgba(4,16,80,.28)}
+.fc.aw{background-image:url(/math-site/images/top/koro-aw.webp)}.fc.as{background-image:url(/math-site/images/top/koro-as.webp)}.fc.ah{background-image:url(/math-site/images/top/koro-ah.webp)}
+.fc.wn{background-image:url(/math-site/images/top/koro-wn.webp)}.fc.ws{background-image:url(/math-site/images/top/koro-ws.webp)}.fc.wh{background-image:url(/math-site/images/top/koro-wh.webp)}
+html.kp .ktalk{max-width:720px;margin:-6px auto 0;padding:0 14px;box-sizing:border-box;position:relative;z-index:2}
+html.kp .say{display:grid;gap:13px;background:#fff;border-radius:22px;padding:18px 14px;box-shadow:0 7px 0 rgba(4,16,80,.45)}
+html.kp .say>.p{display:flex;align-items:center;gap:14px;margin:0}
+html.kp .say>.w{flex-direction:row-reverse}
+html.kp .say .t{position:relative;background:#eef4ff;color:#16205a;border-radius:16px;padding:12px 16px;font-weight:700;font-size:17px;line-height:1.8;min-width:0;overflow-wrap:anywhere;text-align:left}
+html.kp .say .a .t{background:#fff3c4}
+html.kp .say .t::after{content:"";position:absolute;top:50%;left:-10px;margin-top:-8px;border:8px solid transparent;border-left:0;border-right:11px solid #fff3c4}
+html.kp .say .w .t::after{left:auto;right:-10px;border:8px solid transparent;border-right:0;border-left:11px solid #eef4ff}
+html.kp .say .t p{margin:0;font:inherit;color:inherit}html.kp .say .t a{color:#0c4fc0!important;font-weight:800}
+
+/* カード */
+html.kp :is(.wrap,.main,.container,.grid){max-width:720px;margin:0 auto;padding:26px 14px 0;box-sizing:border-box}
+html.kp .kcard,html.kpl .section,html.kp :is(.table-wrap,.hint-box,.sliders,.pizza-section,.calc-panel,.fig-panel,.proof-panel,.panel,.proof,.scale-card,.steps-card,.why-card,.graph-card,.controls:not(.kcard .controls),.points-section,.quest){position:relative;background:#fff;color:#16205a;border:0!important;border-radius:22px;padding:22px 16px;margin:0 0 24px;box-shadow:0 7px 0 rgba(4,16,80,.45);box-sizing:border-box;overflow:visible}
+html.kpl .section{max-width:692px;width:calc(100% - 28px);margin:26px auto 0}
+html.kp .section-title,html.kp .sec-label{display:flex;align-items:center;gap:10px;font-family:var(--krf);font-weight:900;font-size:clamp(20px,5.4vw,25px);line-height:1.45;letter-spacing:0;color:#16205a;text-transform:none;margin:0 0 16px}
+html.kp .section-title::before{content:none}
+html.kp .num-badge,html.kp .section-title .num-badge{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;margin:0;background:var(--kr);color:#fff;font-weight:900;font-size:20px}
+html.kp :is(.fig-panel,.proof-panel,.pizza-section,.calc-panel,.panel,.proof) h2,html.kp :is(.scale-title,.why-title,.sec-title,.quest-title){font-family:var(--krf);font-weight:900;font-size:clamp(20px,5.4vw,24px);line-height:1.5;color:#16205a;border:0;padding:0;margin:0 0 14px;display:block;text-align:left}
+html.kp :is(.scale-title,.why-title)::before{content:none}
+html.kp .section p,html.kp .sub,html.kp .why-body,html.kp .story-desc,html.kp .explain-box,html.kp .step-msg,html.kp .pstep,html.kp .proof-step,html.kp .step,html.kp .calc-step,html.kp .msg,html.kp .pizza-info,html.kp .hint-box{font-size:17px;line-height:1.85;color:#16205a}
+html.kp .footer-note{color:#fff;font-size:15px;font-weight:700;border:0}
+html.kp .tcx{font-weight:800}
+
+/* こい色の式パネル */
+html.kp :is(.formula-panel,.answer-panel,.answer-box,.kdark){background:#1b2c74!important;color:#fff;border:0;border-radius:22px;padding:18px 16px;margin:0 0 24px;box-shadow:0 7px 0 rgba(4,16,80,.45);font-family:var(--krf)}
+html.kp .say+.formula-panel{margin-top:24px}
+html.kp :is(.formula-display,.answer-reveal,.formula-bar,.formula-reveal){background:#fff3c4;color:#16205a;border:0;border-radius:18px;font-family:var(--krf);font-weight:900;box-shadow:none}
+
+/* ボタン・えらぶ札 */
+html.kp :is(.snav,.prob-btn,.tab-btn,.fn-btn,.scene-btn,.choice-btn,.item-btn){font-family:var(--krf);font-weight:800;color:#16205a;background:#eaf2ff;border:0;border-radius:14px;box-shadow:0 4px 0 #a9c0ee;min-height:48px;transition:transform .08s,box-shadow .08s;transform:none;opacity:1}
+html.kp :is(.snav,.prob-btn,.tab-btn,.fn-btn,.scene-btn,.choice-btn){font-size:16px;padding:9px 13px;line-height:1.4}
+html.kp :is(.snav,.prob-btn,.tab-btn,.fn-btn,.scene-btn,.choice-btn,.item-btn):is(.on,.active){background:var(--ky);color:#16205a;box-shadow:0 4px 0 #b98a12}
+html.kp :is(.snav,.prob-btn,.tab-btn,.fn-btn,.scene-btn,.choice-btn,.item-btn):active{transform:translateY(3px);box-shadow:0 1px 0 #a9c0ee}
+html.kp :is(.step-nav,.problem-tabs,.tabs,.fn-tabs,.scene-select,.item-select){display:flex;flex-wrap:wrap;gap:10px 9px;margin:0 0 20px;justify-content:center}
+html.kp :is(.count-all-btn,.ten-fill-btn,.cross-new-btn,.rel-shuffle-btn,.reset-btn,.step-btn,.step-link,.next-link,.pz-next,.kgo,.kcta){font-family:var(--krf);font-weight:900;font-size:18px;line-height:1.4;color:#16205a!important;background:var(--ky)!important;border:0;border-radius:999px;padding:13px 28px;box-shadow:0 5px 0 #a87400!important;text-decoration:none;cursor:pointer;transform:none;transition:transform .08s,box-shadow .08s;min-height:50px;letter-spacing:0}
+html.kp :is(.count-all-btn,.ten-fill-btn,.cross-new-btn,.rel-shuffle-btn,.reset-btn,.step-btn,.step-link,.next-link,.pz-next,.kgo):active{transform:translateY(4px);box-shadow:0 1px 0 #a87400!important}
+html.kp :is(.step-btn.reset,.reset-btn,.ten-fill-btn+.ten-fill-btn){background:#eaf2ff!important;box-shadow:0 5px 0 #a9c0ee!important}
+html.kp button:disabled{cursor:default}
+html.kp input[type=range]{accent-color:var(--kr);box-sizing:content-box;padding:11px 0;background-clip:content-box!important;touch-action:pan-y;max-width:100%}
+html.kp .slider-row label,html.kp .slider-label,html.kp .addend-label,html.kp .sl-label,html.kp .apex-row label,html.kp .ctrl label,html.kp .sl-row label{font-size:16px;font-weight:800}
+
+/* 下の案内 */
+html.kp .kgame{max-width:692px;width:calc(100% - 28px);margin:30px auto 0;box-sizing:border-box;background:var(--ky);color:#16205a;border-radius:22px;padding:18px 16px 22px;box-shadow:0 7px 0 #a87400;text-align:center;position:relative}
+html.kp .kgame .tt{font-weight:900;font-size:clamp(18px,5.1vw,26px);line-height:1.4;margin:0 0 2px;white-space:nowrap}
+html.kp .kgame p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px}
+html.kp .kgame .row{display:flex;align-items:center;gap:12px;justify-content:center;text-align:left;margin-bottom:8px}html.kp .kgame .row img{width:92px;height:92px;flex:none}
+html.kp .kcta{display:inline-block;background:var(--kr)!important;color:#fff!important;box-shadow:0 5px 0 #7d0b08!important}html.kp .kcta:active{transform:translateY(4px);box-shadow:0 1px 0 #7d0b08!important}
+html.kp .kgame .bk{display:block;margin-top:14px;color:#16205a;font-weight:800;font-size:16px;text-underline-offset:3px}
+html.kp .next-section{max-width:720px;margin:26px auto 0;padding:0 14px;box-sizing:border-box}html.kp :is(.main,.section) .next-section{padding:0;margin:0 0 24px}html.kp .next-label{color:#fff;font-size:15px;font-weight:800;letter-spacing:0}
+html.kp .next-card{background:#fff!important;border:0!important;border-radius:22px;box-shadow:0 7px 0 rgba(4,16,80,.45);color:#16205a;transform:none}
+html.kp .next-tag{background:var(--kr)!important;color:#fff!important;border:0!important;font-size:13px;letter-spacing:0}html.kp .next-title{color:#16205a!important;font-size:19px;font-family:var(--krf);font-weight:900}html.kp .next-desc{color:#3c4876!important;font-size:15px}html.kp .next-arrow{color:var(--kr)!important}
+html.kp #sa-cta{font-family:var(--krf);max-width:720px;padding:0 14px;margin:30px auto 20px}
+html.kp #sa-cta .sa-box{background:#fff;border:0;border-radius:22px;color:#16205a;box-shadow:0 7px 0 rgba(4,16,80,.45);padding:22px 18px}
+html.kp #sa-cta .sa-label{color:#1b3fa8;font-size:14px;font-weight:800;letter-spacing:0}html.kp #sa-cta .sa-lead{color:#16205a;font-size:20px;font-weight:900}html.kp #sa-cta .sa-text{color:#16205a;font-size:16px;font-weight:500}
+html.kp #sa-cta .sa-btn{background:#eaf2ff;color:#16205a;font-weight:900;font-size:17px;box-shadow:0 4px 0 #a9c0ee}html.kp #sa-cta .sa-sub{color:#0c4fc0;font-size:15px;font-weight:700}html.kp #sa-cta .sa-note{color:#3c4876;font-size:14px}
+html.kp div[style*="max-width:820px"]{width:calc(100% - 28px)!important;max-width:692px!important;margin:26px auto 0!important;border:0!important;border-radius:22px!important;background:#fff!important;color:#16205a!important;font-family:var(--krf)!important;font-weight:700!important;box-shadow:0 7px 0 rgba(4,16,80,.45)}
+html.kp .suda-route{width:calc(100% - 28px);max-width:692px;margin-left:auto;margin-right:auto;box-sizing:border-box;border-radius:22px;border:0;box-shadow:0 7px 0 rgba(4,16,80,.45)}
+
+/* こくばん型（グラフの線が明るい色のページ） */
+html.kpd{--bg:#0d43c4;--bg2:#0c1f68;--bg3:#1a3186;--muted:#c3d2f7;--white:#fff;--line:rgba(255,255,255,.22);--gold:#ffdf3d}
+html.kpd .section{max-width:720px;margin:28px auto 0!important;padding:0 14px;box-sizing:border-box}
+html.kpd .section-title,html.kpd .sec-label{color:#fff}
+html.kpd .card{background:#0c1f68;color:#fff;border:5px solid #fff;border-radius:22px;padding:20px 14px;box-shadow:0 7px 0 rgba(4,16,80,.45);overflow:hidden}
+html.kpd .card::before{content:none}
+html.kpd .section p,html.kpd .card-desc,html.kpd .msg{color:#fff!important;font-size:17px!important;line-height:1.8;font-weight:500}
+html.kpd .msg{background:#1a3186;border:0;border-radius:14px}
+html.kpd .info-box{background:#1a3186;border:0;border-radius:14px;color:#e6edff;font-size:15px;font-weight:700}html.kpd .info-box .v{font-size:20px}
+html.kpd :is(.fn-btn,.choice-btn){background:#fff;box-shadow:0 4px 0 #93a8dd}
+html.kpd .sl-label,html.kpd .sl-val{color:#ffdf3d!important}
+
+@media (prefers-reduced-motion:reduce){html.kp *,html.kp *::before,html.kp *::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
+/* ───── ページごと ───── */
+/* かず・たしざん・ひきざん */
+html.kp :is(.visual-box,.block-box,.ten-box,.plate-box,.cross-box,.relation-box,.tap-area){background:#eef4ff;border-radius:18px;padding:20px 14px;border:0}
+html.kp .ten-box,html.kp .plate-box{background:#fff0f3}html.kp .relation-box{background:#f0fae8}
+html.kp :is(.tap-hint,.count-display,.count-yomi,.block-formula,.count-result,.cross-formula,.cross-hint,.cross-result,.plate-desc,.formula-yomi,.ten-desc,.ten-msg,.relation-desc,.rel-msg,.addend-count,.slider-val,.answer-yomi){color:#16205a;font-family:var(--krf)}
+html.kp :is(.tap-hint,.cross-hint,.plate-desc,.ten-desc,.relation-desc,.formula-yomi,.answer-yomi){font-size:16px;font-weight:700;line-height:1.75}
+html.kp .item-btn{padding:8px 11px}html.kp .num-card{border:0;background:#fff3c4;box-shadow:0 4px 0 #e0bd4d}html.kp .num-card.lit,html.kp .num-card:hover{background:var(--ky);box-shadow:0 4px 0 #a87400}
+html.kp .num-card .big-num{color:var(--kr)}html.kp .num-card .yomi{color:#16205a;font-size:14px}
+html.kp .ten-cell{background:var(--kr);box-shadow:0 4px 0 #7d0b08}html.kp .ten-cell.zero{background:#16205a;box-shadow:0 4px 0 #060c2e}html.kp .ten-yomi{color:#16205a;font-size:17px}
+html.kp .block.a{background:#1a5cec}html.kp .block.b{background:var(--kr)}html.kp .block-sep,html.kp .plus-sign{color:#16205a}
+html.kp .formula-text,html.kp .formula-bar{color:#16205a}html.kp :is(.formula-text,.formula-bar) .ans{color:var(--kr)}
+html.kp .rel-card{border:0;color:#16205a;box-shadow:0 4px 0 #b7d6a2;font-family:var(--krf)}html.kp .rel-card.top{background:#d6f5c4}html.kp .rel-card.active{background:var(--ky);box-shadow:0 4px 0 #a87400}
+html.kp .ten-slot{border-color:#ffa5ba}html.kp .ten-slot.filled{background:#ffa5ba;border-color:#e2708b}html.kp .plate-area{border-color:#ffa5ba}
+/* 九九 */
+html.kp table#kuku{border-collapse:separate;border-spacing:3px}html.kp #kuku :is(td,th){border:0;border-radius:8px;font-weight:800;font-size:16px;height:36px;color:#16205a;background:#eaf2ff;font-family:var(--krf)}html.kp #kuku th{background:#1a5cec;color:#fff}html.kp #kuku th.corner{background:none;color:#16205a}
+html.kp #kuku td.hl-row,html.kp #kuku td.hl-col{background:#fff3c4}html.kp #kuku td.hl-both{background:var(--kr);color:#fff}html.kp .table-wrap{padding:12px 8px}
+html.kp .answer-panel .r,html.kp .answer-eq .r{color:#ffdf3d}html.kp .answer-eq .c{color:#bdf09a}html.kp .answer-eq .ans{color:#ffa5ba}html.kp .tile{background:#ffa5ba}html.kp .answer-eq{font-size:clamp(21px,6vw,28px)}
+/* 分数・三角形・三平方・積分 */
+html.kp .pstep,html.kp .proof-step,html.kp .step,html.kp .calc-step,html.kp .step-msg,html.kpl .msg{background:#eef4ff;border:0;border-radius:16px;padding:13px 14px}
+html.kp .pno,html.kp .step-no,html.kp .calc-step .no,html.kp .step>.no{background:#1a5cec;color:#fff;border-radius:999px;font-size:14px;font-weight:900;padding:3px 11px}
+html.kp .answer-box .big{color:#ffdf3d}html.kp .frac-label{min-width:58px}
+html.kpl .info-box{background:#eef4ff;border:0;border-radius:14px;color:#16205a;font-size:15px;font-weight:700}
+html.kp .stage{background:#fff;box-shadow:none;border:0;border-radius:16px}html.kp .lead{color:#16205a}html.kp .eq{color:#16205a;font-family:var(--krf)}html.kp .hint{color:#3c4876;font-size:15px}html.kp .check{font-size:16px}html.kp .proof-conc{border-color:#1a5cec;color:#1b3fa8;background:#eef4ff;border-radius:16px}
+/* 円 */
+html.kp .canvas-card{box-shadow:none;background:#f6f9ff;padding:14px 10px;border-radius:18px;margin:14px 0 0}html.kp .summary-box{border:0;background:#d6f5c4;border-radius:18px;color:#16205a}html.kp .summary-box *{color:#16205a!important;font-family:var(--krf)}html.kp .divider{display:none}html.kp .formula-display *{color:#16205a!important;font-family:var(--krf)}
+/* パズル */
+html.kp .quest::before{content:none}html.kp .quest-tag{background:var(--kr);color:#fff;letter-spacing:0;font-size:15px;padding:4px 16px;text-transform:none}html.kp .quest-desc{color:#16205a;font-size:16px;font-weight:700;line-height:1.75}
+html.kp .maze-status{background:#eef4ff;border:0;border-radius:16px}html.kp .maze-now,html.kp .maze-goal{color:#16205a;font-size:16px;font-weight:800}html.kp .maze-now em{color:var(--kr)}html.kp .maze-goal em{color:#1a5cec}html.kp .maze-floor-label{color:#16205a;font-size:15px;letter-spacing:0}
+html.kp .maze-door{background:#ffe9a0;color:#16205a;border:0;border-radius:16px;box-shadow:0 5px 0 #d9ad3a;font-family:var(--krf)}html.kp .maze-door:hover:not(:disabled){transform:none;background:var(--ky);box-shadow:0 5px 0 #a87400}html.kp .maze-door.picked{background:var(--ky);box-shadow:0 0 0 4px #1a5cec}html.kp .maze-door:disabled:not(.picked){opacity:.42}
+html.kp .pz-q{background:#1b2c74;border:0;border-radius:18px;color:#fff;font-family:var(--krf)}html.kp .pz-q .blank{color:#ffdf3d;border-color:#ffdf3d}
+html.kp .pz-btn{background:#eaf2ff;color:#16205a;border:0;border-radius:16px;box-shadow:0 5px 0 #a9c0ee;font-family:var(--krf);font-size:25px;min-height:62px}html.kp .pz-btn:hover:not(:disabled){transform:none;background:#fff3c4;box-shadow:0 5px 0 #e0bd4d}
+html.kp .pz-btn.ok{background:#d6f5c4;box-shadow:0 0 0 4px #2b9a3f}html.kp .pz-btn.ng{background:#ffe0dd;box-shadow:0 0 0 4px #e2554b;opacity:1}
+html.kp .pz-fb,html.kp .maze-result{font-size:19px;color:#16205a;min-height:44px}html.kp :is(.pz-fb.good,.maze-result.win){color:#187a35}html.kp :is(.pz-fb.bad,.maze-result.lose){color:#c2271d}html.kp .clear-count{color:#3c4876;font-size:15px}html.kp .clear-count em{color:var(--kr)}html.kp .pz-next{width:auto;min-width:60%;margin:10px auto 0}
+html.kp .pz-progress .star{filter:grayscale(1) opacity(.45)}html.kp .pz-progress .star.on{filter:none}
+html.kp .sensei-note{background:#fff3c4;border:0;border-radius:22px;color:#16205a;font-family:var(--krf);font-weight:700;font-size:16px;line-height:1.85;box-shadow:0 7px 0 rgba(4,16,80,.45)}
+/* 文字式 */
+html.kp .story-box,html.kp .build-box{border:0;padding:0;background:none;border-radius:0;overflow:visible}html.kp .story-box::before,html.kp .build-box::before{content:none}html.kp .apple-stage,html.kp .scene-display{background:#eef4ff;border-radius:18px}html.kp .x-meaning{background:#fff3c4;border:0;border-radius:18px;color:#16205a;font-size:17px}
+html.kp .reason-card{background:#eef4ff;border:0;border-radius:18px;box-shadow:none}html.kp .r-title{font-size:18px;font-weight:900;color:#16205a}html.kp .r-body,html.kp .r-example{font-size:16px;color:#16205a;line-height:1.75}html.kp .f-note{color:#16205a;font-size:15px}
+html.kp .step-banner{max-width:692px;width:calc(100% - 28px);margin:26px auto 0;box-sizing:border-box;background:#fff!important;color:#16205a!important;border:0!important;border-radius:22px;box-shadow:0 7px 0 rgba(4,16,80,.45)}html.kp .step-banner *:not(a){color:#16205a!important}
+/* 方程式・グラフ */
+html.kp :is(.answer-big,.answer-check){font-family:var(--krf)}html.kp .special-box{border-radius:16px}html.kp .slider-meaning{color:#16205a;font-size:16px;font-weight:700}html.kp .slider-letter,html.kp .slider-value{font-size:20px}
+html.kp .explain-box{background:#eef4ff;border-radius:18px;padding:16px 15px}html.kp .info-label,html.kp .point-card-label{font-size:14px;font-weight:800;letter-spacing:0}html.kp :is(.info-card,.point-card){border-radius:16px;border-width:0}html.kp .info-val,html.kp .point-val{font-family:var(--krf);font-weight:900;font-size:19px}
+html.kp .step-item{border-radius:16px}
+html.kp .snav{flex:1 1 42%}
+/* こくばん型の、中の部品 */
+html.kpd .calc-step{background:#1a3186;color:#fff;border-radius:14px}html.kpd .summary,html.kpd .next-banner{max-width:692px;width:calc(100% - 28px);margin:26px auto 0!important;box-sizing:border-box;background:#0c1f68!important;border:5px solid #fff!important;border-radius:22px;box-shadow:0 7px 0 rgba(4,16,80,.45);color:#fff}html.kpd .summary p,html.kpd .next-banner p{color:#fff;font-size:17px}html.kpd .big-formula{font-family:var(--krf);color:#ffdf3d}
+/* 大学数学への扉 */
+html.kpl .grid .card{background:#fff;border:0;border-radius:22px;box-shadow:0 7px 0 rgba(4,16,80,.45);opacity:1;color:#16205a}html.kpl .grid .card :is(.card-title,.card-desc,.card-link){color:#16205a;font-family:var(--krf)}html.kpl .grid .card-title{font-size:20px;font-weight:900}html.kpl .grid .card-desc{font-size:16px}html.kpl .grid .card-link{font-size:16px;font-weight:800;color:#0c4fc0}html.kpl .grid .card-link.disabled-txt{color:#5a6690}html.kpl .grid .card-badge{font-size:13px}html.kpl .grid .card.disabled{background:#dfe9ff}html.kpl .grid .badge-gray{color:#3c4876;background:#fff}
+/* 極限 */
+html.kpd .nav-dots{display:none!important}
+html.kpd .container .section{opacity:1;transform:none;background:#0c1f68;border:5px solid #fff;border-radius:22px;padding:22px 16px;margin:0 0 26px!important;min-height:0;box-shadow:0 7px 0 rgba(4,16,80,.45)}
+html.kpd .container .section h2{font-family:var(--krf);font-weight:900;font-size:clamp(22px,6vw,30px);color:#fff;line-height:1.45}html.kpd .section-number{font-family:var(--krf);color:#ffdf3d!important;font-size:15px;font-weight:900;letter-spacing:0}
+html.kpd .container .divider{display:none}html.kpd .canvas-wrap{background:#081650;border:0;border-radius:16px}html.kpd .formula-block{background:#1a3186;border:0;border-radius:16px;color:#fff}html.kpd .data-table{font-size:16px;color:#fff}html.kpd .data-table :is(th,td){color:#fff;border-color:rgba(255,255,255,.22)}
+html.kpd :is(.warning-block,.resolve-block,.conclusion-box,.epsdel-wrap){border-radius:16px;border:0;background:#1a3186;color:#fff}html.kpd :is(.warning-block,.resolve-block,.conclusion-box) *{font-family:var(--krf)}html.kpd .w-title{color:#ffb3a8}html.kpd .r-title{color:#bdf09a}html.kpd .container .footer,html.kpd footer{color:#fff;border:0;font-family:var(--krf);font-size:15px}
+html.kpd .epsdel-wrap{padding:16px 12px}html.kpd .epsdel-wrap .slider-row{gap:8px}html.kpd .epsdel-wrap .slider-row label{min-width:34px}html.kpd .slider-row .val{min-width:0;flex:none;color:#ffdf3d;font-family:var(--krf);font-weight:800;font-size:16px;white-space:nowrap}html.kpd .slider-row input[type=range]{min-width:0;flex:1}
+html.kpd .canvas-wrap{padding:10px 8px}html.kpd .epsdel-wrap :is(p,small,div):not(.status-bar){color:#e6edff}html.kpd .tag{border-radius:999px;font-family:var(--krf)}html.kpd .formula-block{font-size:16px;line-height:1.9}html.kpd .data-table th{background:#1a3186}html.kpd .section h2 span{color:#c3d2f7!important}
+/* 小学生・中学生・高校生の入口 */
+html.kp .hub{max-width:692px;width:calc(100% - 28px);margin:28px auto 0;box-sizing:border-box;background:#fff;border-radius:22px;padding:22px 16px 24px;box-shadow:0 7px 0 rgba(4,16,80,.45)}html.kp .hub.y{background:var(--ky);box-shadow:0 7px 0 #a87400}
+html.kp .hub h2{font-weight:900;font-size:clamp(24px,6.6vw,32px);line-height:1.4;margin:0;color:#16205a;text-align:center}html.kp .hub>p{font-weight:700;font-size:16px;line-height:1.75;margin:4px 0 16px;text-align:center;text-wrap:balance}
+html.kp .hgs{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}html.kp .hg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;background:#fff;border-radius:18px;padding:14px 8px;min-height:118px;box-sizing:border-box;color:#16205a;text-decoration:none;box-shadow:0 5px 0 #a87400;transition:transform .08s,box-shadow .08s}html.kp .hg.big{grid-column:1/-1;background:var(--kr);color:#fff;box-shadow:0 5px 0 #7d0b08}
+html.kp .hg:active,html.kp .hl:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(4,16,80,.5)}html.kp .hg .e{font-size:38px;line-height:1.2}html.kp .hg b{font-weight:900;font-size:18px;line-height:1.35}html.kp .hg small{font-weight:700;font-size:14px}
+html.kp .hls{display:grid;gap:12px}html.kp .hl{display:flex;align-items:center;gap:13px;background:#eaf2ff;border-radius:18px;padding:12px 14px;min-height:62px;box-sizing:border-box;color:#16205a;text-decoration:none;box-shadow:0 5px 0 #a9c0ee;transition:transform .08s,box-shadow .08s}html.kp .hl .e{font-size:30px;line-height:1}html.kp .hl .x{flex:1;min-width:0}html.kp .hl small{display:block;color:#1b3fa8;font-weight:800;font-size:14px;line-height:1.4}html.kp .hl b{font-weight:900;font-size:18px;line-height:1.4}html.kp .hl .ar{color:var(--kr);font-weight:900;font-size:22px}
+html.kp .hnx{text-align:center;margin:34px 14px 10px}html.kp .hnx .kgo{display:inline-block}html.kp .hnx .top{display:block;margin-top:20px;color:#fff;font-weight:800;font-size:16px;text-underline-offset:4px}
+@media(min-width:620px){html.kp .hgs{grid-template-columns:repeat(3,1fr)}html.kp .hls{grid-template-columns:1fr 1fr}}
+/* 文字の見やすさ（大きさと、色のこさ） */
+html.kp .section-label{color:#3c4876;font-size:15px}
+html.kp .pizza-info{font-size:16px}html.kp .calc-panel :is(.num,.den){font-weight:800;font-size:17px;filter:brightness(.82)}
+html.kp .slider-row label,html.kp .ctrl .lb,html.kpl .info-box .v{filter:brightness(.78)}
+html.kp .scene-slider-label{color:#16205a;font-size:16px;font-weight:700}html.kp .formula-reveal .f-x{color:#c04a00}
+html.kp .step-num{background:#c04a00}html.kp .step-label{color:#b34700;font-size:14px;font-weight:800;letter-spacing:0}html.kp .step-desc{color:#3c4876;font-size:16px;line-height:1.7}
+html.kp .eq span,html.kp .proof :is(b,span,i){filter:brightness(.84)}
+html.kpd .choice-btn{background:#1a3186;box-shadow:0 4px 0 #061145}html.kpd .choice-btn.on,html.kpd .choice-btn.active{box-shadow:0 0 0 3px #ffdf3d,0 4px 0 3px #061145;background:#1a3186}
+html.kpd .formula-tag,html.kpd .trig-table{font-size:16px}html.kpd{--sin:#ff8fb3}
+html.kpd .tag,html.kpd .w-title,html.kpd .r-title{font-size:15px!important;letter-spacing:0}html.kpd .tag.univ{color:#9fcbff}html.kpd .container div[style*="font-size"]{color:#c3d2f7!important}
+html.kpl .section:has(>.step-banner){background:none;box-shadow:none;padding:0}html.kp .section>.step-banner{width:100%;margin:0}
+html.kp .slider-row label[style*="color"]{filter:none}

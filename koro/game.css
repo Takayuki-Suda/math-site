@@ -1,0 +1,197 @@
+/* 冒険ゲームとボス戦（小学・中学・高校）：ころべこ・しろべこの見た目 */
+html.koro{--y:#ffdf3d;--r:#d8231f;--n:#16205a;--b:#1a5cec;--b2:#0d43c4;--rf:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif}
+html.koro,html.koro body{background:#1a5cec!important}html.koro body{min-height:100vh}
+.kmo{position:fixed;z-index:100090;left:0;top:0;width:34px;height:20px;border-radius:50%;pointer-events:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.10)}
+html.koro .fc{display:block;flex:none;width:46px;height:46px;border-radius:50%;background-size:cover;border:3px solid #fff;box-shadow:0 3px 0 rgba(4,16,80,.28)}
+.fc.aw{background-image:url(/math-site/images/top/koro-aw.webp)}.fc.as{background-image:url(/math-site/images/top/koro-as.webp)}.fc.ah{background-image:url(/math-site/images/top/koro-ah.webp)}
+.fc.wn{background-image:url(/math-site/images/top/koro-wn.webp)}.fc.ws{background-image:url(/math-site/images/top/koro-ws.webp)}.fc.wh{background-image:url(/math-site/images/top/koro-wh.webp)}
+html.koro .say{display:grid;gap:10px;margin:14px 0 0;text-align:left}
+html.koro .say p{display:flex;align-items:center;gap:13px;margin:0}
+html.koro .say p.w{flex-direction:row-reverse}
+html.koro .say span{position:relative;background:#eef4ff;color:#16205a;border-radius:16px;padding:10px 15px;font-weight:700;font-size:16px;line-height:1.65;min-width:0;overflow-wrap:anywhere}
+html.koro .say .a span{background:#fff3c4}
+html.koro .say span::after{content:"";position:absolute;top:50%;left:-10px;margin-top:-7px;border:7px solid transparent;border-left:0;border-right:11px solid #fff3c4}
+html.koro .say .w span::after{left:auto;right:-10px;border:7px solid transparent;border-right:0;border-left:11px solid #eef4ff}
+
+/* 青い放射の背景 */
+html.koro .fm-ov,html.koro .bb-ov{font-family:var(--rf);background:#0d43c4;isolation:isolate}
+html.koro .fm-ov::before,html.koro .bb-ov::before{content:"";position:fixed;z-index:-1;left:50%;top:34%;width:max(230vw,230vh);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#7fc4ff 0,rgba(63,140,255,.5) 15%,rgba(20,80,220,0) 40%),repeating-conic-gradient(#1a5cec 0 9deg,#0d43c4 9deg 18deg)}
+html.koro .fm-card,html.koro .fm-dex{background:rgba(9,38,130,.88)}
+html.koro .fm-card::before,html.koro .fm-dex::before{content:none}
+
+/* 太いふち文字 */
+html.koro .kt{position:relative;display:inline-block;font-family:var(--rf);font-weight:900;color:#fff;letter-spacing:0;line-height:1.25;text-shadow:none}
+html.koro .kt::before{content:attr(data-t);position:absolute;left:0;top:0;width:100%;z-index:-1;color:#071a5e;-webkit-text-stroke:.24em #071a5e;text-shadow:0 .09em 0 #071a5e;stroke-linejoin:round}
+html.koro .kt.y{color:var(--y)}
+
+/* ボタン */
+html.koro .fm-go,html.koro .bb-fight,html.koro .bb-next,html.koro .bb-door-go,html.koro .bb-cta{display:inline-block;font-family:var(--rf);font-weight:900;font-size:18px;letter-spacing:0;color:#16205a!important;background:var(--y)!important;border:0!important;border-radius:999px;padding:14px 34px;margin-top:16px;box-shadow:0 5px 0 #a87400!important;text-decoration:none;cursor:pointer;animation:none;filter:none;transition:transform .08s,box-shadow .08s}
+html.koro .fm-go:active,html.koro .bb-fight:active,html.koro .bb-next:active,html.koro .bb-door-go:active,html.koro .bb-cta:active{transform:translateY(4px);box-shadow:0 1px 0 #a87400!important}
+html.koro .fm-go.boss,html.koro .bb-fight{background:var(--r)!important;color:#fff!important;box-shadow:0 5px 0 #7d0b08!important}
+html.koro .fm-go.boss:active,html.koro .bb-fight:active{box-shadow:0 1px 0 #7d0b08!important}
+html.koro .fm-go.ghost{background:#fff!important;color:#1b3fa8!important;box-shadow:0 5px 0 rgba(4,16,80,.5)!important}
+html.koro :is(.fm-ov,.bb-ov,.bb-stage,.fm-hud) :is(button,a):focus-visible{outline:4px solid #fff;outline-offset:2px}
+
+/* 上の表示と十字ボタン */
+html.koro .fm-hud{font-family:var(--rf);background:none}
+html.koro .fm-depth{display:table;font-size:13px;letter-spacing:0;color:#fff;background:#0d2f9c;border-radius:999px;padding:3px 12px;margin:0 0 6px;text-shadow:none}
+html.koro .fm-hero{background:#fff;border:0;box-shadow:0 4px 0 rgba(4,16,80,.4);padding:4px 14px 4px 5px}
+html.koro .fm-hero-face.fc{width:34px;height:34px;border:0;box-shadow:none;font-size:0}
+html.koro .fm-hero-lv{color:#d8231f;font-size:14px}
+html.koro .fm-bar{background:#dbe5fb;border:0;height:10px}
+html.koro .fm-fill{background:#ffb800}
+html.koro .fm-xp{color:#3c4876;font-size:12px;font-weight:700}
+html.koro .fm-btn,html.koro .fm-btn.reset{color:#16205a;background:#fff;border:0;border-radius:14px;box-shadow:0 4px 0 rgba(4,16,80,.4);min-width:44px;min-height:44px;justify-content:center;font-size:17px;padding:6px 10px;box-sizing:border-box}
+html.koro .fm-btn span{font-size:13px}
+html.koro .fm-badge{background:#d8231f;border:2px solid #fff;font-size:11px;padding:1px 6px}
+html.koro .fm-dbtn{color:#16205a;background:rgba(255,223,61,.95);border:0;border-radius:16px;box-shadow:0 5px 0 rgba(120,80,0,.75);backdrop-filter:none}
+html.koro .fm-dbtn.on{background:#fff;color:#d8231f;transform:translateY(3px);box-shadow:0 2px 0 rgba(120,80,0,.75)}
+html.koro .fm-hint{font-family:var(--rf);font-weight:800;font-size:15px;color:#16205a;background:#fff;border:0;border-radius:16px;padding:9px 18px;letter-spacing:0;box-shadow:0 4px 0 rgba(4,16,80,.4);white-space:normal;width:max-content;max-width:88vw;line-height:1.55;bottom:auto;top:92px}
+@media(max-width:480px){html.koro .fm-hud-l .fm-xp{display:none}html.koro .fm-hud{gap:6px;padding:10px}html.koro .fm-bar{width:54px}html.koro .fm-hud-r{gap:7px}}
+@media(hover:hover) and (pointer:fine){html.koro .fm-dpad{opacity:.85}}
+html.koro .fm-hint.first{opacity:1}html.koro .fm-hint.first.fade{opacity:0}
+
+/* タイトル */
+html.koro .fm-title-in{max-width:560px;width:100%}
+html.koro .fm-title-badge{display:inline-block;background:#d8231f;color:#fff;letter-spacing:.06em;font-size:14px;font-weight:900;border-radius:999px;padding:6px 18px;margin-bottom:14px}
+html.koro .fm-title-main{color:#fff;text-shadow:none;letter-spacing:0;margin:0 0 6px;font-size:clamp(34px,11vw,58px);line-height:1.2}
+html.koro .fm-title-sub{color:#fff;font-weight:800;font-size:16px;line-height:1.7;margin:10px 0 4px}
+html.koro .kduo{position:relative;height:clamp(190px,58vw,300px);width:min(100%,460px);margin:22px auto 0}
+html.koro .kduo img{position:absolute;bottom:0;width:auto}
+html.koro .kduo .a{left:2%;height:88%;animation:kbob 1.5s ease-in-out infinite alternate}
+html.koro .kduo .w{right:3%;height:74%;animation:kbob 1.9s ease-in-out .3s infinite alternate}
+@keyframes kbob{to{transform:translateY(-3%) rotate(-2deg)}}
+html.koro .kb{position:absolute;z-index:3;background:#fff;color:#1b3fa8;font-family:var(--rf);font-weight:900;font-size:16px;line-height:1.35;padding:8px 15px;border-radius:16px;box-shadow:0 4px 0 rgba(4,16,80,.45);text-align:left}
+html.koro .kb.ra{color:#d8231f}
+html.koro .kb::after{content:"";position:absolute;bottom:-10px;left:44%;border:8px solid transparent;border-bottom:0;border-top:12px solid #fff}
+html.koro .kduo .kb.ra{left:4%;top:-14px}html.koro .kduo .kb.wa{right:2%;top:8%}
+html.koro .fm-title .fm-go{margin-top:22px;font-size:20px;padding:16px 44px}
+
+/* 主人公をえらぶ */
+html.koro .fm-sel{justify-content:flex-start}
+html.koro .fm-sel-in{margin:auto;max-width:600px}
+html.koro .fm-sel-head{color:#fff;text-shadow:none;font-size:clamp(26px,8vw,38px);margin:0 0 16px}
+html.koro .fm-sel-grid{grid-template-columns:1fr 1fr;gap:12px}
+html.koro .fm-sel-card{background:#fff;border:5px solid #fff;border-radius:22px;padding:12px 10px 14px;box-shadow:0 6px 0 rgba(4,16,80,.45)}
+html.koro .fm-sel-card.on{border-color:#ffb800;box-shadow:0 6px 0 rgba(4,16,80,.45)}
+html.koro .fm-sel-viz{background:#dff0ff;border:0;border-radius:16px;padding:6px;box-sizing:border-box;max-width:none;height:clamp(110px,31vw,160px);display:flex;align-items:center;justify-content:center}
+html.koro .fm-sel-viz img,html.koro .fm-sel-viz svg{height:100%;width:auto;max-width:100%}
+html.koro .fm-sel-name{color:#16205a;font-size:18px;margin-bottom:4px}
+html.koro .fm-sel-sub{font-size:13px;font-weight:700;color:#3c4876;line-height:1.5;min-height:3em}
+html.koro .fm-sel-btn{font-size:16px!important;padding:11px 8px;margin-top:8px}
+
+/* 問題の画面 */
+html.koro .fm-battle{justify-content:flex-start;padding:clamp(0px,4vh,44px) 14px 40px}
+html.koro .kst{position:relative;width:min(560px,100%);--u:min(100vw,560px,46vh);height:clamp(200px,calc(var(--u)*.68),300px);margin:0 auto;flex:none}
+html.koro .kst .en{position:absolute;right:3%;bottom:0;width:min(46%,calc(var(--u)*.5));text-align:center;transform-origin:50% 100%}
+html.koro .kst .en .em{display:block;font-size:clamp(62px,calc(var(--u)*.22),104px);line-height:1;margin-bottom:-.13em;animation:kbob 1.4s ease-in-out infinite alternate;position:relative;z-index:1}
+html.koro .kst .en canvas{display:block;width:100%;height:auto}
+html.koro .kst .he{position:absolute;left:1%;bottom:-3%;width:min(46%,calc(var(--u)*.52));transform-origin:50% 84%}
+html.koro .kst .he img,html.koro .kst .he svg{display:block;width:100%;height:auto}
+html.koro .kst .he.sv{width:34%;left:6%;bottom:1%}
+html.koro .kst .nm{position:absolute;right:0;top:12px;width:54%;text-align:center}
+html.koro .kst .nm b{display:inline-block;background:#fff;color:#16205a;font-weight:900;font-size:16px;line-height:1.3;border-radius:999px;padding:5px 15px;box-shadow:0 3px 0 rgba(4,16,80,.4)}
+html.koro .kst .hp{display:flex;justify-content:center;gap:5px;margin-top:8px}
+html.koro .kst .hp i{width:28px;height:15px;border-radius:50%;background:#fff6e8;box-shadow:inset 0 -4px 0 #e5cfae,0 2px 0 rgba(4,16,80,.35);transition:transform .3s,opacity .3s}
+html.koro .kst .hp i.off{opacity:.28;transform:scale(.7)}
+html.koro .kst .kb{left:2%;top:54px;max-width:52%;opacity:0;transform:scale(.4);transform-origin:40% 120%;transition:transform .25s cubic-bezier(.3,1.8,.5,1),opacity .12s}
+html.koro .kst .kb.on{opacity:1;transform:none}
+html.koro .kboom{position:absolute;z-index:6;left:50%;top:47%;translate:-50% -50%;font-weight:900;font-size:clamp(44px,15vw,74px);line-height:1;white-space:nowrap;color:#ffdf3d;-webkit-text-stroke:.17em #b3130f;paint-order:stroke fill;text-shadow:0 .1em 0 #7d0b08;opacity:0;pointer-events:none}
+html.koro .kboom.ng{color:#fff;-webkit-text-stroke-color:#1b2f8c;text-shadow:0 .1em 0 #071a5e}
+html.koro .kboom.go{animation:kboom 1.25s cubic-bezier(.2,1.5,.4,1)}
+@keyframes kboom{0%{opacity:0;scale:.1;rotate:-14deg}22%{opacity:1;scale:1.12;rotate:-5deg}34%,78%{opacity:1;scale:1;rotate:-5deg}100%{opacity:0;scale:1.05;rotate:-5deg}}
+html.koro .kst .he.fall{animation:kfall 1.25s cubic-bezier(.5,0,.4,1)}
+@keyframes kfall{0%{rotate:0deg}28%{rotate:-82deg;translate:16% 2%}62%{rotate:-82deg;translate:16% 2%}84%{rotate:12deg;translate:0 0}93%{rotate:-5deg}100%{rotate:0deg}}
+html.koro .kst .he.jump{animation:kjump .7s cubic-bezier(.3,.6,.4,1)}
+@keyframes kjump{0%{scale:1.08 .9}35%{translate:0 -20%;scale:.95 1.07}70%{translate:0 0;scale:1.07 .92}100%{scale:1}}
+html.koro .kst .en.hit{animation:khit .5s ease}
+@keyframes khit{20%{scale:1.2 .55}50%{scale:.9 1.14;translate:6% -4%}}
+html.koro .kst .en.die{animation:kdie .9s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes kdie{20%{scale:1.2 .55}100%{translate:60% -190%;rotate:420deg;opacity:0}}
+html.koro .fm-bt-area{width:min(560px,100%)}
+html.koro .fm-q,html.koro .fm-win,html.koro .bb-panel{position:relative;background:#fff;border:0;border-radius:22px;padding:22px 16px 20px;margin:22px 0 0;color:#16205a;text-align:center;box-shadow:0 7px 0 rgba(4,16,80,.45);animation:none}
+html.koro .fm-qno,html.koro .bb-qno{position:absolute;left:50%;top:-15px;translate:-50% 0;white-space:nowrap;font-size:15px;font-weight:900;letter-spacing:0;color:#fff;background:#d8231f;border-radius:999px;padding:4px 18px;margin:0}
+html.koro .fm-qt,html.koro .bb-qtext{font-size:clamp(20px,5.8vw,27px);font-weight:900;line-height:1.55;color:#16205a;margin:4px 0 14px;text-align:center;overflow-wrap:anywhere}
+html.koro .fm-cs,html.koro .bb-choices{display:grid;gap:11px;grid-template-columns:1fr}
+html.koro .fm-c,html.koro .bb-choice{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;font-family:var(--rf);font-size:18px;font-weight:800;line-height:1.4;text-align:left;color:#16205a;background:#eaf2ff;border:0;border-radius:16px;padding:9px 14px;box-shadow:0 4px 0 #a9c0ee;cursor:pointer;transition:transform .08s,box-shadow .08s,background .15s;overflow-wrap:anywhere}
+html.koro .fm-c:hover:not(:disabled),html.koro .bb-choice:hover:not(:disabled){background:#fff3c4;box-shadow:0 4px 0 #e0bd4d;transform:none}
+html.koro .fm-c:active:not(:disabled),html.koro .bb-choice:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #a9c0ee}
+html.koro .fm-c::before,html.koro .bb-choice::before{content:counter(kc,katakana);counter-increment:kc;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1a5cec;color:#fff;font-weight:900;font-size:17px}
+html.koro .fm-cs,html.koro .bb-choices{counter-reset:kc}
+html.koro :is(.fm-c,.bb-choice):nth-child(2)::before{background:#d8231f}html.koro :is(.fm-c,.bb-choice):nth-child(3)::before{background:#187a35}html.koro :is(.fm-c,.bb-choice):nth-child(4)::before{background:#8a3fc0}
+html.koro .fm-c.ok,html.koro .bb-choice.ok{background:#d6f5c4;color:#16205a;box-shadow:0 0 0 4px #2b9a3f,0 6px 0 2px #1d6f2c}
+html.koro .fm-c.ng,html.koro .bb-choice.ng{background:#ffe0dd;box-shadow:0 0 0 4px #e2554b,0 6px 0 2px #a8332b}
+html.koro :is(.fm-c,.bb-choice):disabled:not(.ok):not(.ng){opacity:.5}
+html.koro .fm-c.ok::after,html.koro .bb-choice.ok::after{content:"○";margin-left:auto;color:#187a35;font-weight:900;font-size:24px;line-height:1}
+html.koro .fm-c.ng::after,html.koro .bb-choice.ng::after{content:"×";margin-left:auto;color:#c2271d;font-weight:900;font-size:26px;line-height:1}
+html.koro .fm-win-t{color:#d8231f;text-shadow:none;font-size:28px}
+html.koro .fm-win-l,html.koro .fm-win-l[style]{color:#16205a!important;font-size:16px;font-weight:700}
+html.koro .fm-flee{position:fixed;left:12px;top:12px;bottom:auto;transform:none;z-index:7;text-decoration:none;background:rgba(7,26,94,.72);color:#fff;border-radius:999px;font-size:14px;font-weight:800;padding:9px 16px}
+html.koro .fm-flee:hover{color:#ffdf3d}
+html.koro .fm-warn{background:#ffdf3d;color:#16205a;border:0;box-shadow:0 6px 0 #a87400;border-radius:20px;padding:15px 24px;font-size:clamp(19px,5.6vw,27px);white-space:normal;width:max-content;max-width:88vw;line-height:1.35}
+@media(min-width:620px){html.koro .bb-choices{grid-template-columns:1fr 1fr}}
+html.koro .fm-cs.short,html.koro .bb-choices.short{grid-template-columns:1fr 1fr}
+html.koro .short :is(.fm-c,.bb-choice){position:relative}html.koro .short :is(.fm-c,.bb-choice) span{white-space:nowrap}html.koro .short :is(.fm-c,.bb-choice)::after{position:absolute;right:9px;top:5px;margin:0;font-size:20px!important}
+html.koro .fm-cs.short.n3{grid-template-columns:repeat(3,1fr)}html.koro .fm-cs.short.n3 .fm-c{flex-direction:column;gap:5px;text-align:center;justify-content:center}
+html.koro .fm-cs.short.n3 .fm-c::after{position:absolute;right:8px;top:4px;margin:0}html.koro .fm-cs.short.n3 .fm-c{position:relative;font-size:21px}
+
+/* カード・ずかん・おしらせ */
+html.koro .fm-cardbox,html.koro .fm-locked-in,html.koro .fm-gate-in,html.koro .fm-reset-in,html.koro .fm-travel-in{background:#fff;color:#16205a;border:0;border-radius:24px;padding:24px 20px;box-shadow:0 8px 0 rgba(4,16,80,.5);box-sizing:border-box;width:100%;max-width:430px;margin:auto}
+html.koro .rpg-lvbox{background:#fff;color:#16205a;border-radius:22px;padding:14px 18px;margin-top:20px;box-shadow:0 7px 0 rgba(4,16,80,.45);font-weight:700;font-size:16px;line-height:1.7}html.koro .rpg-lvbox b{font-size:20px;color:#d8231f}html.koro .rpg-lvbox p{margin:4px 0 0}
+html.koro .fm-card-label{display:inline-block;background:#d8231f;color:#fff;border-radius:999px;padding:5px 16px;font-size:15px;font-weight:900;letter-spacing:0}
+html.koro .fm-card-e{filter:none}
+html.koro .fm-card-t{color:#16205a;font-size:23px}
+html.koro .fm-card-b{background:#eef4ff;color:#16205a;font-size:16px;font-weight:500;line-height:1.8}
+html.koro .fm-card-viz{background:#1b2c74;border:0;border-radius:16px}
+html.koro .fm-card-hint{color:#3c4876;font-size:14px;font-weight:700}html.koro .fm-card-hint a{color:#0c4fc0!important}
+html.koro .fm-dexbox{background:#fff;border:0;border-radius:24px;box-shadow:0 8px 0 rgba(4,16,80,.5)}
+html.koro .fm-dex-head{background:#ffdf3d;border:0}
+html.koro .fm-dex-title{color:#16205a;font-size:19px}html.koro .fm-dex-count{background:#d8231f;color:#fff;font-size:14px}html.koro .fm-dex-x{color:#16205a;font-size:20px;min-width:44px;min-height:44px}
+html.koro .fm-dex-zone{color:#1b3fa8;font-size:15px;letter-spacing:0;border-color:#a9c0ee}
+html.koro .fm-dx{background:#eaf2ff;border:0;border-radius:16px}html.koro .fm-dx.got{background:#fff3c4;box-shadow:0 4px 0 #e0bd4d}
+html.koro .fm-dx-t,html.koro .fm-dx.locked .fm-dx-t{color:#16205a;font-size:13px}html.koro .fm-dx.locked{opacity:.62}
+html.koro .fm-locked-ic,html.koro .fm-gate-ic,html.koro .fm-reset-ic{filter:none!important;font-size:52px}
+html.koro .fm-locked-t,html.koro .fm-locked-t[style],html.koro .fm-reset-t{color:#d8231f!important;font-size:22px;line-height:1.4}
+html.koro .fm-locked-d,html.koro .fm-reset-d,html.koro .fm-gate-d{color:#16205a;font-size:16px;font-weight:700;line-height:1.8}
+html.koro .fm-locked-d strong,html.koro .fm-locked-d div{color:#1b3fa8!important}html.koro .fm-locked-d div{font-size:15px!important}
+html.koro .fm-gate-seal{color:#3c4876;letter-spacing:0;font-size:15px}html.koro .fm-gate-name{color:#1b3fa8;text-shadow:none;letter-spacing:0}
+html.koro .fm-gate-skip{color:#1b3fa8;font-size:15px;font-weight:700;min-height:44px}html.koro .fm-gate-skip:hover{color:#d8231f}
+html.koro .fm-travel-ic{color:#d8231f}html.koro .fm-travel-t{color:#16205a;font-size:20px}html.koro .fm-travel-n{color:#1b3fa8;font-size:16px;font-weight:700}
+html.koro .fm-reset-yes{background:#d8231f!important;color:#fff!important;box-shadow:0 5px 0 #7d0b08!important}
+html.koro .rpg-toast{font-family:var(--rf);background:#ffdf3d;border:0;color:#16205a;box-shadow:0 4px 0 #a87400}html.koro .rpg-toast small{color:#16205a}
+
+html.koro .rpg-lv{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-y:auto;box-sizing:border-box;cursor:pointer}html.koro .rpg-lvbox{text-align:left}
+html.koro body:has(.bb-stage) .rpg-toast-wrap{top:12px;bottom:auto}html.koro body:has(.bb-stage) .rpg-toast:not(:last-child){display:none}html.koro body:has(.bb-stage) .rpg-toast{font-size:14px;padding:8px 15px}
+/* ボス戦 */
+html.koro .bb-stage{font-family:var(--rf);padding:14px 14px 60px;position:relative}
+html.koro body:has(.bb-stage){background:radial-gradient(circle at 50% 210px,#7fc4ff 0,rgba(63,140,255,.5) 190px,rgba(20,80,220,0) 480px),repeating-conic-gradient(from 0deg at 50% 210px,#1a5cec 0 9deg,#0d43c4 9deg 18deg) fixed!important}
+html.koro .bb-flee{color:#fff;background:rgba(7,26,94,.72);border-radius:999px;padding:9px 16px;font-size:14px;margin-bottom:12px}html.koro .bb-flee:hover{color:#ffdf3d}
+html.koro .bb-arena{border:5px solid #fff!important;border-radius:24px;box-shadow:0 7px 0 rgba(4,16,80,.45)!important;background:radial-gradient(circle at 58% 50%,rgba(150,205,255,.75) 0,rgba(80,150,255,.35) 130px,rgba(40,110,240,0) 260px),repeating-conic-gradient(from 4deg at 58% 50%,#1a5cec 0 10deg,#0d43c4 10deg 20deg)}
+html.koro .bb-bar-row{background:#fff;padding:9px 14px}
+html.koro .bb-boss-name{color:#16205a;letter-spacing:0;font-size:17px}
+html.koro .bb-hpbar{background:#dbe5fb;border:0}
+html.koro .bb-status-row{background:#fff;padding:7px 14px 8px}
+html.koro .bb-hearts .dead{filter:grayscale(1) opacity(.3)}
+html.koro .bb-dot{border:0;width:22px;height:13px;background:#dbe5fb}html.koro .bb-dot.hit{background:#fff6e8;box-shadow:inset 0 -3px 0 #e5cfae,0 0 0 2px #d8a95b}
+html.koro .bb-redflash{background:rgba(255,255,255,.7)}
+html.koro .bb-hero{position:absolute;z-index:3;left:1%;bottom:42px;width:31%;max-width:190px;transform-origin:50% 84%;pointer-events:none}
+html.koro .bb-hero img,html.koro .bb-hero svg{display:block;width:100%;height:auto}html.koro .bb-hero.sv{width:20%;left:5%;bottom:48px}
+html.koro .bb-hero.fall{animation:kfall 1.25s cubic-bezier(.5,0,.4,1)}html.koro .bb-hero.jump{animation:kjump .7s cubic-bezier(.3,.6,.4,1)}
+html.koro .bb-panel{margin-top:30px}
+html.koro .bb-fb{font-size:16px;font-weight:700;color:#16205a;margin:0}
+html.koro .bb-ov-inner{font-family:var(--rf)}
+html.koro .bb-intro-no{display:inline-block;background:#d8231f;color:#fff;letter-spacing:.04em;font-size:16px;font-weight:900;border-radius:999px;padding:6px 20px;text-shadow:none}
+html.koro .bb-intro-name{color:#fff;text-shadow:none;letter-spacing:0;font-size:clamp(36px,11.5vw,58px)}
+html.koro .bb-intro-sub{color:#fff;letter-spacing:0;font-size:16px;font-weight:800;margin-bottom:14px}
+html.koro .bb-introbox{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 7px 0 rgba(4,16,80,.45);margin-top:16px;text-align:center}
+html.koro .bb-intro-line{color:#16205a;font-weight:800;font-size:17px;line-height:1.85}
+html.koro .bb-again{color:#fff!important;font-weight:800;font-size:17px;line-height:1.8}
+html.koro .bb-sub-link{color:#fff;font-size:15px;font-weight:700;padding:10px}html.koro .bb-sub-link:hover{color:#ffdf3d}
+html.koro .bb-cta-note{color:#fff;font-size:14px}
+html.koro .bb-win-title{color:#ffdf3d;text-shadow:none;letter-spacing:0;font-size:clamp(34px,10.5vw,56px)}
+html.koro .bb-win-msg{background:#fff;color:#16205a;border:0;border-radius:22px;box-shadow:0 7px 0 rgba(4,16,80,.45);font-family:var(--rf);font-weight:700}
+html.koro .bb-door-note{color:#fff;font-size:16px;font-weight:800;letter-spacing:0;line-height:1.7}
+html.koro .bb-door{display:none}
+html.koro .bb-ov .kduo{height:clamp(150px,44vw,210px);width:min(100%,360px);margin-top:8px}
+@media (prefers-reduced-motion:reduce){html.koro *,html.koro *::before,html.koro *::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html.koro .kboom.go{animation:none;opacity:0}}
+html.koro .bb-form{background:#d8231f!important;color:#fff!important;border:0!important;font-size:13px;letter-spacing:0;padding:3px 12px}
