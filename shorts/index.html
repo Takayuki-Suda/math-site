@@ -13,21 +13,88 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://takayuki-suda.github.io/math-site/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-</head><body>
-<header><div><a href="../">すだ数学　/　須田貴之</a><h1>ショートの続き、練習３問</h1>
-<p>数字を変えて、もう一度。見たテーマを選んでください。無料・登録不要です。</p>
-<p><a href="#daigaku">大学数学のクイズから来た方はこちら ↓</a></p>
-<nav aria-label="問題を選ぶ"><a href="#sale">連続割引</a><a href="#balls">赤玉の確率</a><a href="#graph">平方完成</a></nav></div></header>
-<main><div class="uni" id="daigaku"><h2>大学数学のショートから来た方へ</h2>
-<p>極限・微分・行列。クイズの続きを、図と小さな数で読めます。</p>
-<div class="uni-book"><a href="https://www.amazon.co.jp/dp/B0HTSRQWSQ" target="_blank" rel="noopener" data-nb="cover" aria-label="『大学数学 線形代数と微分積分』をAmazonで見る"><img src="../images/books/daigaku1.jpg" width="96" height="153" alt=""></a>
-<div><p><strong>Kindle本『大学数学 線形代数と微分積分』</strong><br>行列・固有値・微分・積分からε-δまで、50のテーマ。</p>
-<a class="buy" href="https://www.amazon.co.jp/dp/B0HTSRQWSQ" target="_blank" rel="noopener" data-nb="button">試し読みする ↗</a></div></div>
-<p><strong>まず無料で見る・読む</strong></p>
-<ul><li><a href="https://www.youtube.com/watch?v=HUcGFW8HZYc">0.999…はなぜ1と同じ？（動画・1分半）</a></li>
-<li><a href="https://note.com/cute_fairy5194/n/nd6e7fb2512c9">ε-δ論法は「注文にこたえるゲーム」（note）</a></li>
-<li><a href="https://note.com/cute_fairy5194/n/ndff75d52aa01">固有値とは何か、2つの町の引っこしで（note）</a></li></ul></div>
-<div id="score" aria-live="polite">正解した問題　0 / 3</div>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&display=swap">
+<style>:root{--bg:#f3f6f5;--min:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif}
+/* ころべこの舞台：押すところぶ、でも必ず起き上がる */
+.kh{position:relative;overflow:hidden;isolation:isolate;background:#0d43c4;max-width:none!important}
+.kh .rays{position:absolute;z-index:-2;left:var(--rx,50%);top:50%;width:max(210vw,2300px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#7fc4ff 0,rgba(63,140,255,.55) 16%,rgba(20,80,220,0) 42%),repeating-conic-gradient(#1a5cec 0 9deg,#0d43c4 9deg 18deg)}
+.kh::after{content:"";position:absolute;z-index:-1;left:-4%;right:-4%;bottom:-1px;height:clamp(40px,5vw,70px);background:var(--bg,#0A1338);border-radius:50% 50% 0 0/100% 100% 0 0}
+.kh h1{position:relative;font-family:var(--min);color:#fff;font-weight:900;line-height:1.16;letter-spacing:0}
+.kh h1 .l{position:relative;display:inline-block;white-space:nowrap}
+.kh h1 .l::before{content:attr(data-t);position:absolute;left:0;top:0;z-index:-1;-webkit-text-stroke:.24em #071a5e;color:#071a5e;text-shadow:0 .09em 0 #071a5e;stroke-linejoin:round}
+.kh h1 .l2{color:#ffdf3d}
+.stage{position:relative;width:100%;aspect-ratio:100/70;max-width:700px;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.stage img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.stage .sh{position:absolute;border-radius:50%;background:rgba(3,14,70,.42);filter:blur(7px)}
+.stage .mo{position:absolute;width:47%;left:47%;transform-origin:50% 62%}
+.stage .mo1{bottom:-10.8%}.stage .mo2{bottom:-.6%;width:43%;left:49%}.stage .mo3{bottom:9%;width:39%;left:51%}
+.act{position:absolute;padding:0;margin:0;border:0;background:none;will-change:transform}
+.act img{position:absolute;inset:0;visibility:hidden}.act img.on{visibility:visible}
+.act.w{cursor:pointer;touch-action:manipulation;border-radius:50%;width:42%;aspect-ratio:1;left:49.5%;bottom:27%;transform-origin:50% 99%}
+.act.a{width:53%;aspect-ratio:1;left:2%;bottom:1.2%;transform-origin:50% 77.5%;cursor:grab;border-radius:50%;touch-action:pan-y;z-index:3}.act.a:active{cursor:grabbing}
+.act:focus-visible{outline:4px solid #ffdf3d;outline-offset:-6px}
+.sb{position:absolute;z-index:5;background:#fff;color:#16205a;font-family:var(--min);font-weight:900;font-size:clamp(15px,2.1cqw + 8px,23px);line-height:1.35;padding:.5em .9em;border-radius:1em;max-width:84%;box-shadow:0 .28em 0 rgba(4,16,80,.45);opacity:0;transform:scale(.3);transition:transform .28s cubic-bezier(.3,1.8,.5,1),opacity .12s;pointer-events:none}
+.stage{container-type:inline-size}
+.sb.on{opacity:1;transform:none}
+.sb::after{content:"";position:absolute;bottom:-11px;left:46%;border:8px solid transparent;border-bottom:0;border-top:13px solid #fff}
+.sba{left:1%;bottom:69%;color:#d8231f;transition:left .1s,transform .28s cubic-bezier(.3,1.8,.5,1),opacity .12s;transform-origin:50% 120%}.sbw{right:14%;bottom:82%;color:#1b3fa8;transform-origin:60% 120%}.sbw::after{left:58%}
+.cnt{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:2px auto 0;font-family:var(--min);font-weight:900;color:#fff;font-size:16px;text-align:center}
+.cnt b{display:inline-block;min-width:1.3em;font-size:25px;color:#ffdf3d;line-height:1;text-align:center}
+.cnt .tap{background:#d8231f;border-radius:999px;padding:7px 16px;animation:tapme 1.1s ease-in-out infinite alternate}
+.cnt.done .tap{background:#ffdf3d;color:#16205a;animation:none}
+@keyframes tapme{to{transform:translateY(-5px)}}
+.boom{position:absolute;z-index:6;left:50%;top:38%;translate:-50% -50%;font-family:var(--min);font-weight:900;font-size:clamp(40px,13cqw,76px);line-height:1.05;white-space:nowrap;color:#ffdf3d;-webkit-text-stroke:.16em #b3130f;paint-order:stroke fill;text-shadow:0 .1em 0 #7d0b08;opacity:0;pointer-events:none}
+.kmo{position:fixed;z-index:60;left:0;top:0;width:34px;height:20px;border-radius:50%;pointer-events:none;box-shadow:inset 0 -5px 0 rgba(0,0,0,.10)}
+#roll{position:fixed;z-index:52;left:0;top:0;width:34px;height:34px;border-radius:50%;background-size:cover;border:2px solid #fff;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+#roll.on{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.kh .rays{animation:kspin 90s linear infinite}@keyframes kspin{to{rotate:360deg}}
+.kh.play h1 .l{animation:kslam .46s cubic-bezier(.2,1.5,.45,1) .08s backwards}.kh.play h1 .l2{animation-delay:.40s}
+@keyframes kslam{0%{opacity:0;transform:scale(3) rotate(-7deg)}55%{opacity:1;transform:scale(.90) rotate(1.2deg)}100%{transform:none}}
+.kh.play .mo{animation:kdrop .42s cubic-bezier(.5,0,.9,.6) backwards,ksq .34s ease-out}
+.kh.play .mo1{animation-delay:.30s,.72s}.kh.play .mo2{animation-delay:.48s,.90s}.kh.play .mo3{animation-delay:.66s,1.08s}
+@keyframes kdrop{from{transform:translateY(-120cqw)}}@keyframes ksq{0%{scale:1.14 .62}45%{scale:.96 1.12}}
+.kh.play .w{animation:kdrop .42s cubic-bezier(.5,0,.9,.6) .86s backwards,ksq .38s ease-out 1.28s}
+.kh.play .a{animation:kdrop .42s cubic-bezier(.5,0,.9,.6) .16s backwards}
+.hop{animation:khop .42s ease-out!important}@keyframes khop{30%{translate:0 -9%;scale:.97 1.05}75%{translate:0 0;scale:1.06 .93}}
+.boom.go{animation:kboom 1.9s cubic-bezier(.2,1.5,.4,1)}@keyframes kboom{0%{opacity:0;scale:.1;rotate:-14deg}16%{opacity:1;scale:1.12;rotate:-5deg}24%,84%{opacity:1;scale:1;rotate:-5deg}100%{opacity:0;scale:1.05;rotate:-5deg}}
+.quake{animation:kquake .3s linear}@keyframes kquake{20%{translate:-7px 5px}40%{translate:6px -5px}60%{translate:-4px 3px}80%{translate:3px -2px}}
+}
+@media (min-width:761px){.kh{--rx:72%}}
+/* おもちの塔：起きるたびに1こ。k こ目の厚さは 1/k m、天井は4m */
+.gz{position:absolute;z-index:1;right:.5%;bottom:2%;width:8%;height:86%;border-radius:6px 6px 12px 12px;background:linear-gradient(rgba(6,26,110,.55),rgba(6,26,110,.55)),repeating-linear-gradient(0deg,transparent 0,transparent calc(25% - 2px),#fff calc(25% - 2px),#fff 25%)}
+.gz::before{content:"";position:absolute;right:-8%;top:-9px;width:170%;height:9px;border-radius:3px;background:#c98d4e;box-shadow:0 3px 0 #7a4f22}
+.gz b{position:absolute;right:0;bottom:calc(100% + 11px);white-space:nowrap;font-family:var(--min);font-weight:900;font-size:13px;line-height:1;color:#fff;text-shadow:0 2px 0 #071a5e}
+#gz{position:absolute;inset:0;display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:inherit}
+#gz i{flex:none;width:100%;border-radius:999px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.13)}
+#gz .c1{background:#fff6e8}#gz .c2{background:#ffa5ba}#gz .c0{background:#bdf09a}
+.cnt .snd{text-decoration:none;min-height:36px;padding:6px 13px;border:2px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(6,26,110,.5);color:#fff;font-family:var(--min);font-weight:800;font-size:13px;line-height:1;cursor:pointer}
+.snd[aria-pressed=true]{background:#ffdf3d;color:#16205a;border-color:#ffdf3d}
+.kh .cnt .tap[hidden],.kh .cnt button[hidden]{display:none}
+.kh .cnt a.tap{background:#ffdf3d;color:#16205a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:17px;padding:9px 20px;box-shadow:0 4px 0 #a87400}
+.cnt #rst{background:none;border:0;color:#fff;font:inherit;font-size:13px;text-decoration:underline;padding:12px 8px;cursor:pointer}
+.boom{text-align:center}
+.say p{transition:opacity .3s,transform .42s cubic-bezier(.3,1.7,.5,1)}.say p+p{transition-delay:.5s}.say.wait p{opacity:0;transform:translateY(16px) scale(.8)}
+@media (prefers-reduced-motion:no-preference){#gz i.new{animation:gdrop .32s cubic-bezier(.5,0,.9,.6) .2s backwards}@keyframes gdrop{from{transform:translateY(-420px)}}}
+
+html{scroll-behavior:smooth}.nw{white-space:nowrap}header.kh>div.kin{max-width:1180px;padding:0;margin:0 auto}header.kh{padding:18px 20px clamp(44px,6vw,80px)}
+.kin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px 24px;align-items:center}.kt{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.kh h1{margin:0;font-size:clamp(46px,7vw,92px)}header.kh a.ytc{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#16205a;border-radius:999px;padding:9px 20px 9px 12px;font-family:var(--min);font-weight:800;font-size:15px;line-height:1.4;min-height:44px}.ytc svg{flex:none;width:30px;height:22px}
+.ks{margin:0;color:#eaf1ff;max-width:30em}header.kh a.big{display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 30px;border-radius:999px;background:#ffdf3d;color:#0a1338;font-family:var(--min);font-weight:900;font-size:19px;box-shadow:0 6px 0 #a87400}header.kh a.big:hover{transform:translateY(2px);box-shadow:0 4px 0 #a87400}
+header.kh nav{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0}header.kh nav a,header.kh nav a:nth-child(n){flex:0 1 auto;background:rgba(5,22,96,.55);color:#fff;border:1px solid #9cc4ff;border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.maker{display:flex;gap:20px;align-items:center;background:#fff;border-radius:20px;padding:20px;margin:0 0 26px;box-shadow:0 4px 18px #0d203112}.maker img{width:200px;height:150px;object-fit:cover;border-radius:14px;flex:none}.maker h2{margin:0 0 4px;font-size:20px}.maker p{margin:0 0 6px}.maker a{color:#0b4fb3;font-weight:700}
+main h2{font-family:var(--min);font-weight:900}.ph{font-size:24px;margin:8px 0 0}
+@media (max-width:760px){.kin{display:flex;flex-direction:column;align-items:stretch;gap:12px}.kt{display:contents}.ytc{order:1;align-self:center}.kh h1{order:2;text-align:center;font-size:clamp(46px,15vw,80px)}.hero-f{order:3;margin:22px -12px 4px}.big{order:4}.ks{order:5}.kh nav{order:6;justify-content:center}.maker{flex-direction:column;align-items:stretch}.maker img{width:100%;height:auto;aspect-ratio:4/3}}
+</style></head><body>
+<header class="kh"><i class="rays" aria-hidden="true"></i><div class="kin">
+<div class="kt"><a class="ytc" href="/math-site/?utm_source=youtube&utm_medium=shorts_page" data-cta="shorts_home"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#e8302a"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg><span><span class="nw">YouTube「すだ数学」から、</span><span class="nw">ようこそ</span></span></a>
+<h1><span class="l l1" data-t="動画の、">動画の、</span><br><span class="l l2" data-t="つづきへ。">つづきへ。</span></h1>
+<p class="ks">動画を作っている須田貴之のホームページです。ころべことしろべこが待っていました。</p>
+<a class="big" href="/math-site/?utm_source=youtube&utm_medium=shorts_page" data-cta="shorts_home_btn">作っている人のホームページへ</a>
+<nav aria-label="このページで選ぶ"><a href="#sale">連続割引</a><a href="#balls">赤玉の確率</a><a href="#graph">平方完成</a><a href="#daigaku">大学数学</a></nav></div>
+<div class="hero-f"><div class="stage" id="stage"><i class="sh" style="left:10%;width:38%;height:7%;bottom:-1%"></i><i class="sh" style="left:46%;width:49%;height:9%;bottom:-2%"></i><div class="gz" aria-hidden="true"><b>天井 4m</b><div id="gz"></div></div><div class="mo mo1"><img src="/math-site/images/top/koro-s-m0.webp" width="420" height="420" alt="" decoding="async" draggable="false"></div><div class="mo mo2"><img src="/math-site/images/top/koro-s-m1.webp" width="420" height="420" alt="" decoding="async" draggable="false"></div><div class="mo mo3"><img src="/math-site/images/top/koro-s-m2.webp" width="420" height="420" alt="" decoding="async" draggable="false"></div><button type="button" class="act w" id="shiro" aria-label="しろべこに聞く"><img src="/math-site/images/top/koro-s-wn.webp" width="460" height="460" alt="" data-f="n" class="on" decoding="async" draggable="false"><img src="/math-site/images/top/koro-s-wo.webp" width="460" height="460" alt="" data-f="o" decoding="async" draggable="false"><img src="/math-site/images/top/koro-s-wh.webp" width="460" height="460" alt="" data-f="h" decoding="async" draggable="false"><img src="/math-site/images/top/koro-s-ws.webp" width="460" height="460" alt="" data-f="s" decoding="async" draggable="false"></button><button type="button" class="act a" id="koro" aria-label="ころべこを押す（ころんでも、起き上がります）"><img src="/math-site/images/top/koro-s-an.webp" width="560" height="560" alt="" data-f="n" class="on" decoding="async" draggable="false"><img src="/math-site/images/top/koro-s-ao.webp" width="560" height="560" alt="" data-f="o" decoding="async" draggable="false"><img src="/math-site/images/top/koro-s-ax.webp" width="560" height="560" alt="" data-f="x" decoding="async" draggable="false"><img src="/math-site/images/top/koro-s-as.webp" width="560" height="560" alt="" data-f="s" decoding="async" draggable="false"></button><b class="sb sba" aria-hidden="true">また、まちがえた！</b><b class="sb sbw" aria-hidden="true">じゃあ、もう1回。</b><b class="boom" aria-hidden="true">七転び八起き！</b></div><p class="cnt"><span>ころんだ <b id="n-fall">0</b> 回</span><span>起きた <b id="n-up">1</b> 回</span><button type="button" class="snd" id="snd" aria-pressed="false">音 オフ</button><span class="tap" id="tap">やりなおそう、なんどでも</span><a class="tap" id="why" hidden href="https://www.youtube.com/shorts/kgUBSdGfEuo" rel="noopener" data-cta="koro_goal">なぜ、とどく？ 答えは動画で ▶</a><button type="button" id="rst" hidden>さいしょから</button></p></div><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelector(".kh").classList.add("play")</script>
+</div></header>
+<main><div class="maker"><img src="/math-site/images/fmaizu-radio-20261228.jpg" width="440" height="330" alt="須田貴之。エフエム会津のスタジオで" loading="lazy"><div><h2>作っている人</h2><p><strong>須田 貴之</strong>（すだ たかゆき）。会津若松で、数学を教えています。小学校の教員とシステムエンジニアをへて、いまは動画・本・個別指導で、大人の学び直しを手伝っています。</p><p><a href="/math-site/?utm_source=youtube&utm_medium=shorts_page#about7">くわしく見る →</a></p></div></div><h2 class="ph"><span class="nw">数字を変えて、もう一度。</span><span class="nw">練習3問</span></h2><div id="score" aria-live="polite">正解した問題　0 / 3</div>
 <section id="sale"><h2><b>01</b>　２回目は何円から引く？</h2>
 <p>2,000円の服を２割引にし、そこからさらに１割引にしました。いくらで買えますか？</p>
 <div class="answers"><button>1,400円</button><button>1,440円</button><button>1,600円</button></div><output></output>
@@ -40,6 +107,15 @@
 <p>二次関数 y ＝ x² ＋ 6x ＋ 5 のグラフの頂点はどこですか？</p>
 <div class="answers"><button>(−3, −4)</button><button>(3, −4)</button><button>(−3, 5)</button></div><output></output>
 <details><summary>途中式を見る</summary><p>(x ＋ 3)² を展開すると x² ＋ 6x ＋ 9。４だけ多いので y ＝ (x ＋ 3)² − 4 です。２乗が０になるのは x ＝ −3 のとき。このとき y ＝ −4 が最小です。</p></details><a href="../learn/complete-square/">係数を変えて頂点を動かす →</a></section>
+<div class="uni" id="daigaku"><h2>大学数学のショートから来た方へ</h2>
+<p>極限・微分・行列。クイズの続きを、図と小さな数で読めます。</p>
+<div class="uni-book"><a href="https://www.amazon.co.jp/dp/B0HTSRQWSQ" target="_blank" rel="noopener" data-nb="cover" aria-label="『大学数学 線形代数と微分積分』をAmazonで見る"><img src="../images/books/daigaku1.jpg" width="96" height="153" alt=""></a>
+<div><p><strong>Kindle本『大学数学 線形代数と微分積分』</strong><br>行列・固有値・微分・積分からε-δまで、50のテーマ。</p>
+<a class="buy" href="https://www.amazon.co.jp/dp/B0HTSRQWSQ" target="_blank" rel="noopener" data-nb="button">試し読みする ↗</a></div></div>
+<p><strong>まず無料で見る・読む</strong></p>
+<ul><li><a href="https://www.youtube.com/watch?v=HUcGFW8HZYc">0.999…はなぜ1と同じ？（動画・1分半）</a></li>
+<li><a href="https://note.com/cute_fairy5194/n/nd6e7fb2512c9">ε-δ論法は「注文にこたえるゲーム」（note）</a></li>
+<li><a href="https://note.com/cute_fairy5194/n/ndff75d52aa01">固有値とは何か、2つの町の引っこしで（note）</a></li></ul></div>
 <footer><h2>もう少し練習したい方へ</h2>
 <a href="../spi/">SPI非言語の無料問題へ</a><br>
 <a href="../learn/feedback/">途中式のどこを直す？ 添削の見本と解き直し3問</a><br>
@@ -62,4 +138,114 @@ document.getElementById('score').textContent=results.size===3?'３問とも正�
 if(typeof window.gtag==='function')window.gtag('event','shorts_quiz_answer',{topic:s.id,correct:ok?1:0});
 });});
 document.querySelector('.uni').addEventListener('click',e=>{const a=e.target.closest('a[data-nb]');if(a&&typeof window.gtag==='function')window.gtag('event','book_click',{page_path:location.pathname,book:'daigaku1',link_kind:a.getAttribute('data-nb')});});
+</script><script>
+/* ころべこの舞台。押す・引っぱるところび、かならず起き上がる（起き上がりこぼしの動き）。
+   起きるたびに、おもちが1こ。k こ目の厚さは 1/k m で、31こ目で4mの天井にとどく */
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)}, hero=$('.kh'), a=$('#koro'), w=$('#shiro'), stage=$('#stage');
+if(!hero||!a)return;
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches, ba=$('.sba'), bw=$('.sbw'), nf=$('#n-fall'), nu=$('#n-up'), tap=$('#tap'), cnt=$('.cnt'), gz=$('#gz'), why=$('#why'), rst=$('#rst'), snd=$('#snd'), boom=$('.boom'), GOAL=31, KEY='suda_koro';
+function ev(n,p){try{if(window.gtag)window.gtag('event',n,p||{})}catch(e){}}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function face(el,k){[].forEach.call(el.querySelectorAll('img'),function(i){i.classList.toggle('on',i.dataset.f===k)})}
+function re(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+var ta,tw;
+function say(b,t,ms){clearTimeout(b===ba?ta:tw);b.textContent=t;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');var x=setTimeout(function(){b.classList.remove('on')},ms||2400);if(b===ba)ta=x;else tw=x}
+/* 音（はじめはオフ。ボタンを押した人だけ） */
+var AC=null,son=false;
+function tone(f0,f1,d,ty,g,at){if(!son||!AC)return;var t=AC.currentTime+(at||0),o=AC.createOscillator(),v=AC.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);v.gain.setValueAtTime(g||.16,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(AC.destination);o.start(t);o.stop(t+d+.03)}
+function arp(){[523,659,784,1047].forEach(function(f,i){tone(f,f,.24,'triangle',.15,i*.09)})}
+if(snd)snd.addEventListener('click',function(){son=!son;if(son&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){son=false}}if(AC&&AC.state==='suspended')AC.resume();snd.setAttribute('aria-pressed',son?'true':'false');snd.textContent=son?'音 オン':'音 オフ';tone(660,990,.12)});
+/* おもちの紙ふぶき */
+var COL=['#fff6e8','#ffa5ba','#bdf09a','#ffdf3d'];
+window.koroBurst=function(x,y,n){if(calm)return;for(var i=0;i<(n||26);i++){(function(i){
+  var m=document.createElement('i'),d=Math.random()*6.283,v=170+Math.random()*330,s=.5+Math.random()*.9;m.className='kmo';m.style.background=COL[i%4];document.body.appendChild(m);
+  var dx=Math.cos(d)*v,dy=Math.sin(d)*v-170,r=(Math.random()-.5)*900;
+  m.animate([{transform:'translate('+(x-17)+'px,'+(y-10)+'px) scale('+s*.3+')'},{transform:'translate('+(x-17+dx)+'px,'+(y-10+dy)+'px) rotate('+r*.5+'deg) scale('+s+')',offset:.35,easing:'cubic-bezier(.4,0,.9,.6)'},{transform:'translate('+(x-17+dx*1.5)+'px,'+(y+innerHeight*.75)+'px) rotate('+r+'deg) scale('+s+')'}],{duration:1500+Math.random()*700,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=function(){m.remove()};
+})(i)}};
+/* おもちの塔 */
+function H(n){var s=0;for(var k=1;k<=n;k++)s+=1/k;return s}
+function left(n){var r=4-H(n);return r>=1?r.toFixed(2)+'m':r>=.01?Math.round(r*100)+'cm':Math.max(1,Math.round(r*1000))+'mm'}
+function layer(k,drop){var i=document.createElement('i');i.style.height=(25/k)+'%';i.className='c'+k%3+(drop?' new':'');gz.appendChild(i)}
+function chip(){if(fall>=GOAL){tap.hidden=true;why.hidden=false;rst.hidden=false}else if(fall>=2)tap.textContent='天井（4m）まで、あと'+left(fall)}
+var MS={2:'起きたら、おもちを1こ積むね。',3:'3こ目は、3分の1の厚さだよ。',4:'2mをこえた。天井は4m。',11:'3mをこえた！',15:'だんだん、のびなくなってきた。',20:'あと40cm。とどくと思う？',25:'あと18cm。',28:'あと7cm。',30:'あと5mm……！'};
+/* 動き：th＝かたむき（ラジアン）。おなかの丸みの上を、ころがりながらかたむく */
+var th=0,om=0,mode='up',dir=1,wait=0,last=0,run=false,fall=0,up=1,MAX=1.34,pend=false,auto=false;
+var OW=['また、まちがえた！','いてて。','あれれ？','うわあ。','またか！','もう1回！','まだまだ！'], UP=['よいしょ！','なんどでも！','へいき！','まだ、いける！','おきた！'];
+function put(){var R=a.offsetWidth*.21;a.style.transform='translateX('+(R*th).toFixed(1)+'px) rotate('+(th*57.2958).toFixed(2)+'deg)'}
+function count(){nf.textContent=fall;nu.textContent=up}
+function down(){
+  mode='down';wait=auto?1150:Math.max(230,430-8*fall);th=MAX*dir;om=0;fall++;count();face(a,'x');re(stage,'quake');re(w,'hop');face(w,'o');tone(190,70,.2,'triangle',.24);
+  ba.style.left=dir>0?'17%':'1%';say(ba,auto?OW[0]:OW[fall%OW.length],auto?1500:900);
+  if(auto)setTimeout(function(){say(bw,'じゃあ、もう1回。',2300)},650);
+}
+function rise(){mode='up';ba.style.left='1%';om=-dir*3.2;up++;count();set(KEY,fall);tone(280,640,.24,'sine',.15);face(a,'o');setTimeout(function(){if(mode==='up')face(a,'s')},420);setTimeout(function(){if(mode==='up')face(a,'n');face(w,'n')},1300);
+  if(fall<=GOAL){layer(fall,true);tone(900,1300,.07,'sine',.09,.3)}
+  if(fall===GOAL)goal();else if(fall===7)party();else{if(!pend){say(ba,auto?'なんどでも！':UP[fall%UP.length],1500);var m=MS[fall];if(m)setTimeout(function(){face(w,'s');say(bw,m,2800)},450)}chip()}
+  if(auto){auto=false;setTimeout(function(){if(fall<2)tap.textContent='ころべこを、押してみて'},700)}
+}
+function party(){
+  pend=true;ev('top_koro_7');setTimeout(function(){
+    boom.textContent='七転び八起き！';re(boom,'go');arp();var r=stage.getBoundingClientRect();window.koroBurst(r.left+r.width/2,r.top+r.height*.4,44);re(w,'hop');
+    setTimeout(function(){face(w,'h');say(bw,'7回ころんで、8回起きた？ 1回多いよ。',3200)},1700);
+    setTimeout(function(){say(ba,'朝、起きたぶん！',3200);face(a,'s')},3700);
+    setTimeout(function(){face(w,'s');pend=false;chip()},5200);
+  },520);
+}
+function goal(){
+  pend=true;ev('top_koro_goal');setTimeout(function(){
+    boom.innerHTML='ゴンッ！<br>とどいた！';re(boom,'go');re(stage,'quake');arp();var r=stage.getBoundingClientRect();window.koroBurst(r.left+r.width*.8,r.top+r.height*.12,60);re(w,'hop');
+    setTimeout(function(){face(w,'s');say(bw,'小さくなっても、足せばとどく。',3400)},1800);
+    setTimeout(function(){face(a,'s');say(ba,'31回、起きたかいがあった！',3400)},3700);
+    setTimeout(function(){pend=false;chip()},2000);
+  },450);
+}
+function step(t){
+  if(mode==='drag'){run=false;return}
+  var dt=Math.min(.032,(t-last)/1000||.016);last=t;
+  if(mode==='fall'){om+=dir*46*dt;th+=om*dt;if(th*dir>=MAX)down()}
+  else if(mode==='down'){wait-=dt*1000;if(wait<=0)rise()}
+  else{om+=(-58*Math.sin(th)-3.1*om)*dt;th+=om*dt;if(Math.abs(th)<.004&&Math.abs(om)<.02){th=0;om=0;put();run=false;return}}
+  put();requestAnimationFrame(step);
+}
+function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(step)}}
+function push(d){
+  if(mode==='down'||mode==='fall'||mode==='drag')return;
+  dir=d;if(calm){fall++;up++;count();set(KEY,fall);if(fall<=GOAL)layer(fall);chip();say(ba,UP[fall%UP.length],1500);return}
+  mode='fall';om=dir*3.4;face(a,'o');go();
+}
+/* 引っぱる：指について、かたむく。大きくたおすと、ころぶ。はなすと、ゆれてもどる */
+var pd=null,moved=false,dragged=false;
+a.addEventListener('pointerdown',function(e){if(calm||mode==='down'||mode==='fall'||e.button>0)return;var n=performance.now();pd={x:e.clientX,th:th,lx:e.clientX,lt:n,v:0,id:e.pointerId};moved=false});
+a.addEventListener('pointermove',function(e){if(!pd||e.pointerId!==pd.id)return;var dx=e.clientX-pd.x;
+  if(!moved){if(Math.abs(dx)<9)return;moved=true;mode='drag';auto=false;face(a,'o');try{a.setPointerCapture(pd.id)}catch(x){}if(!dragged){dragged=true;ev('top_koro_drag')}}
+  var n=performance.now();pd.v=(e.clientX-pd.lx)/Math.max(8,n-pd.lt);pd.lx=e.clientX;pd.lt=n;th=Math.max(-MAX,Math.min(MAX,pd.th+dx/(a.offsetWidth*.6)));put()});
+function end(e){if(!pd||e.pointerId!==pd.id)return;var p=pd;pd=null;if(!moved)return;
+  if(Math.abs(th)>1.02&&e.type==='pointerup'){dir=th>0?1:-1;down();go()}else{mode='up';om=Math.max(-9,Math.min(9,p.v*1000/(a.offsetWidth*.6)));face(a,'n');go()}}
+a.addEventListener('pointerup',end);a.addEventListener('pointercancel',end);
+a.addEventListener('click',function(e){if(moved){moved=false;return}var r=stage.getBoundingClientRect(),x=e.clientX?(e.clientX-r.left)/r.width:.1;auto=false;if(fall<=1)ev('top_koro_push');push(x>.3?-1:1)});
+/* しろべこを押すと、ひとこと */
+var TIP=['ころべこは、横に引っぱってもいいよ。','天井は4m。1こ目のおもちは1m。','2こ目は半分、3こ目は3分の1。','だんだん、うすくなる。とどくかな？'],ti=0;
+w.addEventListener('click',function(){re(w,'hop');face(w,'s');say(bw,TIP[ti++%TIP.length],3000);setTimeout(function(){face(w,'n')},1500);tone(700,900,.09)});
+rst.addEventListener('click',function(){fall=0;up=1;gz.textContent='';set(KEY,0);count();why.hidden=true;rst.hidden=true;tap.hidden=false;tap.textContent='ころべこを、押してみて';say(bw,'じゃあ、もう1回。',2400)});
+/* 前に来たときのつづき */
+var sv=Math.min(999,parseInt(get(KEY),10)||0);
+if(sv>0){fall=sv;up=sv+1;for(var k=1;k<=Math.min(sv,GOAL);k++)layer(k);count();tap.textContent='ころべこを、押してみて';chip()}
+/* はじめ：おもちが落ちて、しろべこが乗って、ころべこが1回ころんで起きる */
+if(!calm){setTimeout(function(){re(stage,'quake')},560);setTimeout(function(){hero.classList.remove('play');if(fall===0){auto=true;push(1)}else say(bw,'おかえり。つづきから、どうぞ。',3000)},1750)}
+else{say(bw,'じゃあ、もう1回。',6e5);if(fall<2)tap.textContent='ころべこを、押してみて'}
+/* 上の線の上を、読んだ分だけころがる */
+var roll=$('#roll');
+if(roll&&!calm){var bar=$('.site')||roll,q=false;function pos(){q=false;var D=document.documentElement,m=D.scrollHeight-innerHeight,p=m>0?scrollY/m:0,x=p*(innerWidth-40),y=bar.getBoundingClientRect().bottom-19;roll.style.transform='translate('+x+'px,'+y+'px) rotate('+(x/17*57.3)+'deg)';roll.classList.toggle('on',scrollY>innerHeight*.7)}
+addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(pos)}},{passive:true});addEventListener('resize',pos);pos()}
+if(!calm&&'IntersectionObserver' in window){
+  /* 動画の見本：見えているあいだだけ動かす */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{threshold:.35});[].forEach.call(document.querySelectorAll('video[data-loop]'),function(v){io.observe(v)});
+  /* 2人の会話：見えたら、ぽんと出る */
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('wait');so.unobserve(e.target)}})},{threshold:.6});[].forEach.call(document.querySelectorAll('.say'),function(s){if(s.getBoundingClientRect().top>innerHeight){s.classList.add('wait');so.observe(s)}});
+}
+})();
+document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){try{if(window.gtag)window.gtag('event','top_cta_click',{placement:a.getAttribute('data-cta')})}catch(e){}})});
 </script></body></html>
