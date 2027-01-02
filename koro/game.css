@@ -197,3 +197,20 @@ html.koro .bb-ov .kduo{height:clamp(150px,44vw,210px);width:min(100%,360px);marg
 html.koro .bb-form{background:#d8231f!important;color:#fff!important;border:0!important;font-size:13px;letter-spacing:0;padding:3px 12px}
 html.koro .fm-ov{justify-content:safe center}html.koro .fm-battle,html.koro .fm-sel{justify-content:flex-start}
 @media(max-height:560px){html.koro .fm-title-badge{margin-bottom:4px}html.koro .fm-title-main{font-size:36px}html.koro .fm-title .fm-go{margin-top:12px;padding:12px 36px}html.koro .kduo{margin-top:16px}}
+/* 立体の地図と舞台 */
+html.k3d body{background:radial-gradient(circle at 50% 42%,#9ad6ff 0,rgba(90,160,255,.55) 26vmin,rgba(20,80,220,0) 74vmin),repeating-conic-gradient(from 0deg at 50% 42%,#1a5cec 0 9deg,#0d43c4 9deg 18deg)!important}
+.fm-c3{width:100%!important;height:100%!important}
+html.koro .kst.k3s .en,html.koro .kst.k3s .he{display:none}html.koro .kst.k3s{height:clamp(220px,calc(var(--u)*.78),350px)}html.koro .kst .k3{position:absolute;left:0;bottom:-6px;width:100%;height:100%}
+html.koro .kst.k3s .nm{z-index:2}
+html.koro .bb-k3{position:relative;width:100%;aspect-ratio:720/400;overflow:hidden}html.koro .bb-k3 .k3{position:absolute;inset:0;width:100%;height:100%}
+/* 大学院のボスの前の3つの話 */
+html.koro #sky{display:none}html.koro .stage{font-family:var(--rf);padding:70px 16px 60px;background:radial-gradient(circle at 50% 30%,#7fc4ff 0,rgba(63,140,255,.5) 190px,rgba(20,80,220,0) 480px)}
+html.koro .flee{color:#fff;background:rgba(7,26,94,.72);border-radius:999px;padding:9px 16px;font-size:14px;font-family:var(--rf)}
+html.koro .scene{background:#fff;color:#16205a;border-radius:24px;padding:28px 18px 26px;box-shadow:0 8px 0 rgba(4,16,80,.45);position:relative}
+html.koro .boss-no,html.koro .prob-step{display:inline-block;background:#d8231f;color:#fff;border-radius:999px;padding:5px 18px;font-size:15px;font-weight:900;letter-spacing:0;margin-bottom:12px}
+html.koro .boss-name{color:#1b3fa8;animation:none;letter-spacing:0;font-size:clamp(36px,11vw,54px)}html.koro .boss-sub,html.koro .prob-years{color:#3c4876;letter-spacing:0;font-size:15px;font-weight:700}
+html.koro .line,html.koro .line[style]{color:#16205a!important;font-size:18px;font-weight:800;line-height:1.9}
+html.koro .prob-tag{display:block;width:max-content;max-width:100%;margin:0 auto 14px;letter-spacing:0;font-size:14px;border:0}html.koro .prob-tag.open{background:#ffe3df;color:#b3130f}html.koro .prob-tag.solved{background:#d6f5c4;color:#1d6f2c}
+html.koro .prob-eq{color:#fff;background:#1b2c74;border-radius:18px;padding:14px 8px;animation:none;font-size:clamp(23px,6.6vw,38px)}html.koro .prob-name{color:#d8231f;letter-spacing:0;font-size:clamp(20px,5.6vw,26px)}html.koro .prob-desc{color:#16205a;font-size:16px;font-weight:500;line-height:1.9;text-align:left}html.koro .prob-desc :is(span,strong){color:#1b3fa8!important;font-weight:800}
+html.koro .go-btn{background:#ffdf3d;color:#16205a;font-size:18px;font-weight:900;box-shadow:0 5px 0 #a87400;animation:none;margin-top:22px;padding:14px 32px;font-family:var(--rf)}html.koro .skip-link{color:#1b3fa8;font-size:15px;font-weight:700}
+html.koro .scene .kduo{height:170px;width:min(100%,330px)}html.koro .scene .kb{background:#eef4ff}html.koro .scene .kb::after{border-top-color:#eef4ff}html.koro .scene .kb.ra{background:#fff3c4}html.koro .scene .kb.ra::after{border-top-color:#fff3c4}

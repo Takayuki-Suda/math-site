@@ -875,7 +875,7 @@ window.FieldMap=function(zoneId){
   if(!CFG){ document.body.innerHTML='<p style="color:#fff;padding:20px;">unknown zone: '+zoneId+'</p>'; return; }
   var KIDS=CFG.kids;
   if(KORO){
-    var KT={sho1:['#9be07a','#8fd86d'],sho2:['#ffd694','#ffcc80'],sho3:['#9fe3ff','#90dafb'],sho4:['#ffeba6','#ffe392'],sho5:['#ffcfdb','#ffc2d1'],sho6:['#dccdff','#d1bfff'],sho:['#9be07a','#8fd86d'],chu:['#a9ead0','#9be2c5'],ko:['#c4d5ff','#b6caff']}[zoneId];
+    var KT={sho1:['#9be07a','#8fd86d'],sho2:['#ffd694','#ffcc80'],sho3:['#9fe3ff','#90dafb'],sho4:['#ffeba6','#ffe392'],sho5:['#ffcfdb','#ffc2d1'],sho6:['#dccdff','#d1bfff'],sho:['#9be07a','#8fd86d'],chu:['#a9ead0','#9be2c5'],ko:['#c4d5ff','#b6caff'],dai:['#b8eff0','#a5e5ea'],'in':['#e0c8f8','#d3b6f3']}[zoneId];
     if(KT) CFG.theme={bg:'#1a5cec',floorA:KT[0],floorB:KT[1],accent:'#ffdf3d',wall:'#c9975a'}; else KORO=null;
   }
   var BLOCK={'#':1,'T':1,'R':1,'~':1,' ':1};
@@ -944,6 +944,36 @@ window.FieldMap=function(zoneId){
   canvas.className='fm-canvas';
   document.body.appendChild(canvas);
   var ctx=canvas.getContext('2d');
+  /* ── 立体の地図（koro/world.js が読めて、端末が3Dを使えるときだけ。だめなら今の平面のまま） ── */
+  var W3=null, c3=null, slow=0, fast3=0, moving3=false;
+  function start3(){
+    if(!KORO||W3||!window.KoroWorld||!KoroWorld.ok||/[?&]2d=1/.test(location.search)) return;
+    try{ if(sessionStorage.getItem('koro_2d')==='1') return; }catch(e){}
+    var go=function(){
+      if(W3) return;
+      try{
+        c3=document.createElement('canvas'); c3.className='fm-canvas fm-c3';
+        W3=KoroWorld.field(c3,{grid:grid,W:W,H:H,BLOCK:BLOCK,TILE:TILE,zone:zoneId,bossEmoji:CFG.bossEmoji,chests:chestTiles,enemies:enemies,heroImage:heroImage});
+        canvas.parentNode.insertBefore(c3,canvas.nextSibling); canvas.style.visibility='hidden'; document.documentElement.classList.add('k3d');
+        c3.addEventListener('webglcontextlost',function(e){ e.preventDefault(); stop3(); });
+        stick(c3);
+      }catch(e){ W3=null; if(c3&&c3.parentNode) c3.remove(); canvas.style.visibility=''; }
+    };
+    var done=false, once=function(){ if(!done){ done=true; go(); } };
+    if(document.fonts&&document.fonts.load) document.fonts.load('900 32px "M PLUS Rounded 1c"','あ1').then(once,once);
+    setTimeout(once,1600);
+  }
+  function stop3(){ W3=null; if(c3) c3.style.display='none'; canvas.style.visibility=''; document.documentElement.classList.remove('k3d'); }
+  /* 画面のどこでも、指でなぞった方へ歩く */
+  var st={x:0,y:0,on:false};
+  function stick(el){
+    var sx=0, sy=0, id=null;
+    el.addEventListener('pointerdown',function(e){ if(mode!=='field') return; id=e.pointerId; sx=e.clientX; sy=e.clientY; st.on=true; st.x=st.y=0; try{ el.setPointerCapture(id); }catch(x){} });
+    el.addEventListener('pointermove',function(e){ if(e.pointerId!==id) return; var dx=e.clientX-sx, dy=e.clientY-sy, d=Math.hypot(dx,dy); if(d<10){ st.x=st.y=0; return; } var k=Math.min(1,d/46); st.x=dx/d*k; st.y=dy/d*k; if(d>70){ sx+=dx*(1-70/d); sy+=dy*(1-70/d); } });
+    function off(e){ if(e.pointerId===id){ id=null; st.on=false; st.x=st.y=0; } }
+    el.addEventListener('pointerup',off); el.addEventListener('pointercancel',off);
+  }
+  window.addEventListener('koroworld',start3);
 
   buildHUD();
   var dpad=buildDpad();
@@ -1011,18 +1041,27 @@ window.FieldMap=function(zoneId){
   var lastT=performance.now();
   function loop(now){
     var dt=Math.min(40,now-lastT)/1000; lastT=now;
-    if(mode==='field') update(dt);
-    render(now/1000);
+    if(mode==='field') update(dt); else { moving3=false; st.x=st.y=0; }
+    if(W3){
+      if(mode!=='battle'||now%1000<20){
+        W3.draw({px:player.px,py:player.py,dir:player.ang,moving:moving3,hero:heroId(),bossOpen:bossUnlocked(),bossDone:!!(window.RPG&&RPG.bossCleared(CFG.boss)),kills:zoneKills()+'/'+KILLS_NEEDED,has:hasCard},now/1000,dt);
+        /* 重い端末では、画質を落とす → それでも重ければ平面にもどす */
+        if(mode==='field'&&document.visibilityState==='visible'&&!/[?&]3d=1/.test(location.search)){ slow=dt>0.045?slow+1:Math.max(0,slow-1); if(slow>70){ slow=0; if(!fast3){ fast3=1; W3.low(1); } else { stop3(); try{ sessionStorage.setItem('koro_2d','1'); }catch(e){} } } }
+      }
+    } else render(now/1000);
     requestAnimationFrame(loop);
   }
 
   function update(dt){
     /* プレイヤー移動 */
     var vx=(keys.r?1:0)-(keys.l?1:0);
-    var vy=(keys.d?1:0)-(keys.u?1:0);
+    var vy=(keys.d?1:0)-(keys.u?1:0), amt=1;
+    if(!vx&&!vy&&(st.x||st.y)){ vx=st.x; vy=st.y; amt=Math.min(1,0.35+Math.hypot(vx,vy)*0.65); }
+    moving3=!!(vx||vy);
     if(vx||vy){
+      player.ang=Math.atan2(vy,vx);
       var len=Math.hypot(vx,vy)||1;
-      var sp=190*dt;
+      var sp=190*dt*amt;
       var nx=player.px+vx/len*sp, ny=player.py+vy/len*sp;
       if(canBe(nx,player.py)) player.px=nx;
       if(canBe(player.px,ny)) player.py=ny;
@@ -1567,7 +1606,7 @@ window.FieldMap=function(zoneId){
 
   /* ════ 戦闘（ころべこ版）：上に2人の舞台、下に白い問題カード ════ */
   function battleKoro(en,NEED){
-    var hp=NEED, id=heroId(), H0=HEROES[id], calmT=KORO.calm;
+    var hp=NEED, id=heroId(), H0=HEROES[id], calmT=KORO.calm, S3=null;
     var ov=el('div','fm-ov fm-battle');
     ov.innerHTML='<div class="kst">'+
         '<div class="nm"><b>'+en.name+'</b><div class="hp" role="img" aria-label="'+en.name+'の のこり">'+Array(NEED+1).join('<i></i>')+'</div></div>'+
@@ -1577,8 +1616,9 @@ window.FieldMap=function(zoneId){
       '</div><div class="fm-bt-area"></div>';
     document.body.appendChild(ov);
     var area=ov.querySelector('.fm-bt-area'), he=ov.querySelector('.he'), ee=ov.querySelector('.en'), bb=ov.querySelector('.kb'), boom=ov.querySelector('.kboom'), hpi=ov.querySelectorAll('.hp i'), bt=0;
-    KORO.whenMochi(function(){ var m=KORO.mochi(en.color), c=document.createElement('canvas'); c.width=m.width; c.height=m.height; c.getContext('2d').drawImage(m,0,0); ee.appendChild(c); });
-    function face(k){ if(H0.f){ var i=he.querySelector('img'); i.src=TOPIMG+H0.f+(H0.f==='w'&&k==='x'?'o':k)+'.webp'; } }
+    if(W3){ try{ ov.querySelector('.kst').classList.add('k3s'); S3=KoroWorld.stage(ov.querySelector('.kst'),{hero:id,heroImage:heroImage(id),emoji:en.emoji,color:en.color,calm:calmT}); }catch(e){ S3=null; ov.querySelector('.kst').classList.remove('k3s'); } }
+    if(!S3) KORO.whenMochi(function(){ var m=KORO.mochi(en.color), c=document.createElement('canvas'); c.width=m.width; c.height=m.height; c.getContext('2d').drawImage(m,0,0); ee.appendChild(c); });
+    function face(k){ if(S3){ S3.face(k); return; } if(H0.f){ var i=he.querySelector('img'); i.src=TOPIMG+H0.f+(H0.f==='w'&&k==='x'?'o':k)+'.webp'; } }
     function talk(tx,ms){ bb.textContent=tx; bb.classList.add('on'); clearTimeout(bt); bt=setTimeout(function(){ bb.classList.remove('on'); },ms||1700); }
     function re(n,c){ n.classList.remove(c); void n.offsetWidth; n.classList.add(c); }
     function paint(){ for(var i=0;i<NEED;i++) hpi[i].classList.toggle('off',i>=hp); }
@@ -1600,14 +1640,14 @@ window.FieldMap=function(zoneId){
         Array.prototype.forEach.call(btns,function(x){ x.disabled=true; });
         if(ok){
           b.classList.add('ok'); if(window.SND) SND.correct(); if(window.RPG) RPG.quizCorrect();
-          hp--; paint(); face('s'); re(he,'jump'); re(ee,'hit'); talk(KORO.pick(KORO.OK));
-          boom.className='kboom'; boom.textContent='せいかい！'; re(boom,'go'); KORO.burstAt(ee,22);
+          hp--; paint(); face('s'); if(S3) S3.hit(); else { re(he,'jump'); re(ee,'hit'); } talk(KORO.pick(KORO.OK));
+          boom.className='kboom'; boom.textContent='せいかい！'; re(boom,'go'); KORO.burstAt(S3?ov.querySelector('.nm'):ee,22);
           tail.innerHTML=reply(true,Q)+'<button class="fm-go" id="fmNext">'+(hp<=0?(KIDS?'やったー！':'とどめ！'):(KIDS?'つぎの もんだい':'次の問題へ'))+'</button>';
           tail.querySelector('#fmNext').addEventListener('click',function(){ hp<=0?victory():showQ(); });
         } else {
           b.classList.add('ng'); if(btns[Q.a]) btns[Q.a].classList.add('ok');
-          if(window.SND) SND.wrong(); face('x'); re(he,'fall'); talk(KORO.pick(KORO.NG),1100);
-          setTimeout(function(){ face('n'); },calmT?0:1150);
+          if(window.SND) SND.wrong(); face('x'); if(S3) S3.miss(); else re(he,'fall'); talk(KORO.pick(KORO.NG),1100);
+          setTimeout(function(){ face('n'); },calmT?0:(S3?1500:1150));
           boom.className='kboom ng'; boom.textContent='ざんねん！'; re(boom,'go');
           tail.innerHTML=reply(false,Q)+'<button class="fm-go" id="fmRetry">'+(KIDS?'おきて もういちど！':'起きて、もう一度！')+'</button>';
           tail.querySelector('#fmRetry').addEventListener('click',showQ);
@@ -1623,7 +1663,7 @@ window.FieldMap=function(zoneId){
       area.innerHTML='<div class="fm-win"><div class="fm-win-t">'+(KIDS?'やっつけた！':'たおした！')+'</div>'+
         KORO.say([[w,msg,w==='a'?'as':'ws']])+'<button class="fm-go" id="fmClose">'+(KIDS?'ちずに もどる':'地図に戻る')+'</button></div>';
       area.querySelector('#fmClose').addEventListener('click',function(){ closeOv(ov); mode='field'; });
-      flee.remove(); ov.scrollTop=0; face('s'); re(he,'jump'); talk(KIDS?'かったー！':'勝ったー！',2600); re(ee,'die'); KORO.burstAt(ov.querySelector('.kst'),40);
+      flee.remove(); ov.scrollTop=0; face('s'); talk(KIDS?'かったー！':'勝ったー！',2600); if(S3) S3.die(); else { re(he,'jump'); re(ee,'die'); } KORO.burstAt(ov.querySelector('.kst'),40);
       if(window.RPG) setTimeout(function(){ RPG.addXP(en.def.xp,(KIDS?en.name+'げきは！':en.name+'撃破！')); },350);
     }
     var flee=el('button','fm-flee'); flee.textContent=KIDS?'← にげる':'← 逃げる';
@@ -1912,7 +1952,7 @@ window.FieldMap=function(zoneId){
     document.getElementById('fmDex').addEventListener('click',openDex);
     document.getElementById('fmReset').addEventListener('click',confirmReset);
     var hint=el('div','fm-hint first');
-    hint.innerHTML=(KORO?(KIDS?'黄色い ボタンで うごくよ。おもちに のった てきに さわると、もんだいが 出るよ':'黄色いボタン（矢印キー）で動く。敵にさわると、問題が出る'):KIDS
+    hint.innerHTML=(KORO?(KIDS?'黄色い ボタンか、ゆびで なぞって うごくよ。てきに さわると、もんだいが 出るよ':'黄色いボタンか、画面をなぞって動く。敵にさわると、問題が出る'):KIDS
       ?'やじるし／下のボタンで うごく　・　てきに ふれると たたかい　・　たからばこで カード'
       :'矢印キー／D-padで移動　・　敵に触れて戦闘　・　宝箱で知識カード　・　階段で次の階層へ');
     document.body.appendChild(hint);
@@ -1965,6 +2005,7 @@ window.FieldMap=function(zoneId){
     maybeGate();
   }
   if(mode==='title') document.querySelector('.fm-hint.first').classList.add('fade');
+  start3();
   requestAnimationFrame(loop);
 };
 

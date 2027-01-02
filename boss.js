@@ -27,8 +27,9 @@ function BossBattle(cfg){
     if(!document.getElementById('kfont')){ var kf=document.createElement('link'); kf.id='kfont'; kf.rel='stylesheet'; kf.href='https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap'; document.head.appendChild(kf); }
   }
   var PF=HF==='w'?'a':'w';                       /* もう1人（説明する役） */
-  function hface(k){ if(hero) hero.querySelector('img').src=HIMG+HF+(HF==='w'&&k==='x'?'o':k)+'.webp'; }
-  function hmove(c){ if(!hero) return; hero.classList.remove('jump','fall'); void hero.offsetWidth; hero.classList.add(c); }
+  var S3=null;
+  function hface(k){ if(S3){ S3.face(k); return; } if(hero) hero.querySelector('img').src=HIMG+HF+(HF==='w'&&k==='x'?'o':k)+'.webp'; }
+  function hmove(c){ if(S3){ if(c==='fall') S3.miss(); else if(S.hp>0) S3.hit(); return; } if(!hero) return; hero.classList.remove('jump','fall'); void hero.offsetWidth; hero.classList.add(c); }
   function kboom(t,ng){ var b=document.getElementById('bbBoom'); if(!b) return; b.className='kboom'+(ng?' ng':''); b.textContent=t; void b.offsetWidth; b.classList.add('go'); }
   var kids=!!cfg.kids;
   var th=cfg.theme||{main:'#e8884b',glow:'rgba(232,136,75,.5)',dark:'#7a3b12'};
@@ -251,6 +252,7 @@ function BossBattle(cfg){
   /* 形態のビジュアル適用：色相シフト・オーラ・名前バッジ・HPバー色 */
   function applyForm(){
     var fd=FORM_DEFS[form-1];
+    if(S3){ S3.revive(); S3.form(form); }
     if(cv){
       cv.style.transition='filter .9s ease';
       cv.style.filter=fd.filter;
@@ -297,6 +299,17 @@ function BossBattle(cfg){
   var arena=document.getElementById('bbArena');
   var panel=document.getElementById('bbPanel');
   hero=document.getElementById('bbHero');
+  /* 立体の舞台（koro/world.js が読めて、3Dが使えるときだけ） */
+  function start3(){
+    if(!KORO||S3||!window.KoroWorld||!KoroWorld.ok||/[?&]2d=1/.test(location.search)) return;
+    try{ if(sessionStorage.getItem('koro_2d')==='1') return; }catch(e){}
+    var box=document.createElement('div'); box.className='bb-k3';
+    try{
+      var ids=hc==='yuusha'||hc==='mahou'?'koro':(hc||'koro');
+      cv.parentNode.insertBefore(box,cv); S3=KoroWorld.stage(box,{boss:String(cfg.no),hero:ids==='siro'?'siro':'koro',calm:KORO.calm}); S3.form(form); cv.style.display='none'; if(hero) hero.style.display='none';
+    }catch(e){ S3=null; box.remove(); cv.style.display=''; if(hero) hero.style.display=''; }
+  }
+  if(KORO){ window.addEventListener('koroworld',start3); setTimeout(start3,0); }
   var W=720,H=330,DPR=Math.min(2,window.devicePixelRatio||1);
   cv.width=W*DPR; cv.height=H*DPR;
   var ctx2=cv.getContext('2d');
@@ -324,6 +337,7 @@ function BossBattle(cfg){
   /* ── 描画ループ ── */
   function loop(){
     var t=(performance.now()-S.t0)/1000;
+    if(S3){ requestAnimationFrame(loop); return; }
     ctx2.clearRect(0,0,W,H);
     /* 背景 */
     var g=ctx2.createRadialGradient(W/2,H*0.42,30,W/2,H*0.42,W*0.62);
@@ -494,7 +508,7 @@ function BossBattle(cfg){
 
   /* ── 勝利（その形態を撃破）── */
   function win(){
-    S.deadT=0;
+    S.deadT=0; if(S3) S3.die();
     SfxDeath();
     burst(130,6.5,[th.main,'#ffe9a8','#fff','#e8c96b']);
     setTimeout(function(){ burst(80,5,[th.main,'#ffe9a8']); },420);
