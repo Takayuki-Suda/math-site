@@ -26,12 +26,12 @@
   /* キャラクター 6 人（数学者）。limit は回数に限りがある能力（1 回だけ／2 回まで）
      強さは CPU どうしの大量対戦で、どのキャラも勝率がほぼ同じになるように調整した */
   var CHARS = {
-    euclid: { name: 'ユークリッド', sym: '△', era: '古代ギリシャ', story: '定義と公理から、すべてを証明で積み上げた『原論』は、2000 年以上も数学の教科書になった。', skill: '証明の達人', desc: '相手がまちがえて、あなたが解き方を説明できたら、ダメージが 1 ふえる。' },
-    gauss: { name: 'ガウス', sym: 'Σ', era: 'ドイツ', story: '2000 年だれもできなかった正十七角形の作図を、定規とコンパスで成しとげた。', skill: '速算', desc: '★1 の問題に正解したら、反撃ダメージが 2 ふえる。' },
-    riemann: { name: 'リーマン', sym: 'ζ', era: 'ドイツ', story: 'ゼータ関数の零点の予想は、160 年以上たった今も解かれていない。', skill: '未解決の謎', desc: '★3 の問題で相手がまちがえたら、ダメージが 2 ふえる。' },
-    euler: { name: 'オイラー', sym: 'e', era: 'スイス', story: '目が見えなくなっても、口で語って論文を書き続け、史上最多ともいわれる数の論文を残した。', skill: '不屈', desc: '★2・★3 の問題をまちがえても、受けるダメージが 1 へる。' },
-    fermat: { name: 'フェルマー', sym: 'xⁿ', era: 'フランス', story: '余白に残した一言は 358 年なぞのままで、1995 年にやっと証明された。', skill: '余白が足りない', desc: '自分がまちがえたとき、受けるダメージを 0 にできる。', limit: 1 },
-    takagi: { name: '高木貞治', sym: '類', era: '日本', story: '類体論で、日本の数学を世界の最前線に押し上げた。', skill: '類体論', desc: '同じ単元の問題カードを 2 枚まとめて出せる。そのとき相手は正解しても反撃できない。', limit: 2 }
+    euclid: { id: 'euclid', name: 'ユークリッド', sym: '△', era: '古代ギリシャ', story: '定義と公理から、すべてを証明で積み上げた『原論』は、2000 年以上も数学の教科書になった。', skill: '証明の達人', desc: '相手がまちがえて、あなたが解き方を説明できたら、ダメージが 1 ふえる。' },
+    gauss: { id: 'gauss', name: 'ガウス', sym: 'Σ', era: 'ドイツ', story: '2000 年だれもできなかった正十七角形の作図を、定規とコンパスで成しとげた。', skill: '速算', desc: '★1 の問題に正解したら、反撃ダメージが 2 ふえる。' },
+    riemann: { id: 'riemann', name: 'リーマン', sym: 'ζ', era: 'ドイツ', story: 'ゼータ関数の零点の予想は、160 年以上たった今も解かれていない。', skill: '未解決の謎', desc: '★3 の問題で相手がまちがえたら、ダメージが 2 ふえる。' },
+    euler: { id: 'euler', name: 'オイラー', sym: 'e', era: 'スイス', story: '目が見えなくなっても、口で語って論文を書き続け、史上最多ともいわれる数の論文を残した。', skill: '不屈', desc: '★2・★3 の問題をまちがえても、受けるダメージが 1 へる。' },
+    fermat: { id: 'fermat', name: 'フェルマー', sym: 'xⁿ', era: 'フランス', story: '余白に残した一言は 358 年なぞのままで、1995 年にやっと証明された。', skill: '余白が足りない', desc: '自分がまちがえたとき、受けるダメージを 0 にできる。', limit: 1 },
+    takagi: { id: 'takagi', name: '高木貞治', sym: '類', era: '日本', story: '類体論で、日本の数学を世界の最前線に押し上げた。', skill: '類体論', desc: '同じ単元の問題カードを 2 枚まとめて出せる。そのとき相手は正解しても反撃できない。', limit: 2 }
   };
   var CHAR_ORDER = ['euclid', 'gauss', 'riemann', 'euler', 'fermat', 'takagi'];
   function unitGroup(u) { return u === '反比例' ? '比例' : u; }
@@ -196,7 +196,7 @@
     var u = shuffle(unitsOf(opt.deck)), g = S;
     S.weak = [u[0], u[1]]; S.good = u[2];
     for (var i = 0; i < HAND; i++) { S.hand.you.push(draw()); S.hand.cpu.push(draw()); }
-    species(opt.deck).forEach(function (q) { W.pic(W.mon(q.unit, q.star).img); }); SPECIALS.forEach(function (x) { W.pic(W.spImg(x[0])); });
+    species(opt.deck).forEach(function (q) { W.pic(W.art({ kind: 'q', unit: q.unit, star: q.star })); }); SPECIALS.forEach(function (x) { W.pic(W.spImg(x[0])); });
     addLog('バトル開始！ あなた：' + CHARS[S.char.you].name + '（' + CHARS[S.char.you].skill + '）、CPU：' + CHARS[S.char.cpu].name + '（' + CHARS[S.char.cpu].skill + '）。CPU の苦手は ' + S.weak.join('・') + '、得意は ' + S.good + '。');
     var A = $('cb-app'), fresh = !$('du-arena');
     if (fresh) mountDuel();
@@ -204,7 +204,7 @@
     (fresh ? W.open($('du-arena'), $('du-lay')) : W.reset()).then(function () {
       if (S !== g) return;
       W.inset(insets(true), true);
-      play([function () { return W.intro(CHARS[g.char.you], CHARS[g.char.cpu]); }], startTurn);
+      play([function () { return W.intro(g.char.you, g.char.cpu); }], startTurn);
     });
   }
   function draw() {
@@ -490,18 +490,19 @@
     var g = unitGroup(c.unit);
     return S.weak.indexOf(g) >= 0 ? '<em class="kc-m">ねらい目</em>' : g === S.good ? '<em class="kc-m is-good">CPU 得意</em>' : '';
   }
+  /* カード 1 枚。絵は前に作った「数学カードバトル」のデザイン、問題の文字は上に重ねる */
+  function face(c) { return '<span class="cd"><img src="' + W.art(c) + '" alt="" width="420" height="587">' + (c.kind === 'q' ? '<span class="cd-t" style="--f:' + W.qsize(c.text) + ';--a:' + W.acc[c.star] + '">' + br(c.text) + '</span>' : '') + '</span>'; }
   function cardHTML(c, o) {
-    if (c.kind === 'q') {
-      var m = W.mon(c.unit, c.star);
-      return '<span class="kc kc-' + c.star + '" style="--c:' + m.c + ';--d:' + m.d + '"><span class="kc-s" aria-label="★' + c.star + '">' + '★'.repeat(c.star) + '</span><span class="kc-a"><img src="' + m.img + '" alt="' + esc(m.name) + '" width="320" height="320"></span><span class="kc-u">' + esc(c.unit) + '</span><span class="kc-t">' + br(c.text) + '</span>' + (o && o.mark ? mark(c) : '') + '</span>';
-    }
-    return '<span class="kc kc-sp" style="--c:' + W.spCol[c.kind][0] + ';--d:' + W.spCol[c.kind][1] + '"><span class="kc-s">魔法</span><span class="kc-a"><img src="' + W.spImg(c.kind) + '" alt="" width="200" height="200"></span><span class="kc-u">' + esc(c.name.replace('2 枚ドロー', '2枚引く')) + '</span><span class="kc-t">' + esc(c.desc) + '</span></span>';
+    if (c.kind === 'q') return '<span class="kc">' + face(c) + '<span class="kc-u"><b style="color:' + W.acc[c.star] + '" aria-label="★' + c.star + '">' + '★'.repeat(c.star) + '</b>' + esc(c.unit) + '</span>' + (o && o.mark ? mark(c) : '') + '</span>';
+    return '<span class="kc">' + face(c) + '<span class="kc-u"><b style="color:' + W.spCol[c.kind][0] + '">魔法</b>' + esc(c.name.replace('2 枚ドロー', '2枚引く')) + '</span></span>';
   }
-  /* 問題を大きく見せる */
+  /* 問題を大きく見せる：左にカード、右に問題 */
   function quest(c) {
-    var m = W.mon(c.unit, c.star), L = c.text.length, n = (c.text.match(/\n/g) || []).length;
-    return '<div class="qd" style="--c:' + m.c + ';--d:' + m.d + '"><div class="qd-a"><img src="' + m.img + '" alt="" width="320" height="320"><b>' + '★'.repeat(c.star) + '</b></div><div class="qd-b"><small>' + esc(c.unit) + '<i>' + esc(m.name) + '</i></small><p class="' + (L > 34 || n > 2 ? 'is-s' : L > 16 ? 'is-m' : 'is-l') + '">' + br(c.text) + '</p></div></div>';
+    var L = c.text.length, n = (c.text.match(/\n/g) || []).length;
+    return '<div class="qd s' + c.star + '" style="--a:' + W.acc[c.star] + '"><div class="qd-a">' + face(c) + '</div><div class="qd-b"><small><b>' + esc(c.unit) + '</b><i>' + '★'.repeat(c.star) + '</i><span>' + c.star + ' ダメージ</span></small><p class="' + (L > 34 || n > 2 ? 'is-s' : L > 16 ? 'is-m' : 'is-l') + '">' + br(c.text) + '</p></div></div>';
   }
+  /* 答えの帯：印刷したカードの下の帯と同じ形 */
+  function ansBand(q, t) { return '<div class="bd" style="--a:' + W.acc[q.star] + '"><i>▼ ' + t + '</i><p><b>こたえ</b><strong>' + esc(ansStr(q)) + '</strong></p><p class="w"><b>解き方</b>' + esc(q.sol) + '</p><p class="w"><b>ポイント</b>' + esc(q.hint) + '</p></div>'; }
   function soundHTML() {
     if (!window.CBSound) return '';
     var m = window.CBSound.music(), f = window.CBSound.sfx();
@@ -528,7 +529,7 @@
   function hudHTML(who) {
     var c = CHARS[S.char[who]], used = c.limit && S.once[who] >= c.limit, l = S.life[who], m = S.max[who], b = '';
     for (var i = 0; i < m; i++) b += '<i' + (i < l ? '' : ' class="x"') + '></i>';
-    return '<img src="/math-site/images/top/' + (who === 'you' ? 'koro-s-ao' : 'koro-s-wn') + '.webp" alt="" width="60" height="60"><div><p><b>' + name(who) + '</b><span class="' + (used ? 'x' : '') + '">' + esc(c.sym) + '<em> ' + esc(c.name) + '</em></span></p><div class="lf' + (l <= 3 ? ' is-low' : '') + '" aria-label="ライフ ' + l + '">' + b + '</div></div><strong>' + l + '</strong>';
+    return '<span class="gm" style="--a:' + W.charCol[c.id] + '">' + esc(c.sym) + '</span><div><p><b>' + name(who) + '</b><span class="' + (used ? 'x' : '') + '">' + esc(c.name) + '</span></p><div class="lf' + (l <= 3 ? ' is-low' : '') + '" aria-label="ライフ ' + l + '">' + b + '</div></div><strong>' + l + '</strong>';
   }
   function hud() {
     ['you', 'cpu'].forEach(function (w) {
@@ -537,7 +538,7 @@
       e.classList.toggle('is-turn', S.turn === w && S.phase !== 'over');
       if (was != null && was !== '' && +was !== l) { var k = +was > l ? 'dmg' : 'heal'; e.classList.remove('dmg', 'heal'); void e.offsetWidth; e.classList.add(k); }
     });
-    var t = $('hd-tr'); if (t) t.innerHTML = '<span class="w">CPU の苦手：' + esc(S.weak.join('・')) + '</span><span>手札 ' + S.hand.cpu.length + '</span>';
+    var t = $('hd-tr'); if (t) t.innerHTML = '<span class="w">CPU の苦手 ' + esc(S.weak.join('・')) + '</span><span>手札 ' + S.hand.cpu.length + '</span>';
   }
   function mountDuel() {
     var A = $('cb-app'); document.documentElement.classList.add('du-on');
@@ -553,7 +554,7 @@
   }
   function menu(open) {
     var m = $('du-menu'), b = $('du-mb'); m.hidden = !open; b.setAttribute('aria-expanded', String(open)); if (!open) return;
-    m.innerHTML = soundHTML() + '<details><summary>数学者の力</summary>' + ['you', 'cpu'].map(function (w) { var c = CHARS[S.char[w]]; return '<p><b>' + name(w) + '：' + esc(c.name) + '「' + esc(c.skill) + '」</b><br>' + esc(c.desc) + limitLabel(c) + '</p>'; }).join('') + '</details>' +
+    m.innerHTML = soundHTML() + '<details><summary>数学者のカード</summary>' + ['you', 'cpu'].map(function (w) { var c = CHARS[S.char[w]]; return '<img class="mc" src="' + W.charArt(c.id) + '" alt="" width="560" height="782"><p><b>' + name(w) + '：' + esc(c.name) + '「' + esc(c.skill) + '」</b><br>' + esc(c.desc) + limitLabel(c) + '</p>'; }).join('') + '</details>' +
       '<details><summary>これまでの記録</summary><ol>' + S.log.map(function (l) { return '<li class="cb-' + l.who + '">' + esc(l.t) + '</li>'; }).join('') + '</ol></details>' +
       '<button type="button" class="cb-btn" id="du-quit">対戦をやめる</button><button type="button" class="cb-btn cb-main" id="du-back">対戦にもどる</button>';
     bindSound(); on('du-back', function () { menu(false); });
@@ -585,7 +586,7 @@
           return h;
         }
         var use = c.kind === 'draw' || c.kind === 'heal' ? 'cb-usesp' : c.kind === 'swap' ? 'cb-swapstart' : '';
-        return h + '<div class="qd qd-sp" style="--c:' + W.spCol[c.kind][0] + ';--d:' + W.spCol[c.kind][1] + '"><div class="qd-a"><img src="' + W.spImg(c.kind) + '" alt="" width="200" height="200"></div><div class="qd-b"><small>魔法カード</small><p class="is-m">' + esc(c.name) + '</p><span>' + esc(c.desc) + '</span></div></div>' +
+        return h + '<div class="qd qd-sp" style="--a:' + W.spCol[c.kind][0] + '"><div class="qd-a">' + face(c) + '</div><div class="qd-b"><small><b>魔法カード</b></small><p class="is-m">' + esc(c.name) + '</p><span>' + esc(c.desc) + '</span></div></div>' +
           (use && !S.used1[c.kind] ? '<button type="button" class="cb-btn cb-main" id="' + use + '">発動！</button>' : '<p class="cb-note"><b>' + (use ? 'この番では、もう使いました。' : 'このカードは、CPU の攻撃を受けるときに使えます。') + '</b></p>');
       }
       case 'swap': {
@@ -597,7 +598,7 @@
       case 'explain': {
         var r = S.result, dy = wrongDmg(q, true, 'you'), dn = wrongDmg(q, false, 'you');
         return '<h2 class="cb-good">CPU は「' + esc(fmt(r.given)) + '」とまちがえた！</h2>' + quest(q) +
-          '<div class="cb-back-ans"><b>答え ' + esc(ansStr(q)) + '</b><br>' + esc(q.sol) + '<br><span class="cb-pt">ポイント：' + esc(q.hint) + '</span></div>' +
+          ansBand(q, 'カードの こたえ') +
           '<p class="cb-note"><b>解き方を声に出して説明すると、モンスターの力が全部出ます。</b>' + (S.shield ? 'CPU のシールドで 2 へっています。' : '') + '</p>' +
           '<div class="cb-row"><button type="button" class="cb-btn cb-main" id="cb-exp-ok">説明できた！<small>' + dy + ' ダメージ</small></button><button type="button" class="cb-btn" id="cb-exp-ng">できなかった<small>' + dn + ' ダメージ</small></button></div>';
       }
@@ -627,13 +628,13 @@
         if (r3.ok && S.combo) t3 = '<h2 class="cb-good">正解！</h2><p>CPU の高木の類体論なので、反撃はできません。カードを 1 枚引きました。</p>';
         else if (r3.ok) t3 = '<h2 class="cb-good">正解！ CPU に ' + r3.dmg + ' ダメージ</h2><p>' + (S.counter ? '<b class="cb-hit">倍返しが効いた！</b>' : '') + esc(W.mon(q.unit, q.star).name) + 'をたおして、カードを 1 枚引きました。</p>';
         else t3 = '<h2 class="cb-bad">' + (r3.timeout ? '時間切れ' : 'おしい') + '… ' + r3.dmg + ' ダメージ</h2>' + (S.shield || S.fermatNow || !r3.cpuExp ? '<p>' + (S.shield ? 'シールドで 2 へらせた！' : '') + (S.fermatNow ? '「余白が足りない！」でダメージを 0 にした。' : '') + (!S.fermatNow && !r3.cpuExp ? 'CPU は説明できなかったので、ダメージは半分。' : '') + '</p>' : '') + quest(q) +
-          '<div class="cb-back-ans"><b>答えは ' + esc(ansStr(q)) + '</b><br>' + esc(q.sol) + '<br><span class="cb-pt">ポイント：' + esc(q.hint) + '</span></div>';
+          ansBand(q, 'カードの こたえ（CPU の説明）');
         return t3 + '<button type="button" class="cb-btn cb-main" id="cb-next">' + nextLabel('あなたの番') + '</button>';
       }
       case 'over': {
         var win = S.life.cpu <= 0 && S.life.you > 0, f = S.stat.found;
         return '<h2 class="ov ' + (win ? 'cb-good' : 'cb-bad') + '">' + (win ? 'あなたの勝ち！' : 'CPU の勝ち…') + '</h2><p>' + (win ? 'のこりライフ ' + S.life.you + '。' : 'ころんでも、また起き上がろう。') + '正解 ' + S.stat.ok + ' 問' + (S.stat.ok + S.stat.ng ? '／' + (S.stat.ok + S.stat.ng) + ' 問' : '') + (S.stat.big ? '、いちばん大きいダメージ ' + S.stat.big : '') + '</p>' +
-          (f.length ? '<p class="fd"><b>図鑑に ' + f.length + ' ひき登録！</b><span>' + f.slice(0, 8).map(function (x) { var m = W.mon(x.unit, x.star); return '<img src="' + m.img + '" alt="' + esc(m.name) + '" width="320" height="320">'; }).join('') + '</span></p>' : '') +
+          (f.length ? '<p class="fd"><b>カード図鑑に ' + f.length + ' 枚 登録！</b><span>' + f.slice(0, 8).map(function (x) { var m = W.mon(x.unit, x.star); return '<img src="' + m.img + '" alt="' + esc(m.name) + '" width="320" height="320">'; }).join('') + '</span></p>' : '') +
           '<div class="cb-row"><button type="button" class="cb-btn cb-main" id="cb-again">もう一度！</button><button type="button" class="cb-btn" id="cb-reset">設定・図鑑へ</button></div>';
       }
     }
@@ -662,28 +663,26 @@
 
   function zukanHTML() {
     var L = species(curDeck), n = L.filter(function (q) { return ZK[q.unit + q.star]; }).length;
-    return '<div class="cb-box zk"><h2>モンスター図鑑　' + esc(DECKS[curDeck].name) + '　<b>' + n + '／' + L.length + '</b></h2><p class="cb-note">対戦に出てきたモンスターが、ここに登録されます。</p><div class="zk-g">' + L.map(function (q) { var m = W.mon(q.unit, q.star), k = ZK[q.unit + q.star]; return '<figure class="' + (k ? '' : 'no') + '" style="--c:' + m.c + ';--d:' + m.d + '"><img loading="lazy" src="' + m.img + '" alt="" width="320" height="320"><figcaption><small>' + '★'.repeat(q.star) + '</small>' + (k ? esc(m.name) : '？？？') + '</figcaption></figure>'; }).join('') + '</div></div>';
+    return '<div class="cb-box zk"><h2>カード図鑑　' + esc(DECKS[curDeck].name) + '　<b>' + n + '／' + L.length + '</b></h2><p class="cb-note">対戦に出てきたカードが、表になります。</p><div class="zk-g">' + L.map(function (q) { var m = W.mon(q.unit, q.star), k = ZK[q.unit + q.star]; return '<figure class="' + (k ? '' : 'no') + '"><img loading="lazy" src="' + (k ? W.art({ kind: 'q', unit: q.unit, star: q.star }) : W.charArt('back')) + '" alt="' + (k ? esc(m.name) : 'まだ出会っていないカード') + '" width="420" height="587"><figcaption>' + (k ? esc(m.name) : '？？？') + '</figcaption></figure>'; }).join('') + '</div></div>';
   }
-  function parade() { var L = species(curDeck).filter(function (q) { return q.star === 3; }); L = L.concat(species(curDeck).filter(function (q) { return q.star === 2; })).slice(0, 5); return L.map(function (q, i) { return '<img src="' + W.mon(q.unit, q.star).img + '" alt="" width="320" height="320" style="--i:' + i + '">'; }).join(''); }
+  function charInfo(k) { var c = CHARS[k]; return '<div class="mci" style="--a:' + W.charCol[k] + '"><img src="' + W.charArt(k) + '" alt="" width="560" height="782"><div><small>' + esc(c.era) + '</small><b>' + esc(c.name) + '</b><p><em>能力</em>' + esc(c.skill) + limitLabel(c) + '</p><p>' + esc(c.desc) + '</p><p class="st">' + esc(c.story) + '</p></div></div>'; }
+  /* はじめの画面：数学者・モンスター・魔法のカードを、おうぎの形にならべる */
+  function parade() {
+    var L = species(curDeck), a = L.filter(function (q) { return q.star === 3; }), b = L.filter(function (q) { return q.star === 2; }), p = a.concat(b), u = function (q) { return W.art({ kind: 'q', unit: q.unit, star: q.star }); };
+    return [W.charArt('gauss'), u(p[1] || p[0]), u(p[0]), W.spImg('counter'), W.charArt('takagi')].map(function (x, i) { return '<img src="' + x + '" alt="" width="420" height="587" style="--i:' + (i - 2) + '">'; }).join('');
+  }
   function setupHTML() {
     function radio(n, v, l, c) { return '<label class="cb-radio"><input type="radio" name="cb-' + n + '" value="' + v + '"' + (c ? ' checked' : '') + '><span>' + l + '</span></label>'; }
     var pick = curChar || 'euclid';
-    var chars = '<div class="cb-box cb-charbox"><h2>数学者をえらぶ（力が 1 つ使える）</h2><div class="cb-chars" role="radiogroup" aria-label="あなたのキャラクター">' +
-      CHAR_ORDER.map(function (k) {
-        var c = CHARS[k];
-        return '<label class="cb-charcard cb-ch-' + k + '"><input type="radio" name="cb-ch" value="' + k + '"' + (k === pick ? ' checked' : '') + '>' +
-          '<span class="cb-ch-sym">' + c.sym + '</span><span class="cb-ch-name">' + esc(c.name) + '</span><span class="cb-ch-era">' + esc(c.era) + '</span>' +
-          '<span class="cb-ch-skill">' + esc(c.skill) + limitLabel(c) + '</span><span class="cb-ch-desc">' + esc(c.desc) + '</span>' +
-          '<span class="cb-ch-story">' + esc(c.story) + '</span></label>';
-      }).join('') + '</div>' +
+    var chars = '<div class="cb-box cb-charbox"><h2>数学者のカードを 1 枚えらぶ（力が 1 つ使える）</h2><div class="mcs" role="radiogroup" aria-label="あなたの数学者">' +
+      CHAR_ORDER.map(function (k) { var c = CHARS[k]; return '<label style="--a:' + W.charCol[k] + '"><input type="radio" name="cb-ch" value="' + k + '"' + (k === pick ? ' checked' : '') + ' aria-label="' + esc(c.name) + '"><img loading="lazy" src="' + W.charArt(k) + '" alt="" width="560" height="782"><span>' + esc(c.name) + '</span></label>'; }).join('') + '</div><div id="cb-chinfo">' + charInfo(pick) + '</div>' +
       '<label class="cb-cpuch">CPU の数学者：<select id="cb-cc"><option value="random">おまかせ</option>' + CHAR_ORDER.map(function (k) { return '<option value="' + k + '">' + esc(CHARS[k].name) + '</option>'; }).join('') + '</select></label></div>';
     var quick = '<div class="cb-box cb-quick"><div class="cb-parade" id="cb-parade" aria-hidden="true">' + parade() + '</div><h2>カードから、<br>モンスターが飛び出す！</h2><p class="cb-quick-how">問題カードでモンスターを召喚。<b>相手がまちがえたら攻撃が決まる</b>。相手のライフを 0 にしたら勝ち！</p>' +
       '<div class="cb-lvs" role="group" aria-label="レベル">' + ORDER.map(function (k) { return '<button type="button" class="cb-lv" data-qlv="' + k + '" aria-pressed="' + (k === curDeck) + '">' + esc(DECKS[k].name) + '<small>' + esc(DECKS[k].range) + '</small></button>'; }).join('') + '</div>' +
       '<button type="button" class="cb-btn cb-main cb-quick-go" id="cb-quick">▶ 対戦する！<small>' + esc(DECKS[curDeck].name + '（' + DECKS[curDeck].range + '）') + '</small></button>' +
       '<p class="cb-note">CPU は「やさしい」、ライフ 10、時間制限なしで始まります。数学者や細かい設定は、下でえらべます。</p></div>' +
-      '<div id="cb-zk">' + zukanHTML() + '</div>' +
-      '<p class="cb-more" id="cb-more">もっとこだわる人へ：数学者・くわしいルール・設定（えらばなくても遊べます）</p>';
-    return quick + chars + '<div class="cb-setup"><div class="cb-box"><h2>ルール</h2><ol class="cb-rules">' +
+      '<p class="cb-more" id="cb-more">下は、えらばなくても遊べます（数学者・図鑑・ルール・設定）</p>';
+    return quick + chars + '<div id="cb-zk">' + zukanHTML() + '</div><div class="cb-setup"><div class="cb-box"><h2>ルール</h2><ol class="cb-rules">' +
       '<li>手札は 5 枚。自分の番に<b>問題カード</b>を 1 枚えらんで、モンスターを召喚する。</li>' +
       '<li>相手が答える。<b>正解</b>なら、出した人に<b>反撃 1 ダメージ</b>。答えた人はカードを 1 枚引ける。</li>' +
       '<li><b>まちがい</b>なら、出した人が解き方を説明して、★ の数だけダメージ（説明できなければ半分）。</li>' +
@@ -719,6 +718,7 @@
   function bindSetup() {
     Array.prototype.forEach.call(document.querySelectorAll('input[name="cb-dk"]'), function (r) { r.onchange = function () { setDeck(r.value); deckUI(); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-qlv]'), function (b) { b.onclick = function () { setDeck(b.getAttribute('data-qlv')); deckUI(); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="cb-ch"]'), function (r) { r.onchange = function () { curChar = r.value; $('cb-chinfo').innerHTML = charInfo(r.value); snd('click'); }; });
     on('cb-start', startGame);
     on('cb-quick', startGame);
     bindSound();

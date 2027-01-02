@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>キャラクターカード 6 枚</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Cinzel:wght@700;900&amp;family=EB+Garamond:ital@1&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#e8c96b}a:hover{color:#fff1c4}
+</style>
+</helmet>
+<div style="width: 2130px; height: 1960px; box-sizing: border-box; padding: 60px; background: radial-gradient(ellipse at 50% 30%, #1a2442, #05070e 70%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 60px; font-family: 'Noto Sans JP', sans-serif">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="6">
+<div style="position: relative; width: 630px; height: 880px; box-sizing: border-box; border-radius: 30px; padding: 0; overflow: hidden; background: linear-gradient(145deg, #fff6d8, #c8a84b 22%, #6e5016 42%, #e8c96b 62%, #8a6a24 80%, #fff1c4); box-shadow: 0 0 0 2px #2a1e08, 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 60px {{c.tint}}">
+<div style="position: absolute; left: 30px; top: 37.5px; width: 606px; height: 856px; transform: scale(0.9406); transform-origin: 0 0; box-sizing: border-box; border-radius: 20px; overflow: hidden; background: #070a14; box-shadow: inset 0 0 0 2px #2a1e08, inset 0 0 0 5px rgba(255, 241, 196, 0.6)">
+<div style="position: absolute; inset: 0; background: {{c.bg}}"></div>
+<div style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 33%, {{c.ray}} 0deg 5deg, transparent 5deg 15deg)"></div>
+<div style="position: absolute; left: -60px; top: 130px; width: 760px; transform: rotate(-14deg); font-family: 'EB Garamond', serif; font-style: italic; font-size: 44px; line-height: 1.9; color: #ffffff; opacity: 0.07; white-space: pre-line">{{c.formula}}</div>
+<sc-if value="{{c.isEuclid}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 606 480" width="606" height="480" style="position: absolute; left: 0; top: 60px" aria-hidden="true">
+<g fill="none" stroke="#3ecfb2" stroke-linejoin="round" opacity="0.55">
+<path d="M220 260 L390 260 L390 430 L220 430 Z" stroke-width="3" fill="rgba(62, 207, 178, 0.06)"></path>
+<path d="M220 260 L281.2 178.4 L199.6 117.2 L138.4 198.8 Z" stroke-width="3" fill="rgba(62, 207, 178, 0.06)"></path>
+<path d="M281.2 178.4 L390 260 L471.6 151.2 L362.8 69.6 Z" stroke-width="3" fill="rgba(62, 207, 178, 0.06)"></path>
+<path d="M220 260 L390 260 L281.2 178.4 Z" stroke-width="4"></path>
+<path d="M281.2 178.4 L281.2 430" stroke-width="2" stroke-dasharray="8 6"></path>
+<path d="M281.2 178.4 L220 430 M281.2 178.4 L390 430 M390 260 L138.4 198.8 M220 260 L471.6 151.2" stroke-width="1.6"></path>
+<g fill="#3ecfb2" stroke="none"><circle cx="220" cy="260" r="5"></circle><circle cx="390" cy="260" r="5"></circle><circle cx="281.2" cy="178.4" r="5"></circle></g>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{c.isGauss}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 606 480" width="606" height="480" style="position: absolute; left: 0; top: 60px" aria-hidden="true">
+<g fill="none" stroke="#4aa8ff" stroke-linejoin="round" opacity="0.55">
+<circle cx="303" cy="235" r="165" stroke-width="2"></circle>
+<circle cx="303" cy="235" r="200" stroke-width="1" stroke-dasharray="2 9"></circle>
+<polygon points="303.0,70.0 362.6,81.1 414.2,113.1 450.7,161.5 467.3,219.8 461.7,280.2 434.7,334.4 389.9,375.3 333.3,397.2 272.7,397.2 216.1,375.3 171.3,334.4 144.3,280.2 138.7,219.8 155.3,161.5 191.8,113.1 243.4,81.1" stroke-width="3.5"></polygon>
+<polyline points="303.0,70.0 461.7,280.2 216.1,375.3 191.8,113.1 450.7,161.5 333.3,397.2 138.7,219.8 362.6,81.1 434.7,334.4 171.3,334.4 243.4,81.1 467.3,219.8 272.7,397.2 155.3,161.5 414.2,113.1 389.9,375.3 144.3,280.2 303.0,70.0" stroke-width="1.2" opacity="0.7"></polyline>
+<line x1="303" y1="40" x2="303" y2="430" stroke-width="1" stroke-dasharray="4 6"></line>
+<line x1="108" y1="235" x2="498" y2="235" stroke-width="1" stroke-dasharray="4 6"></line>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{c.isRiemann}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 606 480" width="606" height="480" style="position: absolute; left: 0; top: 60px" aria-hidden="true">
+<g fill="none" stroke="#a97bff" opacity="0.5">
+<path d="M0 420 Q303 330 606 420 M0 350 Q303 270 606 350 M0 280 Q303 210 606 280 M70 0 Q140 240 70 480 M536 0 Q466 240 536 480" stroke-width="1.2"></path>
+</g>
+<rect x="263" y="0" width="80" height="480" fill="#a97bff" opacity="0.10"></rect>
+<g stroke="#a97bff" opacity="0.6">
+<line x1="263" y1="0" x2="263" y2="480" stroke-width="1.2"></line>
+<line x1="343" y1="0" x2="343" y2="480" stroke-width="1.2"></line>
+<line x1="303" y1="0" x2="303" y2="480" stroke-width="3.5" stroke-dasharray="12 9"></line>
+<line x1="0" y1="440" x2="606" y2="440" stroke-width="1.2"></line>
+</g>
+<g fill="#d9c4ff" opacity="0.8">
+<circle cx="303" cy="327" r="6"></circle><circle cx="303" cy="272" r="6"></circle><circle cx="303" cy="240" r="6"></circle><circle cx="303" cy="197" r="6"></circle><circle cx="303" cy="176" r="6"></circle><circle cx="303" cy="139" r="6"></circle><circle cx="303" cy="113" r="6"></circle><circle cx="303" cy="93" r="6"></circle><circle cx="303" cy="56" r="6"></circle><circle cx="303" cy="42" r="6"></circle>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{c.isEuler}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 606 480" width="606" height="480" style="position: absolute; left: 0; top: 60px" aria-hidden="true">
+<g fill="none" stroke="#ffc247" stroke-linecap="round" opacity="0.55">
+<path d="M0 170 C 150 140, 220 200, 380 150 S 560 120, 606 140" stroke-width="22" opacity="0.18"></path>
+<path d="M0 310 C 150 340, 220 280, 380 330 S 560 360, 606 340" stroke-width="22" opacity="0.18"></path>
+<path d="M240 240 Q200 150 303 80 M240 240 Q300 170 303 80" stroke-width="3.5"></path>
+<path d="M240 240 Q200 330 303 400 M240 240 Q300 310 303 400" stroke-width="3.5"></path>
+<path d="M240 240 L470 240" stroke-width="3.5"></path>
+<path d="M303 80 Q440 110 470 240" stroke-width="3.5"></path>
+<path d="M303 400 Q440 370 470 240" stroke-width="3.5"></path>
+</g>
+<g fill="#ffc247" stroke="#2a1e08" stroke-width="2" opacity="0.75">
+<circle cx="240" cy="240" r="14"></circle><circle cx="303" cy="80" r="14"></circle><circle cx="303" cy="400" r="14"></circle><circle cx="470" cy="240" r="14"></circle>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{c.isFermat}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 606 480" width="606" height="480" style="position: absolute; left: 0; top: 60px" aria-hidden="true">
+<g stroke="#ff5f8f" opacity="0.22" stroke-width="1.5">
+<line x1="0" y1="55" x2="606" y2="55"></line><line x1="0" y1="105" x2="606" y2="105"></line><line x1="0" y1="155" x2="606" y2="155"></line><line x1="0" y1="205" x2="606" y2="205"></line><line x1="0" y1="255" x2="606" y2="255"></line><line x1="0" y1="305" x2="606" y2="305"></line><line x1="0" y1="355" x2="606" y2="355"></line><line x1="0" y1="405" x2="606" y2="405"></line>
+</g>
+<line x1="548" y1="0" x2="548" y2="480" stroke="#ff5f8f" stroke-width="4" opacity="0.6"></line>
+<g stroke="#ff5f8f" opacity="0.35" stroke-width="1.2">
+<line x1="60" y1="235" x2="530" y2="235"></line><line x1="250" y1="10" x2="250" y2="470"></line>
+</g>
+<g fill="none" stroke="#ff5f8f" stroke-width="4" stroke-linejoin="round" opacity="0.7">
+<path d="M170 235 L173.2 213.1 L178 201.9 L184.4 193.5 L192.4 187.9 L202 185.4 L210 186 L218 188.6 L226 193.2 L234 199.9 L240.4 207.5 L245.2 215.4 L248.4 223.7 L250 235 L248.4 246.3 L245.2 254.6 L240.4 262.5 L234 270.1 L226 276.8 L218 281.4 L210 284 L202 284.6 L192.4 282.1 L184.4 276.5 L178 268.1 L173.2 256.9 Z"></path>
+<path d="M426 467.5 L410 431 L394 395.6 L378 361.4 L362 327.7 L346 293.1 L338 273.4 L334.8 264 L332.4 255 L330 235 L332.4 215 L334.8 206 L338 196.6 L346 176.9 L362 142.3 L378 108.6 L394 74.4 L410 39 L426 2.5"></path>
+</g>
+<text x="360" y="300" fill="#ff5f8f" opacity="0.55" font-size="24" font-family="'EB Garamond', serif" font-style="italic">y² = x³ − x</text>
+</svg>
+</sc-if>
+<sc-if value="{{c.isTakagi}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 606 480" width="606" height="480" style="position: absolute; left: 0; top: 60px" aria-hidden="true">
+<g stroke="#ff6a3d" stroke-width="2" opacity="0.5">
+<line x1="110" y1="90" x2="110" y2="380"></line>
+<path d="M270 380 L270 235 M330 380 L315 235 M330 380 L345 235 M390 380 L390 235 M450 380 L435 235 M450 380 L465 235 M510 380 L510 235"></path>
+<path d="M270 235 L262 90 M270 235 L278 90 M315 235 L308 90 M315 235 L322 90 M345 235 L338 90 M345 235 L352 90 M390 235 L382 90 M390 235 L398 90 M435 235 L428 90 M435 235 L442 90 M465 235 L458 90 M465 235 L472 90 M510 235 L502 90 M510 235 L518 90"></path>
+<path d="M230 90 L560 90 M230 235 L560 235 M230 380 L560 380" stroke-dasharray="3 7" stroke-width="1"></path>
+</g>
+<g fill="#ff6a3d" opacity="0.75">
+<circle cx="110" cy="90" r="16"></circle><circle cx="110" cy="235" r="16"></circle><circle cx="110" cy="380" r="16"></circle>
+<circle cx="270" cy="380" r="6"></circle><circle cx="330" cy="380" r="6"></circle><circle cx="390" cy="380" r="6"></circle><circle cx="450" cy="380" r="6"></circle><circle cx="510" cy="380" r="6"></circle>
+<circle cx="270" cy="235" r="5"></circle><circle cx="315" cy="235" r="5"></circle><circle cx="345" cy="235" r="5"></circle><circle cx="390" cy="235" r="5"></circle><circle cx="435" cy="235" r="5"></circle><circle cx="465" cy="235" r="5"></circle><circle cx="510" cy="235" r="5"></circle>
+<circle cx="262" cy="90" r="4"></circle><circle cx="278" cy="90" r="4"></circle><circle cx="308" cy="90" r="4"></circle><circle cx="322" cy="90" r="4"></circle><circle cx="338" cy="90" r="4"></circle><circle cx="352" cy="90" r="4"></circle><circle cx="382" cy="90" r="4"></circle><circle cx="398" cy="90" r="4"></circle><circle cx="428" cy="90" r="4"></circle><circle cx="442" cy="90" r="4"></circle><circle cx="458" cy="90" r="4"></circle><circle cx="472" cy="90" r="4"></circle><circle cx="502" cy="90" r="4"></circle><circle cx="518" cy="90" r="4"></circle>
+</g>
+<g fill="#ffd0c0" font-family="'EB Garamond', serif" font-style="italic" font-size="30" text-anchor="middle" opacity="0.8">
+<text x="110" y="100">K</text><text x="110" y="245">k</text><text x="110" y="390">ℚ</text>
+</g>
+</svg>
+</sc-if>
+<div style="position: absolute; inset: 0; background: linear-gradient(118deg, transparent 18%, rgba(255, 80, 200, 0.10) 30%, rgba(80, 220, 255, 0.12) 40%, rgba(255, 240, 120, 0.10) 50%, rgba(120, 255, 170, 0.08) 58%, transparent 70%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 54%, rgba(4, 6, 14, 0.86) 70%)"></div>
+<svg viewBox="0 0 606 856" width="606" height="856" style="position: absolute; inset: 0" aria-hidden="true">
+<g fill="#fff6d8">
+<path d="M80 150 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4 Z" opacity="0.8"></path>
+<path d="M520 120 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" opacity="0.7"></path>
+<path d="M500 360 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" opacity="0.55"></path>
+<path d="M110 380 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z" opacity="0.6"></path>
+<circle cx="450" cy="200" r="2.5" opacity="0.7"></circle><circle cx="150" cy="250" r="2" opacity="0.6"></circle><circle cx="560" cy="300" r="2" opacity="0.5"></circle><circle cx="60" cy="300" r="2.5" opacity="0.5"></circle>
+</g>
+<g stroke="#2a1e08" stroke-width="2">
+<rect x="18" y="18" width="22" height="22" transform="rotate(45 29 29)" fill="{{c.accent}}"></rect>
+<rect x="566" y="18" width="22" height="22" transform="rotate(45 577 29)" fill="{{c.accent}}"></rect>
+<rect x="18" y="816" width="22" height="22" transform="rotate(45 29 827)" fill="{{c.accent}}"></rect>
+<rect x="566" y="816" width="22" height="22" transform="rotate(45 577 827)" fill="{{c.accent}}"></rect>
+</g>
+</svg>
+<div style="position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 34px 50px 30px; color: #f4f6fc">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; letter-spacing: 0.24em; color: {{c.accent}}">{{c.latin}}</div>
+<div style="font-family: 'Kaisei Decol', serif; font-size: 56px; font-weight: 700; line-height: 1.1; white-space: nowrap; background: linear-gradient(180deg, #ffffff, #fff1c4 30%, #e8c96b 60%, #a67c22); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #2a1e08) drop-shadow(0 0 14px {{c.tint}})">{{c.name}}</div>
+<div style="font-size: 20px; font-weight: 700; color: #d6deee; letter-spacing: 0.02em">{{c.field}}　｜　{{c.era}}</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px 6px; border-radius: 12px; background: linear-gradient(180deg, #2a1e08, #0b0805); border: 2px solid #e8c96b; box-shadow: 0 0 16px rgba(232, 201, 107, 0.5)">
+<div style="font-family: 'Cinzel', serif; font-size: 20px; font-weight: 900; letter-spacing: 0.16em; color: #fff1c4">LEGEND</div>
+<div style="font-size: 20px; color: #e8c96b; letter-spacing: 0.2em">★★★</div>
+</div>
+</div>
+<div style="position: relative; height: 200px; flex: none; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, {{c.tint}}, transparent 70%)"></div>
+<div style="position: relative; font-family: 'Kaisei Decol', serif; font-size: 150px; font-weight: 700; line-height: 1; background: linear-gradient(180deg, #ffffff 10%, #fff1c4 40%, #e8c96b 70%, #b58a2c); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 18px {{c.accent}}) drop-shadow(0 0 40px {{c.accent}}) drop-shadow(0 4px 0 #2a1e08)">{{c.sym}}</div>
+<div style="position: absolute; bottom: 2px; left: 0; right: 0; display: flex; justify-content: center">
+<div style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; color: #fff1c4; padding: 3px 12px; border-top: 1px solid rgba(232, 201, 107, 0.7); border-bottom: 1px solid rgba(232, 201, 107, 0.7); background: rgba(7, 10, 20, 0.55)">{{c.theory}}</div>
+</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; border-radius: 14px; padding: 16px 20px 14px; background: linear-gradient(180deg, rgba(10, 14, 28, 0.82), rgba(5, 8, 18, 0.92)); border: 1.5px solid rgba(232, 201, 107, 0.7); box-shadow: inset 0 1px 0 rgba(255, 241, 196, 0.25), 0 0 24px rgba(0, 0, 0, 0.5)">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="font-size: 20px; font-weight: 900; color: #0b1020; background: {{c.accent}}; border-radius: 6px; padding: 3px 10px; box-shadow: 0 0 12px {{c.tint}}">能力</span>
+<span style="font-family: 'Kaisei Decol', serif; font-size: 32px; font-weight: 700; color: #fff1c4">{{c.skill}}</span>
+<sc-if value="{{c.hasLimit}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 20px; font-weight: 900; color: #ffffff; background: linear-gradient(180deg, #e0463a, #8e1f17); border: 1px solid #ffb3a9; border-radius: 999px; padding: 3px 12px">{{c.limitText}}</span>
+</sc-if>
+</div>
+<div style="font-size: 22px; font-weight: 700; line-height: 1.45; color: #f4f6fc">{{c.desc}}</div>
+<div style="font-size: 20px; line-height: 1.45; color: #aeb9d0; border-top: 1px solid rgba(232, 201, 107, 0.25); padding-top: 6px">{{c.story}}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; align-items: center">
+<div style="display: flex; gap: 14px">
+<sc-for list="{{top}}" as="n" hint-placeholder-count="6">
+<div style="width: 70px; height: 70px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Kaisei Decol', serif; font-size: 32px; font-weight: 700; {{n.style}}">{{n.v}}</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 14px">
+<sc-for list="{{bottom}}" as="n" hint-placeholder-count="5">
+<div style="width: 70px; height: 70px; box-sizing: border-box; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Kaisei Decol', serif; font-size: 32px; font-weight: 700; {{n.style}}">{{n.v}}</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 0.12em; color: #a9b4cc">
+<span>MATH CARD BATTLE</span><span>No.{{c.no}} ／ 06</span>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2130,"height":1960}}'>
+class Component extends DCLogic {
+renderVals() {
+var gem = 'border: 3px solid #e8c96b; background: radial-gradient(circle at 35% 30%, #34426a, #0b1020 70%); color: #fff1c4; box-shadow: inset 0 0 12px rgba(232, 201, 107, 0.35), 0 2px 0 #2a1e08;';
+var cell = function (v) {
+if (v === 10) return { v: v, style: 'border: 3px solid #fff1c4; background: radial-gradient(circle at 35% 30%, #fff6d8, #e8c96b 45%, #a67c22); color: #1a1040; box-shadow: 0 0 18px rgba(232, 201, 107, 0.8), 0 2px 0 #2a1e08;' };
+if (v === 0) return { v: v, style: 'border: 3px solid #ff6b6b; background: radial-gradient(circle at 35% 30%, #5a1a26, #14070b 70%); color: #ff9b9b; box-shadow: 0 2px 0 #2a1e08;' };
+return { v: v, style: gem };
+};
+var make = function (o) {
+o.bg = 'radial-gradient(ellipse at 50% 32%, ' + o.tint + ', transparent 58%), linear-gradient(170deg, #141d3a, #070a14 70%)';
+o.ray = o.tint.replace(/[\d.]+\)$/, '0.08)');
+['Euclid', 'Gauss', 'Riemann', 'Euler', 'Fermat', 'Takagi'].forEach(function (k) { o['is' + k] = o.id === k; });
+o.hasLimit = !!o.once;
+o.limitText = o.limit ? o.limit + ' 回まで' : '1 回だけ';
+return o;
+};
+return {
+chars: [
+make({ id: 'Euclid', no: '01', sym: '△', name: 'ユークリッド', latin: 'EUCLID', field: '幾何学', era: '古代ギリシャ', accent: '#3ecfb2', tint: 'rgba(62, 207, 178, 0.35)', skill: '証明の達人', once: false,
+theory: '原論 第Ⅰ巻 命題47 ── 三平方の定理の証明',
+desc: '相手がまちがえて、あなたが解き方を説明できたら、ダメージが 1 ふえる。', story: '定義と公理から、すべてを証明で積み上げた『原論』は、2000 年以上も数学の教科書になった。',
+formula: 'Στοιχεῖα\nAB = BC = CA\nQ.E.D.\nΣτοιχεῖα\nAB = BC = CA\nQ.E.D.' }),
+make({ id: 'Gauss', no: '02', sym: 'Σ', name: 'ガウス', latin: 'GAUSS', field: '計算・整数論', era: 'ドイツ', accent: '#4aa8ff', tint: 'rgba(74, 168, 255, 0.35)', skill: '速算', once: false,
+theory: '正十七角形の作図 ── 19 歳の大発見（1796）',
+desc: '★1 の問題に正解したら、反撃ダメージが 2 ふえる。', story: '2000 年だれもできなかった正十七角形の作図を、定規とコンパスで成しとげた。',
+formula: 'ΕΥΡΗΚΑ  num = Δ + Δ + Δ\n1 + 2 + … + 100 = 5050\na ≡ b (mod m)\nΕΥΡΗΚΑ  num = Δ + Δ + Δ\n1 + 2 + … + 100 = 5050' }),
+make({ id: 'Riemann', no: '03', sym: 'ζ', name: 'リーマン', latin: 'RIEMANN', field: '解析学・幾何学', era: 'ドイツ', accent: '#a97bff', tint: 'rgba(169, 123, 255, 0.35)', skill: '未解決の謎', once: false,
+theory: 'リーマン予想 ── 零点は一直線上に？（1859）',
+desc: '★3 の問題で相手がまちがえたら、ダメージが 2 ふえる。', story: 'ゼータ関数の零点の予想は、160 年以上たった今も解かれていない。',
+formula: 'ζ(s) = Σ 1/nˢ\nRe(s) = 1/2 ?\nζ(s) = Π (1 − p⁻ˢ)⁻¹\nζ(s) = Σ 1/nˢ\nRe(s) = 1/2 ?' }),
+make({ id: 'Euler', no: '04', sym: 'e', name: 'オイラー', latin: 'EULER', field: '解析学・グラフ理論', era: 'スイス', accent: '#ffc247', tint: 'rgba(255, 194, 71, 0.32)', skill: '不屈', once: false,
+theory: 'ケーニヒスベルクの橋 ── グラフ理論の誕生',
+desc: '★2・★3 の問題をまちがえても、受けるダメージが 1 へる。', story: '「7 つの橋」を点と線の問題に変え、グラフ理論を生んだ。目が見えなくなっても論文を書き続けた。',
+formula: 'e^(iπ) + 1 = 0\nV − E + F = 2\nΣ 1/n² = π²/6\ne^(iπ) + 1 = 0\nV − E + F = 2' }),
+make({ id: 'Fermat', no: '05', sym: 'xⁿ', name: 'フェルマー', latin: 'FERMAT', field: '数論', era: 'フランス', accent: '#ff5f8f', tint: 'rgba(255, 95, 143, 0.35)', skill: '余白が足りない', once: true,
+theory: 'フェルマーの最終定理 ── 358 年後に解決',
+desc: '自分が答えをまちがえたとき、受けるダメージを 0 にできる。', story: '余白に残した一言は 358 年なぞのままで、楕円曲線の理論によって 1995 年にやっと証明された。',
+formula: 'xⁿ + yⁿ ≠ zⁿ  (n > 2)\nhanc marginis exiguitas\nnon caperet\naᵖ ≡ a (mod p)\nxⁿ + yⁿ ≠ zⁿ' }),
+make({ id: 'Takagi', no: '06', sym: '類', name: '高木貞治', latin: 'TAKAGI', field: '類体論', era: '日本', accent: '#ff6a3d', tint: 'rgba(255, 106, 61, 0.35)', skill: '類体論', once: true, limit: 2,
+theory: '類体論 ── 素数の分かれ方を見通す（1920）',
+desc: '同じ単元の問題カードを 2 枚まとめて出せる。そのとき相手は正解しても反撃できない。', story: '数の世界の広がり方と素数の分かれ方の関係を明らかにし、日本の数学を世界の最前線に押し上げた。',
+formula: '類体論  1920\nGal(K/k) ≅ C_k / N\nClass Field Theory\n類体論  1920\nGal(K/k) ≅ C_k / N' })
+],
+top: [10, 9, 8, 7, 6, 5].map(cell),
+bottom: [4, 3, 2, 1, 0].map(cell)
+};
+}
+}
+</script>
+</body>
+</html>

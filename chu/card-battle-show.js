@@ -7,32 +7,25 @@
   'use strict';
   var IMG = '/math-site/images/cards/', TOP = '/math-site/images/top/';
   function mon(unit, star) { var m = (root.CB_MON || {})[unit]; return m ? { img: IMG + 'm' + m[0] + '-' + star + '.webp', c: m[1], d: m[2], sym: m[3], name: m[4][star - 1] } : { img: '', c: '#2f86ea', d: '#cfe7ff', sym: '？', name: unit }; }
-  /* 魔法カードの絵 */
-  var SP = { swap: ['#0fa3c7', '#bdf3ff'], counter: ['#e2410b', '#ffd9a0'], shield: ['#2266e0', '#c4e6ff'], draw: ['#c98a00', '#fff0b0'], heal: ['#16934f', '#c6f7d8'] };
-  function svg(k) {
-    var b = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">', w = '#fff', n = '#16205a';
-    if (k === 'swap') b += '<g fill="none" stroke="' + n + '" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M22 42a30 30 0 0 1 52-10M78 58a30 30 0 0 1-52 10"/><path d="M76 14v20H56M24 86V66h20"/></g><g fill="none" stroke="' + w + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 42a30 30 0 0 1 52-10M78 58a30 30 0 0 1-52 10"/><path d="M76 14v20H56M24 86V66h20"/></g>';
-    if (k === 'counter') b += '<path d="M50 5c6 18 30 26 30 54a30 32 0 0 1-60 0c0-12 7-18 11-27 5 6 7 9 9 15 7-11 11-24 10-42z" fill="#ffdf3d" stroke="' + n + '" stroke-width="5" stroke-linejoin="round"/><text x="50" y="76" font-family="sans-serif" font-weight="900" font-size="36" text-anchor="middle" fill="#d8231f" stroke="#fff" stroke-width="6" paint-order="stroke">×2</text>';
-    if (k === 'shield') b += '<path d="M50 6l38 14v28c0 24-16 38-38 47C28 86 12 72 12 48V20z" fill="' + w + '" stroke="' + n + '" stroke-width="5" stroke-linejoin="round"/><path d="M50 18l27 10v20c0 17-11 27-27 34-16-7-27-17-27-34V28z" fill="#36b4ee"/><path d="M50 30l15 26H35z" fill="#ffdf3d" stroke="' + n + '" stroke-width="4" stroke-linejoin="round"/>';
-    if (k === 'draw') b += '<g stroke="' + n + '" stroke-width="5" stroke-linejoin="round"><rect x="16" y="24" width="40" height="58" rx="6" fill="#d8231f" transform="rotate(-14 36 53)"/><rect x="42" y="18" width="40" height="58" rx="6" fill="#fff" transform="rotate(10 62 47)"/></g><text x="63" y="60" font-family="sans-serif" font-weight="900" font-size="34" text-anchor="middle" fill="#d8231f" transform="rotate(10 62 47)">2</text>';
-    if (k === 'heal') b += '<path d="M50 88C20 66 8 50 8 33 8 19 18 11 29 11c9 0 16 5 21 13 5-8 12-13 21-13 11 0 21 8 21 22 0 17-12 33-42 55z" fill="#ff5d73" stroke="' + n + '" stroke-width="5" stroke-linejoin="round"/><path d="M50 30v34M33 47h34" stroke="#fff" stroke-width="11" stroke-linecap="round"/>';
-    return b + '</svg>';
-  }
-  var uri = {}; function spImg(k) { return uri[k] || (uri[k] = 'data:image/svg+xml,' + encodeURIComponent(svg(k))); }
+  /* カードの絵：前に作って印刷した「数学カードバトル」のデザインそのもの（images/cards/deck/）
+     数学者6枚・魔法5枚・裏面はそのまま。問題カードは枠・色・ます目が同じで、問題の文字だけここで重ねる */
+  var DECK = IMG + 'deck/', ACC = { 1: '#7fd0ff', 2: '#b99bff', 3: '#ff9466' };
+  var SP = { swap: ['#3ecfb2', '#bdf3ff'], counter: ['#ffc247', '#ffd9a0'], shield: ['#4aa8ff', '#c4e6ff'], draw: ['#b99bff', '#fff0b0'], heal: ['#ff7aa2', '#c6f7d8'] };
+  var CH = { euclid: '#3ecfb2', gauss: '#4aa8ff', riemann: '#a97bff', euler: '#ffc247', fermat: '#ff5f8f', takagi: '#ff6a3d' };
+  function art(c) { if (c.kind === 'q') { var m = (root.CB_MON || {})[c.unit]; return DECK + 'p' + (m ? m[0] : 0) + '-' + c.star + '.webp'; } return DECK + c.kind + '.webp'; }
+  function spImg(k) { return DECK + k + '.webp'; }
   var pics = {}; function pic(u) { if (!u) return null; if (!pics[u]) { pics[u] = new Image(); pics[u].src = u; } return pics[u]; }
+  function ready(us) { return Promise.race([Promise.all(us.map(function (u) { var i = pic(u); return i.complete ? 1 : new Promise(function (r) { i.addEventListener('load', r); i.addEventListener('error', r); }); })), wait(3000)]); }
+  /* 問題の文字の大きさ（カードの幅を 630 としたとき）。元のデザインの決め方に、長い問題の折り返しを足した */
+  function em(t) { var w = 0, i, h; for (i = 0; i < t.length; i++) { h = t[i]; w += h === ' ' ? 0.3 : /[\x21-\x7e]/.test(h) ? 0.6 : /[ぁ-んァ-ヶ一-龠、。？（）]/.test(h) ? 1 : 0.75; } return w; }
+  function qsize(t) { var L = t.split('\n').map(em), jp = /[ぁ-んァ-ヶ一-龠]/.test(t), f = 84, n; for (; f > 22; f -= 2) { n = 0; var over = false; L.forEach(function (w) { var k = Math.ceil(w * f / 455); if (k > 1 && !jp) over = true; n += k; }); if (!over && n * f * 1.32 <= 262 && !(n > L.length && f > 44)) break; } return f; }
+  function wrap(x, t, W) { var out = []; t.split('\n').forEach(function (l) { var cur = '', tk = l.match(/[\x21-\x7e−×÷√π²³ⁿ₀-₉]+|\s|./g) || []; tk.forEach(function (k) { if (cur && x.measureText(cur + k).width > W) { out.push(cur.trim()); cur = k === ' ' ? '' : k; } else cur += k; }); out.push(cur.trim()); }); return out; }
 
   /* 立体のカードにはる絵 */
   function face(c) {
-    var k = document.createElement('canvas'), x = k.getContext('2d'); k.width = 256; k.height = 360;
-    var q = c.kind === 'q', m = q ? mon(c.unit, c.star) : { c: SP[c.kind][0], d: SP[c.kind][1], img: spImg(c.kind), name: c.name }, F = '"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif';
-    function rr(a, b, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(a, b, w, h, r); else x.rect(a, b, w, h); }
-    x.fillStyle = '#fff'; rr(0, 0, 256, 360, 26); x.fill(); x.fillStyle = q ? '#16205a' : m.c; rr(10, 10, 236, 340, 18); x.fill();
-    x.save(); rr(20, 54, 216, 210, 14); x.clip(); x.fillStyle = m.d; x.fillRect(20, 54, 216, 210);
-    for (var i = 0; i < 16; i++) { if (i % 2) { x.fillStyle = m.c; x.globalAlpha = 0.35; x.beginPath(); x.moveTo(128, 160); x.arc(128, 160, 200, i * Math.PI / 8, (i + 1) * Math.PI / 8); x.fill(); } } x.globalAlpha = 1;
-    var im = pic(m.img); if (im && im.complete && im.naturalWidth) x.drawImage(im, q ? 24 : 48, q ? 52 : 80, q ? 208 : 160, q ? 208 : 160); x.restore();
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffdf3d'; x.font = '900 30px ' + F; x.fillText(q ? '★★★'.slice(0, c.star) : '魔法カード', 128, 33);
-    function fit(t, y, s) { x.font = '900 ' + s + 'px ' + F; var w = x.measureText(t).width; if (w > 212) x.font = '900 ' + Math.floor(s * 212 / w) + 'px ' + F; x.fillText(t, 128, y); }
-    x.fillStyle = '#fff'; fit(m.name, 290, 30); if (q) { x.fillStyle = '#ffdf3d'; fit(c.unit, 326, 22); } else { x.fillStyle = '#fff'; fit('スペシャル', 326, 20); }
+    var k = document.createElement('canvas'), x = k.getContext('2d'); k.width = 440; k.height = 614; var im = pic(c.char ? DECK + c.char + '.webp' : art(c));
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, 0, 0, 440, 614); else { x.fillStyle = '#16224a'; x.fillRect(0, 0, 440, 614); x.strokeStyle = '#e8c96b'; x.lineWidth = 18; x.strokeRect(9, 9, 422, 596); }
+    if (c.kind === 'q' && c.text) { var s = 440 / 630, f = qsize(c.text) * s; x.font = '700 ' + f + 'px "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif'; var L = wrap(x, c.text, 460 * s), y = 262 * s - (L.length - 1) * f * 0.66; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.shadowColor = ACC[c.star]; x.shadowBlur = 14; L.forEach(function (l, i) { x.fillText(l, 220, y + i * f * 1.32); }); }
     return k;
   }
 
@@ -60,7 +53,7 @@
       attack: function (d, op) { var v = cur && cur.who === 'cpu' ? 'you' : 'cpu'; snd('roar'); return cls(M, 'roar', 400).then(function () { snd('dash'); cls(M, 'lunge-' + v, 700); return w(330); }).then(function () { if (op.hit) op.hit(); burst(v); if (dome) { snd('guard'); K[v].classList.remove('dome'); dome = ''; } if (d > 0) { snd(d >= 3 || op.final ? 'bighit' : 'hit'); pop('−' + d, v, '#ff4a3d'); mood(v, 'x'); return cls(K[v], op.final ? 'out' : 'fall', 1000); } pop('0', v, '#8be9ff'); return w(700); }).then(function () { if (!op.final) mood(v, 'n'); if (!op.keep) { gone(); } return w(200); }); },
       counter: function (who, d, op) { var v = who === 'you' ? 'cpu' : 'you'; snd('charge'); return cls(K[who], 'hop', 400).then(function () { snd('beam'); return cls(M, 'shatter', 450); }).then(function () { snd('smash'); burst('mid'); gone(); return w(150); }).then(function () { if (op.hit) op.hit(); if (d > 0) { snd('hit'); burst(v); pop('−' + d, v, '#ff4a3d'); mood(v, 'x'); return cls(K[v], op.final ? 'out' : 'fall', 1000); } }).then(function () { if (!op.final) mood(v, 'n'); K[who].classList.remove('fire'); return w(200); }); },
       endure: function (who, last) { snd('guard'); pop('反撃なし', 'mid', '#fff'); return cls(M, 'roar', 700).then(function () { if (last) gone(); }); },
-      spell: function (who, k, fc, v, op) { snd('card'); var c = card(fc); c.classList.add('cast'); c.style.setProperty('--g', SP[k][0]); return w(550).then(function () { snd('spell'); if (op.name) op.name(); return w(750); }).then(function () { c.classList.add('boom'); snd(k === 'heal' ? 'heal' : k === 'shield' ? 'shield' : k === 'counter' ? 'fire' : 'whirl'); if (op.hit) op.hit(); if (k === 'heal') pop('＋' + v, who, '#3fd07a'); if (k === 'counter') { pop('×2', who, '#ff6a1a'); K[who].classList.add('fire'); } if (k === 'shield') { dome = who; K[who].classList.add('dome'); } return w(700); }).then(function () { c.remove(); }); },
+      spell: function (who, k, fc, v, op) { snd('card'); var c = card(fc); c.classList.add('cast'); c.style.setProperty('--g', SP[k][0]); return w(550).then(function () { snd('spell'); if (op.name) op.name(); return w(750); }).then(function () { c.classList.add('boom'); snd(k === 'heal' ? 'heal' : k === 'shield' ? 'shield' : k === 'counter' ? 'fire' : 'whirl'); if (op.hit) op.hit(); if (k === 'heal') pop('＋' + v, who, '#3fd07a'); if (k === 'counter') { pop('★＋1', who, '#ffc247'); K[who].classList.add('fire'); } if (k === 'shield') { dome = who; K[who].classList.add('dome'); } return w(700); }).then(function () { c.remove(); }); },
       zero: function (who) { snd('guard'); pop('0', who, '#8be9ff'); return w(700).then(gone); },
       over: function (win) { gone(); mood(win ? 'you' : 'cpu', 's'); return cls(K[win ? 'you' : 'cpu'], 'hop', 500); },
       calm: function (w2) { K[w2].classList.remove('fire'); },
@@ -90,20 +83,20 @@
   function safe(p, op) { var done = false, f = op && op.hit; if (op) op.hit = function () { if (!done) { done = true; f && f(); } }; return Promise.resolve().then(p).catch(function (e) { if (root.console) console.error(e); }).then(function () { if (op) op.hit(); }); }
 
   root.CBShow = {
-    mon: mon, spImg: spImg, spCol: SP, face: face, pic: pic,
+    mon: mon, art: art, qsize: qsize, acc: ACC, charArt: function (k) { return DECK + k + '.webp'; }, charCol: CH, spImg: spImg, spCol: SP, face: face, pic: pic,
     fast: function () { return fast; }, setFast: function (v) { fast = v; try { localStorage.setItem('cb_fast', v ? '1' : '0'); } catch (e) {} if (D) D.speed(base()); },
     pace: function (round) { pace = round > 6 ? 1.35 : round > 3 ? 1.18 : 1; if (D) D.speed(base()); }, /* なれてきたら、少しずつテンポを上げる */
     mode: function () { return kind; }, get stage() { return D; },
-    open: function (host, layer) { arena = host; lay = layer; return ready3d().then(function (ok) { if (lowq === 'next') lowq = true; if (arena.isConnected) make(ok); }); },
+    open: function (host, layer) { arena = host; lay = layer; var ft = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('700 40px "Kaisei Decol"', '数類Σζ△e'), wait(1500)]).catch(function () {}) : null; return Promise.all([ready3d(), ft]).then(function (v) { return v[0]; }).then(function (ok) { if (lowq === 'next') lowq = true; if (arena.isConnected) make(ok); }); },
     close: function () { if (D) { D.free(); D = null; } },
     inset: function (q, now) { ins = q; if (D) D.inset(q, now); },
     hurry: function (v) { hurried = v; if (D) D.hurry(v); },
-    intro: function (a, b) { snd('cut'); var p = band('du-vs', '<div class="a"><i>' + a.sym + '</i><b>あなた</b><span>' + esc(a.name) + '</span></div><em>VS</em><div class="b"><i>' + b.sym + '</i><b>CPU</b><span>' + esc(b.name) + '</span></div>', 1900); return safe(function () { return Promise.all([p, D.intro()]); }); },
+    intro: function (a, b) { if (D && D.setup) D.setup({ you: DECK + a + '.webp', cpu: DECK + b + '.webp' }); snd('cut'); var p = ready([DECK + a + '.webp', DECK + b + '.webp']).then(function () { return band('du-vs', '<div class="a"><b>あなた</b><img src="' + DECK + a + '.webp" alt=""></div><div class="b"><b>CPU</b><img src="' + DECK + b + '.webp" alt=""></div><em>VS</em>', 2300); }); return safe(function () { return Promise.all([p, D.intro()]); }); },
     turn: function (who) { snd('turn'); return band('du-turn ' + who, '<b>' + (who === 'you' ? 'あなたの番！' : 'CPU の番！') + '</b>', 850); },
     label: function (txt) { return band('du-turn two', '<b>' + esc(txt) + '</b>', 850); },
-    cut: function (who, c, txt) { snd('cut'); return band('du-cut ' + who, '<div><i>' + c.sym + '</i><p><small>' + esc(c.name) + '</small><b>' + esc(c.skill) + '</b><span>' + esc(txt) + '</span></p></div>', 1450); },
-    summon: function (who, q, q2) { var m = mon(q.unit, q.star); return safe(function () { return D.summon(who, { unit: q.unit, star: q.star, fused: !!q2, deck: q.deck, seed: q.star + (q2 ? q2.star : 0) }, face(q), q2 ? face(q2) : null, function () { band('du-name s' + (q2 ? 3 : q.star) + ' ' + who, q2 ? '<small>2 枚がさね</small><b>合体モンスター</b><span>正解しても反撃できない！</span>' : '<small>' + '★★★'.slice(0, q.star) + '　' + esc(q.unit) + '</small><b>' + esc(m.name) + '</b><span>攻撃力 ' + q.star + '</span>', 1500); }); }); },
-    spell: function (who, c, val, op) { op = op || {}; op.name = function () { band('du-name sp ' + who, '<small>' + (who === 'you' ? 'あなた' : 'CPU') + 'の魔法カード</small><b>' + esc(c.name) + '！</b><span>' + esc(op.txt || '') + '</span>', 1500); }; return safe(function () { return D.spell(who, c.kind, face(c), val, op); }, op); },
+    cut: function (who, c, txt) { snd('cut'); return band('du-cut ' + who, '<div style="--a:' + CH[c.id] + '"><p><small>' + (who === 'you' ? 'あなた' : 'CPU') + '：' + esc(c.name) + '</small><b>' + esc(c.skill) + '</b><span>' + esc(txt) + '</span></p></div><figure><img src="' + DECK + c.id + '.webp" alt=""></figure>', 1900); },
+    summon: function (who, q, q2) { var m = mon(q.unit, q.star); return safe(function () { return ready([art(q)].concat(q2 ? [art(q2)] : [])).then(function () { return D.summon(who, { unit: q.unit, star: q.star, fused: !!q2, deck: q.deck, seed: q.star + (q2 ? q2.star : 0) }, face(q), q2 ? face(q2) : null, function () { band('du-name s' + (q2 ? 3 : q.star) + ' ' + who, q2 ? '<small>2 枚がさね</small><b style="font-size:min(78px,11.5vw)">合体モンスター</b><span>正解しても反撃できない！</span>' : '<small>' + '★★★'.slice(0, q.star) + '　' + esc(q.unit) + '</small><b style="font-size:min(78px,' + Math.min(13, 86 / m.name.length).toFixed(1) + 'vw)">' + esc(m.name) + '</b><span>攻撃力 ' + q.star + '</span>', 1500); }); }); }); },
+    spell: function (who, c, val, op) { op = op || {}; op.name = function () { band('du-name sp ' + who, '<small>' + (who === 'you' ? 'あなた' : 'CPU') + 'の魔法カード</small><b>' + esc(c.name) + '！</b><span>' + esc(op.txt || '') + '</span>', 1500); }; return safe(function () { return ready([art(c)]).then(function () { return D.spell(who, c.kind, face(c), val, op); }); }, op); },
     attack: function (d, op) { return safe(function () { return D.attack(d, op); }, op); },
     counter: function (who, d, op) { return safe(function () { return D.counter(who, d, op); }, op).then(function () { if (D) D.calm(who); }); },
     endure: function (who, last) { return safe(function () { return D.endure(who, last); }); },

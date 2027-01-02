@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>特殊カード 8 枚</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&amp;family=Noto+Sans+JP:wght@500;700;900&amp;family=Cinzel:wght@700;900&amp;family=EB+Garamond:ital@1&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2760px; height: 1920px; box-sizing: border-box; padding: 60px; background: radial-gradient(ellipse at 50% 30%, #1a2442, #05070e 70%); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; font-family: 'Noto Sans JP', sans-serif">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+<div style="position: relative; width: 630px; height: 880px; box-sizing: border-box; border-radius: 30px; padding: 0; overflow: hidden; background: {{c.frame}}; box-shadow: 0 0 0 2px #10131c, 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 50px {{c.glow}}">
+<div style="position: absolute; left: 30px; top: 37.5px; width: 606px; height: 856px; transform: scale(0.9406); transform-origin: 0 0; box-sizing: border-box; border-radius: 20px; overflow: hidden; background: linear-gradient(170deg, #141d3a, #070a14 75%); box-shadow: inset 0 0 0 2px #10131c, inset 0 0 0 5px {{c.rim}}">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, {{c.glow}}, transparent 62%)"></div>
+<div style="position: absolute; inset: 0; background: repeating-radial-gradient(circle at 50% 40%, {{c.ring}} 0 2px, transparent 2px 34px)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(118deg, transparent 18%, rgba(255, 80, 200, 0.08) 30%, rgba(80, 220, 255, 0.10) 40%, rgba(255, 240, 120, 0.08) 50%, transparent 66%)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, transparent 56%, rgba(4, 6, 14, 0.85) 72%)"></div>
+<svg viewBox="0 0 606 856" width="606" height="856" style="position: absolute; inset: 0" aria-hidden="true">
+<g stroke="#10131c" stroke-width="2" fill="{{c.accent}}">
+<rect x="18" y="18" width="22" height="22" transform="rotate(45 29 29)"></rect>
+<rect x="566" y="18" width="22" height="22" transform="rotate(45 577 29)"></rect>
+<rect x="18" y="816" width="22" height="22" transform="rotate(45 29 827)"></rect>
+<rect x="566" y="816" width="22" height="22" transform="rotate(45 577 827)"></rect>
+</g>
+</svg>
+<div style="position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 34px 50px 30px; color: #f4f6fc">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-family: 'Cinzel', serif; font-size: 20px; font-weight: 900; letter-spacing: 0.2em; color: #0b1020; background: {{c.accent}}; border-radius: 8px; padding: 5px 14px; box-shadow: 0 0 14px {{c.glow}}">SPECIAL</span>
+<span style="font-size: 20px; font-weight: 900; color: {{c.accent}}; border: 2px solid {{c.accent}}; border-radius: 999px; padding: 4px 16px; background: rgba(5, 8, 18, 0.8)">{{c.when}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 6px">
+<div style="font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; letter-spacing: 0.3em; color: {{c.accent}}">{{c.latin}}</div>
+<div style="font-family: 'Kaisei Decol', serif; font-size: 66px; font-weight: 700; line-height: 1.15; white-space: nowrap; background: linear-gradient(180deg, #ffffff, #fff1c4 35%, #e8c96b 65%, #a67c22); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 0 #10131c) drop-shadow(0 0 16px {{c.glow}})">{{c.name}}</div>
+</div>
+<div style="position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, {{c.glow}}, transparent 68%)"></div>
+<div style="position: absolute; width: 330px; height: 330px; border-radius: 50%; border: 2px solid {{c.rim}}; box-shadow: inset 0 0 30px {{c.glow}}"></div>
+<svg viewBox="0 0 200 200" width="290" height="290" style="position: relative; overflow: visible; filter: drop-shadow(0 0 10px {{c.accent}}) drop-shadow(0 0 24px {{c.accent}})" aria-hidden="true">
+<sc-if value="{{c.isSwap}}" hint-placeholder-val="{{false}}">
+<g fill="none" stroke="#fff6d8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 88 A56 56 0 0 1 146 66"></path>
+<path d="M128 56 L150 68 L144 92"></path>
+<path d="M152 112 A56 56 0 0 1 54 134"></path>
+<path d="M72 144 L50 132 L56 108"></path>
+</g>
+</sc-if>
+<sc-if value="{{c.isCounter}}" hint-placeholder-val="{{false}}">
+<g fill="none" stroke="#fff6d8" stroke-linecap="round" stroke-linejoin="round">
+<line x1="164" y1="24" x2="164" y2="176" stroke-width="10"></line>
+<path d="M28 34 L148 100" stroke-width="8" stroke-dasharray="14 10"></path>
+<path d="M148 100 L38 166" stroke-width="14"></path>
+<path d="M60 136 L34 168 L74 172" stroke-width="14"></path>
+</g>
+<text x="62" y="113" fill="#fff6d8" font-family="'Kaisei Decol', serif" font-weight="700" font-size="32" text-anchor="middle">★+1</text>
+</sc-if>
+<sc-if value="{{c.isShield}}" hint-placeholder-val="{{false}}">
+<path d="M100 22 L164 46 V98 C164 142 136 168 100 182 C64 168 36 142 36 98 V46 Z" fill="rgba(255, 246, 216, 0.12)" stroke="#fff6d8" stroke-width="10" stroke-linejoin="round"></path>
+<path d="M100 42 L146 60 V98 C146 130 126 150 100 162 C74 150 54 130 54 98 V60 Z" fill="none" stroke="#fff6d8" stroke-width="3" opacity="0.6"></path>
+<text x="100" y="124" fill="#fff6d8" font-family="'Kaisei Decol', serif" font-weight="700" font-size="58" text-anchor="middle">−2</text>
+</sc-if>
+<sc-if value="{{c.isDraw}}" hint-placeholder-val="{{false}}">
+<g stroke="#fff6d8" stroke-width="8" stroke-linejoin="round">
+<rect x="34" y="40" width="80" height="112" rx="10" transform="rotate(-14 74 96)" fill="rgba(255, 246, 216, 0.10)"></rect>
+<rect x="86" y="44" width="80" height="112" rx="10" transform="rotate(10 126 100)" fill="rgba(20, 29, 58, 0.9)"></rect>
+</g>
+<text x="128" y="122" fill="#fff6d8" font-family="'Kaisei Decol', serif" font-weight="700" font-size="50" text-anchor="middle">+2</text>
+</sc-if>
+<sc-if value="{{c.isHeal}}" hint-placeholder-val="{{false}}">
+<path d="M100 172 C40 128 22 98 22 70 C22 44 42 26 66 26 C82 26 94 36 100 50 C106 36 118 26 134 26 C158 26 178 44 178 70 C178 98 160 128 100 172 Z" fill="rgba(255, 246, 216, 0.12)" stroke="#fff6d8" stroke-width="10" stroke-linejoin="round"></path>
+<text x="100" y="114" fill="#fff6d8" font-family="'Kaisei Decol', serif" font-weight="700" font-size="56" text-anchor="middle">+2</text>
+</sc-if>
+</svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; border-radius: 14px; padding: 16px 20px 14px; background: linear-gradient(180deg, rgba(10, 14, 28, 0.85), rgba(5, 8, 18, 0.94)); border: 1.5px solid {{c.rim}}">
+<div style="font-size: 23px; font-weight: 700; line-height: 1.55; color: #f4f6fc; white-space: pre-line">{{c.desc}}</div>
+<div style="font-size: 20px; line-height: 1.45; color: #aeb9d0; border-top: 1px solid rgba(214, 222, 238, 0.2); padding-top: 6px">{{c.flavor}}</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'Cinzel', serif; font-size: 20px; letter-spacing: 0.1em; color: #8f9bb5">
+<span>MATH CARD BATTLE ・ SPECIAL</span><span>No.S-{{c.no}}</span>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2760,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+var KINDS = [
+{ id: 'Swap', count: 2, name: '入れかえ', latin: 'SWAP', when: '自分の番に使う', accent: '#3ecfb2', rgb: '62, 207, 178',
+frame: 'linear-gradient(145deg, #e8fff9, #6fe0c8 22%, #0f5a4c 44%, #b6f3e6 64%, #1d7a68 82%, #effffb)',
+desc: '手札から好きな枚数をえらんで、\n山札と入れかえる。', flavor: '並べかえれば、道が見えてくる。' },
+{ id: 'Counter', count: 2, name: '倍返し', latin: 'COUNTER', when: '答える前に使う', accent: '#ffc247', rgb: '255, 194, 71',
+frame: 'linear-gradient(145deg, #fff6d8, #f2c45a 22%, #6e4a10 44%, #ffe39a 64%, #8a5c14 82%, #fff3cc)',
+desc: '正解したら、反撃ダメージが ★＋1 になる。', flavor: '正解こそ、最強の反撃。' },
+{ id: 'Shield', count: 2, name: 'シールド', latin: 'SHIELD', when: 'まちがえたときに使う', accent: '#4aa8ff', rgb: '74, 168, 255',
+frame: 'linear-gradient(145deg, #e6f3ff, #7cc0ff 22%, #133e72 44%, #bfe0ff 64%, #1f5a9e 82%, #eef7ff)',
+desc: '受けるダメージを 2 へらす。', flavor: 'まちがいは、次の正解のもと。' },
+{ id: 'Draw', count: 1, name: '2 枚ドロー', latin: 'DRAW', when: '自分の番に使う', accent: '#b99bff', rgb: '185, 155, 255',
+frame: 'linear-gradient(145deg, #f3edff, #a68ae8 22%, #3d2a7a 44%, #cdbcff 64%, #5b3fa8 82%, #efe8ff)',
+desc: '山札から 2 枚引く。', flavor: 'ひらめきは、引き寄せるもの。' },
+{ id: 'Heal', count: 1, name: '回復', latin: 'HEAL', when: '自分の番に使う', accent: '#ff7aa2', rgb: '255, 122, 162',
+frame: 'linear-gradient(145deg, #ffeef4, #ff9dbb 22%, #7a1f3c 44%, #ffc9da 64%, #a3335a 82%, #fff2f6)',
+desc: 'ライフを 2 回復する。\n（最初のライフより多くはならない）', flavor: 'ひと息ついて、もう一度。' }
+];
+var cards = [], n = 0;
+KINDS.forEach(function (k) {
+for (var i = 0; i < k.count; i++) {
+n++;
+var c = { no: String(n).padStart(2, '0'), name: k.name, latin: k.latin, when: k.when, accent: k.accent, frame: k.frame, desc: k.desc, flavor: k.flavor,
+glow: 'rgba(' + k.rgb + ', 0.32)', rim: 'rgba(' + k.rgb + ', 0.6)', ring: 'rgba(' + k.rgb + ', 0.07)' };
+['Swap', 'Counter', 'Shield', 'Draw', 'Heal'].forEach(function (id) { c['is' + id] = k.id === id; });
+cards.push(c);
+}
+});
+return { cards: cards };
+}
+}
+</script>
+</body>
+</html>
