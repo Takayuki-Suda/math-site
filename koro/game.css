@@ -56,7 +56,7 @@ html.koro .fm-title-in{max-width:560px;width:100%}
 html.koro .fm-title-badge{display:inline-block;background:#d8231f;color:#fff;letter-spacing:.06em;font-size:14px;font-weight:900;border-radius:999px;padding:6px 18px;margin-bottom:14px}
 html.koro .fm-title-main{color:#fff;text-shadow:none;letter-spacing:0;margin:0 0 6px;font-size:clamp(34px,11vw,58px);line-height:1.2}
 html.koro .fm-title-sub{color:#fff;font-weight:800;font-size:16px;line-height:1.7;margin:10px 0 4px}
-html.koro .kduo{position:relative;height:clamp(190px,58vw,300px);width:min(100%,460px);margin:22px auto 0}
+html.koro .kduo{position:relative;height:clamp(150px,min(58vw,38vh),300px);width:min(100%,460px);margin:22px auto 0}
 html.koro .kduo img{position:absolute;bottom:0;width:auto}
 html.koro .kduo .a{left:2%;height:88%;animation:kbob 1.5s ease-in-out infinite alternate}
 html.koro .kduo .w{right:3%;height:74%;animation:kbob 1.9s ease-in-out .3s infinite alternate}
@@ -195,3 +195,5 @@ html.koro .bb-door{display:none}
 html.koro .bb-ov .kduo{height:clamp(150px,44vw,210px);width:min(100%,360px);margin-top:8px}
 @media (prefers-reduced-motion:reduce){html.koro *,html.koro *::before,html.koro *::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}html.koro .kboom.go{animation:none;opacity:0}}
 html.koro .bb-form{background:#d8231f!important;color:#fff!important;border:0!important;font-size:13px;letter-spacing:0;padding:3px 12px}
+html.koro .fm-ov{justify-content:safe center}html.koro .fm-battle,html.koro .fm-sel{justify-content:flex-start}
+@media(max-height:560px){html.koro .fm-title-badge{margin-bottom:4px}html.koro .fm-title-main{font-size:36px}html.koro .fm-title .fm-go{margin-top:12px;padding:12px 36px}html.koro .kduo{margin-top:16px}}
